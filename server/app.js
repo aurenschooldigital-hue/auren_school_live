@@ -55,6 +55,9 @@ app.use(helmet());
 const allowedOrigins = [
   "https://auren-school-admin-live.vercel.app",
     "https://auren-school-live.vercel.app",
+    "https://www.aureninternationalschool.com",
+    "https://admin.aureninternationalschool.com",
+    "https://aureninternationalschool.com",
   ...(process.env.CLIENT_URL || "")
     .split(",")
     .map((s) => s.trim())
