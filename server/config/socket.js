@@ -5,10 +5,8 @@ let io = null;
 
 export const initSocket = (httpServer) => {
   const allowedOrigins = [
-    "http://localhost:3000",
-    "http://localhost:3001",
-    "http://127.0.0.1:3000",
-    "http://127.0.0.1:3001",
+    "https://auren-school-admin-live.vercel.app",
+    "https://auren-school-live.vercel.app",
     ...(process.env.CLIENT_URL || "")
       .split(",")
       .map((s) => s.trim())
