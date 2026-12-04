@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-playfair: var(--font-playfair);
+  --font-manrope: var(--font-manrope);
+  --font-heading: var(--font-playfair);
+  --color-primary: #0f1d36;
+  --color-secondary: #c4a04b;
+}
+
+body {
+  font-family: var(--font-manrope), sans-serif;
+  background-color: #faf8f3;
+  color: #0f1d36;
+}
