@@ -20,7 +20,7 @@ const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
 const ACADEMIC_TERM = "Academic Year 2025–2026 • Term II";
-const HELPDESK = "ithelpdesk@auren.edu.in";
+const HELPDESK = "sreemedhafoundation@gmail.com";
 
 type Role = "student" | "parent" | "faculty" | "staff";
 

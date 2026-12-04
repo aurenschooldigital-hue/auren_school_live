@@ -28,10 +28,11 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
-const COORDS = "14°28'48.2\"N 78°44'21.1\"E";
+const COORDS = "14°28'41.2\"N 78°43'43.3\"E";
+
 /* decimal form of the coordinates above */
 const MAP_SRC =
-  "https://www.google.com/maps?q=14.48006,78.73919&z=12&output=embed";
+  "https://www.google.com/maps?q=14.4780979,78.7286835&z=16&output=embed";
 
 const ARTERIES = [
   {
@@ -270,10 +271,7 @@ const ContactMap: React.FC = () => {
               ))}
             </ul>
 
-            <div
-              data-inner
-              className="mt-5 bg-[#ebe9e4] px-5 py-4"
-            >
+            <div data-inner className="mt-5 bg-[#ebe9e4] px-5 py-4">
               <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.1em] text-heading-dark">
                 <Lock size={13} className="text-secondary" />
                 Access Protocol Notice

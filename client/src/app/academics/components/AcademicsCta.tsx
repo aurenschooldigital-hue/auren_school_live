@@ -14,7 +14,7 @@ const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
 /* TODO: point to the real prospectus file */
-const PROSPECTUS = "/downloads/auren-academic-prospectus.pdf";
+// const PROSPECTUS = "/downloads/auren-academic-prospectus.pdf";
 
 const META = [
   "Campus: Kopparthy, Kadapa, Andhra Pradesh",
@@ -194,7 +194,7 @@ const AcademicsCta: React.FC = () => {
             <div data-btn>
               <Link
                 // ref={downloadRef}
-                href={PROSPECTUS}
+                href="/enquiry"
                 download
                 className="group relative inline-flex items-center overflow-hidden border border-white/40 px-7 py-4 text-[11px] font-bold uppercase tracking-[0.14em] text-white"
               >

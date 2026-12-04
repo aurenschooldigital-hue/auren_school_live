@@ -49,7 +49,7 @@ const CATS: Cat[] = [
     items: [
       {
         q: "How can I enquire about admission at Auren International School?",
-        a: "You can submit an enquiry through the Enquire Now page, write to admissions@auren.edu.in, or call the Admissions Secretariat during academic weekdays. A member of the team will respond personally.",
+        a: "You can submit an enquiry through the Enquire Now page, write to sreemedhafoundation@gmail.com, or call +91 97387 79999 during academic weekdays. A member of the team will respond personally.",
       },
       {
         q: "Which grades are available at Auren?",
@@ -136,7 +136,7 @@ const CATS: Cat[] = [
     items: [
       {
         q: "Where is Auren International School located?",
-        a: "Auren International School is situated on the EMC campus at Kopparthy, Kadapa, Andhra Pradesh, India.",
+        a: "Auren International School is situated at Putampalli, Near Yogi Vemana University, Kadapa, YSR Kadapa District, Andhra Pradesh - 516004, India.",
       },
       {
         q: "How can I find directions to the campus?",
@@ -190,7 +190,7 @@ const CATS: Cat[] = [
     items: [
       {
         q: "How can I contact Auren International School?",
-        a: "You can reach us at +91 (08562) 294 100 or write directly to admissions@auren.edu.in during academic weekdays.",
+        a: "You can reach us at +91 97387 79999 or write directly to sreemedhafoundation@gmail.com during academic weekdays.",
       },
       {
         q: "How can I send a general enquiry?",
@@ -691,18 +691,18 @@ const FaqExplorer: React.FC = () => {
 
               <div className="relative mt-4 space-y-2 text-xs text-white/90">
                 <a
-                  href="tel:+9108562294100"
+                  href="tel:+919738779999"
                   className="flex items-center gap-2.5 transition-colors hover:text-secondary"
                 >
                   <Phone size={13} className="text-secondary" />
-                  +91 (08562) 294 100
+                  +91 97387 79999
                 </a>
                 <a
-                  href="mailto:admissions@auren.edu.in"
+                  href="mailto:sreemedhafoundation@gmail.com"
                   className="flex items-center gap-2.5 transition-colors hover:text-secondary"
                 >
                   <Mail size={13} className="text-secondary" />
-                  admissions@auren.edu.in
+                  sreemedhafoundation@gmail.com
                 </a>
               </div>
 

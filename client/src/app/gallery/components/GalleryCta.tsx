@@ -174,7 +174,7 @@ const GalleryCta: React.FC = () => {
             <div data-btn className="w-full sm:w-auto">
               <Link
                 data-magnet
-                href="/discover"
+                href="/enquiry"
                 className="inline-flex w-full items-center justify-center bg-secondary px-8 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-primary transition-colors duration-300 hover:bg-white sm:w-auto"
               >
                 Discover Auren

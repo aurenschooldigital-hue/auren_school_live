@@ -302,7 +302,8 @@ const CLAUSES: Clause[] = [
                 AUREN INTERNATIONAL SCHOOL
               </p>
               <p className="mt-0.5 text-[13px] text-heading-dark/75">
-                Kadapa, Andhra Pradesh, India
+                Putampalli, Near Yogi Vemana University, Kadapa, YSR Kadapa
+                District, Andhra Pradesh - 516004, India.
               </p>
             </div>
           </div>
@@ -314,10 +315,10 @@ const CLAUSES: Clause[] = [
                 Email
               </p>
               <a
-                href="mailto:admissions@auren.edu.in"
+                href="mailto:sreemedhafoundation@gmail.com"
                 className="mt-0.5 inline-block text-[13px] text-heading-dark/75 transition-colors hover:text-secondary"
               >
-                admissions@auren.edu.in
+                sreemedhafoundation@gmail.com
               </a>
             </div>
           </div>
@@ -328,9 +329,12 @@ const CLAUSES: Clause[] = [
               <p className="font-heading text-sm font-semibold text-heading-dark">
                 Phone
               </p>
-              <p className="mt-0.5 text-[13px] leading-relaxed text-heading-dark/75">
-                +91 (08562) 294 100
-              </p>
+              <a
+                href="tel:+919738779999"
+                className="mt-0.5 inline-block text-[13px] text-heading-dark/75 transition-colors hover:text-secondary"
+              >
+                +91 97387 79999
+              </a>
             </div>
           </div>
 

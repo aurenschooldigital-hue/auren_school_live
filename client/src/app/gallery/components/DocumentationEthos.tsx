@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Download } from "lucide-react";
+import { ArrowRight, BadgeCheck } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -150,7 +150,7 @@ const DocumentationEthos: React.FC = () => {
                   className="transition-transform duration-300 group-hover:translate-x-1"
                 />
               </Link>
-              <a
+              {/* <a
                 href="/downloads/auren-digital-monograph.pdf"
                 download
                 className="group inline-flex items-center gap-2 rounded-md bg-section-alt px-6 py-3 text-sm font-medium text-heading-dark transition-colors duration-300 hover:bg-secondary/30"
@@ -160,7 +160,7 @@ const DocumentationEthos: React.FC = () => {
                   size={14}
                   className="transition-transform duration-300 group-hover:translate-y-0.5"
                 />
-              </a>
+              </a> */}
             </div>
           </div>
 

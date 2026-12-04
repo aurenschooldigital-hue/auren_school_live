@@ -22,7 +22,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
-const ADDRESS = "EMC Kopparthy, Kadapa, Andhra Pradesh 516003, India";
+const ADDRESS =
+  "Putampalli, Near Yogi Vemana University, Kadapa, YSR Kadapa District, Andhra Pradesh - 516004, India";
 
 const CARD =
   "group relative flex flex-col overflow-hidden border border-secondary/40 bg-white p-6 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-secondary hover:shadow-[0_30px_50px_-30px_rgba(10,33,72,0.4)]";
@@ -160,7 +161,7 @@ const ContactChannels: React.FC = () => {
               data-inner
               className="mt-3 mb-6 max-w-[220px] text-[15px] not-italic leading-[1.7] text-heading-dark"
             >
-              EMC Kopparthy, Kadapa, Andhra Pradesh 516003, India
+              {ADDRESS}
             </address>
             <button
               data-inner
@@ -191,22 +192,22 @@ const ContactChannels: React.FC = () => {
             <div data-inner className="mt-3">
               <p className={SUB}>General Campus Desk</p>
               <a
-                href="tel:+918562294800"
+                href="tel:+919738779999"
                 className="mt-1 block text-[15px] font-semibold text-heading-dark hover:text-secondary"
               >
-                +91 (8562) 294 800
+                +91 97387 79999
               </a>
             </div>
             <div data-inner className="mt-4 mb-6">
               <p className={SUB}>Admissions Office</p>
               <a
-                href="tel:+919876543210"
+                href="tel:+919738779999"
                 className="mt-1 block text-[15px] font-semibold text-heading-dark hover:text-secondary"
               >
-                +91 98765 43210
+                +91 97387 79999
               </a>
             </div>
-            <a data-inner href="tel:+918562294800" className={ACTION}>
+            <a data-inner href="tel:+919738779999" className={ACTION}>
               <PhoneCall size={13} />
               Dial campus
             </a>
@@ -228,24 +229,24 @@ const ContactChannels: React.FC = () => {
             <div data-inner className="mt-3">
               <p className={SUB}>Admissions Inquiries</p>
               <a
-                href="mailto:admissions@auren.edu.in"
+                href="mailto:sreemedhafoundation@gmail.com"
                 className="mt-1 block break-all text-[14px] font-semibold text-heading-dark hover:text-secondary"
               >
-                admissions@auren.edu.in
+                sreemedhafoundation@gmail.com
               </a>
             </div>
             <div data-inner className="mt-4 mb-6">
               <p className={SUB}>Campus Secretariat</p>
               <a
-                href="mailto:contact@auren.edu.in"
+                href="mailto:sreemedhafoundation@gmail.com"
                 className="mt-1 block break-all text-[14px] font-semibold text-heading-dark hover:text-secondary"
               >
-                contact@auren.edu.in
+                sreemedhafoundation@gmail.com
               </a>
             </div>
             <a
               data-inner
-              href="mailto:admissions@auren.edu.in"
+              href="mailto:sreemedhafoundation@gmail.com"
               className={ACTION}
             >
               <Send size={13} />

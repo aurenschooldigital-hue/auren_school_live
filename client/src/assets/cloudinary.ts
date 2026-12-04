@@ -29,7 +29,7 @@ const cloudinary = {
   },
 
   eventsNews: {
-    hero: "https://res.cloudinary.com/aurenschool/image/upload/v1795667414/EventsBanner.webp",
+    hero: "https://res.cloudinary.com/aurenschool/image/upload/v1796377763/Eventbanner.webp",
     event: "https://res.cloudinary.com/aurenschool/image/upload/v1795667416/Event.webp",
   },
 

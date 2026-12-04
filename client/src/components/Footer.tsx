@@ -193,10 +193,10 @@ const Footer: React.FC = () => {
             <li className="flex items-center gap-2">
               <Mail size={14} className="shrink-0 text-secondary" />
               <a
-                href="mailto:admissions@auren.edu.in"
+                href="mailto:sreemedhafoundation@gmail.com"
                 className="hover:text-white"
               >
-                admissions@auren.edu.in
+                sreemedhafoundation@gmail.com
               </a>
             </li>
             <li className="flex items-center gap-2">
@@ -205,8 +205,8 @@ const Footer: React.FC = () => {
             </li>
             <li className="flex items-center gap-2">
               <Phone size={14} className="shrink-0 text-secondary" />
-              <a href="tel:+910000000000" className="hover:text-white">
-                +91 00000 00000
+              <a href="tel:919738779999" className="hover:text-white">
+                +91 97387 79999
               </a>
             </li>
           </ul>

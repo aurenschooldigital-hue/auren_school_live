@@ -91,7 +91,6 @@ const LeadList: React.FC<{
   </ul>
 );
 
-
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
 /* ------------------------------------------------------------------ */
@@ -206,9 +205,10 @@ const CLAUSES: Clause[] = [
         <P>
           Auren International School (hereinafter referred to as “the School”,
           “we”, “us”, or “our”), registered under the educational charter of
-          Andhra Pradesh and situated at EMC Kopparthy, Kadapa District, Andhra
-          Pradesh 516003, India, exercises uncompromising stewardship over all
-          personal information entrusted to our institution.
+          Andhra Pradesh and situated at Putampalli, Near Yogi Vemana
+          University, Kadapa, YSR Kadapa District, Andhra Pradesh - 516004,
+          India, exercises uncompromising stewardship over all personal
+          information entrusted to our institution.
         </P>
         <P>
           This comprehensive Privacy Policy delineates our protocols regarding
@@ -589,7 +589,7 @@ const CLAUSES: Clause[] = [
           browser configurations. To inspect our detailed cookie registry and
           toggle preference switches, please inspect our dedicated{" "}
           <Link
-            href="/cookie-policy"
+            href="#"
             className="font-semibold text-heading-dark underline decoration-secondary underline-offset-4 transition-colors hover:text-secondary"
           >
             Institutional Cookie Policy
@@ -600,7 +600,7 @@ const CLAUSES: Clause[] = [
     ),
   },
   /* ---- Clauses 10–13: the supplied PDF ended after clause 09 ---- */
-{
+  {
     id: "guardian-rights",
     toc: "Parental & Guardian Rights",
     icon: Users,
@@ -645,16 +645,16 @@ const CLAUSES: Clause[] = [
     body: (
       <>
         <P>
-          Auren International School primarily stores and processes all scholastic
-          and personal records within secure cloud infrastructure located within
-          the sovereign territory of <B>India</B>.
+          Auren International School primarily stores and processes all
+          scholastic and personal records within secure cloud infrastructure
+          located within the sovereign territory of <B>India</B>.
         </P>
         <P>
           In specific academic instances—such as registering scholars for
           international curricula (e.g., Cambridge Assessment International
           Education) or overseas academic symposia—necessary candidate details
-          may be shared internationally under strict standard contractual clauses
-          ensuring equivalent data protection safeguards.
+          may be shared internationally under strict standard contractual
+          clauses ensuring equivalent data protection safeguards.
         </P>
       </>
     ),
@@ -669,13 +669,14 @@ const CLAUSES: Clause[] = [
       <>
         <P>
           The School reserves the periodic prerogative to update or revise this
-          Privacy Policy to mirror institutional developments, enhanced technical
-          safeguards, or statutory education governance enactments.
+          Privacy Policy to mirror institutional developments, enhanced
+          technical safeguards, or statutory education governance enactments.
         </P>
         <P>
-          Material revisions will be notified through the official family communication
-          portal and published on this page with an amended timestamp. Continued use of
-          school digital services confirms formal acceptance of the updated terms.
+          Material revisions will be notified through the official family
+          communication portal and published on this page with an amended
+          timestamp. Continued use of school digital services confirms formal
+          acceptance of the updated terms.
         </P>
       </>
     ),
@@ -704,8 +705,8 @@ const CLAUSES: Clause[] = [
                 Data Governance Secretariat
               </p>
               <p className="mt-0.5 text-[13px] text-heading-dark/75">
-                Auren International School, EMC Kopparthy, Kadapa District,
-                Andhra Pradesh 516003, India
+                Putampalli, Near Yogi Vemana University, Kadapa, YSR Kadapa
+                District, Andhra Pradesh - 516004, India
               </p>
             </div>
           </div>
@@ -716,10 +717,10 @@ const CLAUSES: Clause[] = [
                 Electronic Mail (Data Officer)
               </p>
               <a
-                href="mailto:admissions@auren.edu.in"
-                className="mt-0.5 inline-block text-[13px] text-heading-dark/75 transition-colors hover:text-secondary"
+                href="mailto:sreemedhafoundation@gmail.com"
+                className="mt-0.5 inline-block break-all text-[13px] text-heading-dark/75 transition-colors hover:text-secondary"
               >
-                admissions@auren.edu.in
+                sreemedhafoundation@gmail.com
               </a>
             </div>
           </div>

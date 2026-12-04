@@ -214,7 +214,7 @@ const AboutLearnability: React.FC = () => {
               </p>
               <div data-inner>
                 <LinkLabel
-                  href="/learning"
+                  href="#"
                   label="Experiential Immersion"
                 />
               </div>
@@ -266,7 +266,7 @@ const AboutLearnability: React.FC = () => {
                 flourish.
               </p>
               <div data-inner>
-                <LinkLabel href="/learning" label="Learner Agency" />
+                <LinkLabel href="#" label="Learner Agency" />
               </div>
             </div>
           </article>
