@@ -173,7 +173,7 @@ const FacultyRoles: React.FC = () => {
       id="roles"
       className="relative scroll-mt-20 bg-[#f4f3ee]"
     >
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head>
           <p
             data-eyebrow

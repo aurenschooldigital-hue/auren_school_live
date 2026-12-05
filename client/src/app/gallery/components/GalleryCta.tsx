@@ -124,7 +124,7 @@ const GalleryCta: React.FC = () => {
       />
       <div className="absolute inset-x-0 top-0 h-px bg-white/10" />
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <span
             data-badge

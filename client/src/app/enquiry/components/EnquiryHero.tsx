@@ -222,7 +222,7 @@ const EnquiryHero: React.FC = () => {
 
       {/* ---------- Band 2 : feature ---------- */}
       <div data-feature className="bg-section">
-        <div className={`${CONTAINER} py-16`}>
+        <div className={`${CONTAINER} py-20`}>
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
             {/* copy */}
             <div>

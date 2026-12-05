@@ -216,7 +216,7 @@ const PrivacyHero: React.FC = () => {
         </div>
       </div>
 
-      <div className={`${CONTAINER} relative py-16 md:py-20`}>
+      <div className={`${CONTAINER} relative py-20`}>
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,470px)] lg:gap-12">
           {/* ---------- Left ---------- */}
           <div>

@@ -141,8 +141,8 @@ const BeyondHero: React.FC = () => {
   );
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-section">
-      <div className={`${CONTAINER} py-10 sm:py-12 lg:py-16`}>
+    <section ref={root} className="relative overflow-hidden">
+      <div className={`${CONTAINER} py-20`}>
         <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
           <p
             data-pill
@@ -180,7 +180,7 @@ const BeyondHero: React.FC = () => {
         {/* Image card */}
         <div
           data-card
-          className="relative mt-8 aspect-[3/4] w-full overflow-hidden rounded-lg shadow-[0_40px_80px_-40px_rgba(10,33,72,0.55)] will-change-[clip-path] sm:mt-12 sm:aspect-[16/9] lg:aspect-[16/7]"
+          className="relative mt-8 aspect-[3/4] w-full overflow-hidden rounded-lg will-change-[clip-path] sm:mt-12 sm:aspect-[16/9] lg:aspect-[16/7]"
         >
           <div
             data-card-img

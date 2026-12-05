@@ -112,7 +112,7 @@
 
 //   return (
 //     <section ref={root} className="relative overflow-hidden bg-white">
-//       <div className={`${CONTAINER} py-16`}>
+//       <div className={`${CONTAINER} py-20`}>
 //         {/* Heading */}
 //         <div
 //           data-head-wrap
@@ -461,22 +461,25 @@ const EditorialSpotlight: React.FC = () => {
     { scope: root, dependencies: [loading, spotlightEvent] },
   );
 
-  if (loading) {
-    return (
-      <section className="relative overflow-hidden bg-white py-16">
-        <div className={`${CONTAINER}`}>
-          <div className="h-[450px] w-full animate-pulse rounded-md bg-section-alt" />
-        </div>
-      </section>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <section className="relative overflow-hidden bg-white py-20">
+  //       <div className={`${CONTAINER}`}>
+  //         <div className="h-[450px] w-full animate-pulse rounded-md bg-section-alt" />
+  //       </div>
+  //     </section>
+  //   );
+  // }
 
-  // If no published news items exist, render nothing safely
-  if (!spotlightEvent) return null;
+  // // If no published news items exist, render nothing safely
+  // if (!spotlightEvent) return null;
+
+    /* loading / error / no news: hide the whole section, no blank gap */
+  if (loading || !spotlightEvent) return null;
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         {/* Heading */}
         <div
           data-head-wrap

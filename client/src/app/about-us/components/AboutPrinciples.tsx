@@ -134,20 +134,23 @@ const AboutPrinciples: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap>
           <p
             data-eyebrow
             className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-secondary sm:text-[11px]"
           >
             {/* <span aria-hidden="true" className="h-px w-6 bg-secondary sm:w-8" /> */}
-            Chapter 04 / Purpose &amp; Direction
+            Chapter 03 / Purpose &amp; Direction
           </p>
           <h2
             aria-label="Guiding Principles for a Changing World."
             className="mt-3 font-heading text-3xl font-normal leading-[1.15] text-heading-dark md:text-4xl lg:text-5xl"
           >
-            <SplitWords text="Guiding Principles for a Changing World." />
+            <SplitWords text="Guiding Principles for a " />
+            <span className="text-secondary">
+              <SplitWords text="Changing World." />
+            </span>
           </h2>
         </div>
 

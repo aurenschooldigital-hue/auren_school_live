@@ -109,7 +109,7 @@ const AboutPrincipal: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-section">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap>
           <p
             data-eyebrow

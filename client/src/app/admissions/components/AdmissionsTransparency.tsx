@@ -198,7 +198,7 @@ const AdmissionsTransparency: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-[#f4f3ee]">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         {/* Header */}
         <div
           data-head

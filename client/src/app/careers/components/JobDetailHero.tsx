@@ -296,7 +296,7 @@ const onJobLoadedRef = useRef(onJobLoaded);
   if (!id || error || !job) {
     return (
       <section className="relative overflow-hidden bg-white">
-        <div className={`${CONTAINER} py-16 text-center`}>
+        <div className={`${CONTAINER} py-20 text-center`}>
           <p className="font-heading text-2xl font-semibold text-heading-dark">
             {!id
               ? "Job opening identifier is missing."

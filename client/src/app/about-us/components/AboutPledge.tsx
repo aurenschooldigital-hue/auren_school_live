@@ -120,13 +120,13 @@ const AboutPledge: React.FC = () => {
         className="pointer-events-none absolute left-0 top-0 -z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/[0.08] blur-[120px]"
       />
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <p
             data-eyebrow
             className="text-[10px] font-semibold uppercase tracking-[0.3em] text-secondary sm:text-[11px]"
           >
-            Chapter 11 / Our Golden Pledge
+            Chapter 04 / Our Golden Pledge
           </p>
 
           <h2
@@ -182,7 +182,7 @@ const AboutPledge: React.FC = () => {
                 href="/admissions"
                 className="group relative flex items-center justify-center overflow-hidden border border-secondary/70 px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary"
               >
-                <span className="absolute inset-0 -translate-y-full bg-secondary transition-transform duration-500 ease-out group-hover:translate-y-0" />
+                <span className="absolute inset-0 -translate-x-full bg-white transition-transform duration-500 ease-out group-hover:translate-x-0" />
                 <span className="relative transition-colors duration-500 group-hover:text-heading-dark">
                   Explore Admissions 2027–28
                 </span>

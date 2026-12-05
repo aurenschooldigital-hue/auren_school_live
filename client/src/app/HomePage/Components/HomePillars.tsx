@@ -115,7 +115,7 @@ const HomePillars: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap className="max-w-3xl">
           <p
             data-eyebrow

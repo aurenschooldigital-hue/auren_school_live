@@ -59,7 +59,7 @@ const BeyondCta: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <span
             data-rule

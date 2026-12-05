@@ -92,7 +92,7 @@ const DocumentationEthos: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="grid items-center gap-14 lg:grid-cols-2 xl:gap-20">
           {/* Text */}
           <div className="max-w-xl">

@@ -81,7 +81,7 @@ const FaqUnanswered: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-[#f4f3ee]">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-card
           className="relative overflow-hidden rounded-xl bg-white px-6 py-8 shadow-[0_4px_24px_-18px_rgba(10,33,72,0.35)] will-change-[clip-path] sm:px-10 sm:py-10 lg:px-12"

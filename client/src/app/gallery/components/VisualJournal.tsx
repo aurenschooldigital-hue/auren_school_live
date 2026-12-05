@@ -200,6 +200,9 @@ const VisualJournal: React.FC = () => {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
+  /* no images (loading / error / empty): hide the whole section, no blank gap */
+  if (frames.length === 0) return null;
+
   return (
     <section ref={root} className="relative bg-white">
       <div className={`${CONTAINER} pt-8 pb-16`}>

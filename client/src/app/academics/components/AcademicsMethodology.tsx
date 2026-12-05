@@ -14,49 +14,41 @@ const CONTAINER =
 const METHODS = [
   {
     title: "Activity-Based Learning",
-    tag: "Tactile",
     text: "Engaging children through purposeful doing, physical manipulation of concrete apparatus, and kinesthetic exploration that transforms passive observation into lively cognition.",
     foot: "Concrete to Abstract",
   },
   {
     title: "Experiential Learning",
-    tag: "Field & Action",
     text: "Rooted in Kolb's learning cycle—concrete experience, reflective observation, abstract conceptualisation, and active experimentation within our 40-acre natural campus environment.",
     foot: "Reflective Practice",
   },
   {
     title: "Project-Based Learning",
-    tag: "Synthesis",
     text: "In-depth multi-week collaborative inquiries addressing authentic, complex real-world prompts, culminating in public student exhibitions and substantive solutions.",
     foot: "Real-World Impact",
   },
   {
     title: "Inquiry-Based Learning",
-    tag: "Curiosity",
     text: "Harnessing questions as the engine of discovery. Learners investigate, formulate hypotheses, gather evidence and defend their conclusions through reasoned thinking.",
     foot: "Student Questioning",
   },
   {
     title: "Collaborative Learning",
-    tag: "Team Synergy",
     text: "Structured peer dialogues, team problem solving, and collective deliberation cultivate empathy, articulate communication, and mutual intellectual accountability.",
     foot: "Shared Discovery",
   },
   {
     title: "Multisensory Learning",
-    tag: "Cognition",
     text: "Simultaneously stimulating visual, auditory, and kinesthetic neural pathways ensures deeper cognitive encoding, especially beneficial for varied learning temperaments.",
     foot: "Holistic Retention",
   },
   {
     title: "Technology-Supported",
-    tag: "Augmented Mind",
     text: "Thoughtful digital tools amplify human judgement, simulation modelling and creative ideation while replacing mindless repetition with contemplation and intentional growth.",
     foot: "Human-Tech Synthesis",
   },
   {
     title: "Differentiated Instruction",
-    tag: "Personalised",
     text: "Honoring divergent learning paces by scaffolding content, offering variable challenge tiers, and ensuring every student is neither left behind nor intellectually held back.",
     foot: "Individual Mastery",
   },
@@ -167,8 +159,8 @@ const AcademicsMethodology: React.FC = () => {
   };
 
   return (
-    <section ref={root} className="relative bg-section">
-      <div className={`${CONTAINER} py-16`}>
+    <section ref={root} className="relative">
+      <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap className="max-w-4xl">
           <p
             data-eyebrow
@@ -215,9 +207,6 @@ const AcademicsMethodology: React.FC = () => {
               <div className="relative flex items-baseline justify-between">
                 <span className="font-heading text-xl font-semibold text-secondary transition-transform duration-500 group-hover:translate-x-1">
                   {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="font-bold text-[9px] uppercase tracking-[0.14em] text-heading-dark/80">
-                  {m.tag}
                 </span>
               </div>
 

@@ -215,7 +215,7 @@
 //       id="careers-talent"
 //       className="relative scroll-mt-20 bg-section"
 //     >
-//       <div className={`${CONTAINER} py-16`}>
+//       <div className={`${CONTAINER} py-20`}>
 //         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12 xl:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] xl:gap-16">
 //           {/* ===== Left ===== */}
 //           <div className="lg:sticky lg:top-28">

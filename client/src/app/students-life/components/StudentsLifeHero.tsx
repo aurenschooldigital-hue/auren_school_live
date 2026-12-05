@@ -185,9 +185,9 @@ const StudentsLifeHero: React.FC = () => {
               </div>
             </div>
 
-            <span className="absolute left-3 top-3 bg-heading-dark px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.16em] text-secondary sm:text-[9px]">
+            {/* <span className="absolute left-3 top-3 bg-heading-dark px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.16em] text-secondary sm:text-[9px]">
               Communal Amphitheatre · Morning Assembly · 14.47° N, 78.82° E
-            </span>
+            </span> */}
           </div>
 
           <ul className="grid grid-cols-2 gap-x-4 gap-y-5 bg-heading-dark px-5 py-5 sm:px-8 lg:absolute lg:inset-x-0 lg:bottom-0 lg:grid-cols-4 lg:bg-heading-dark/95">

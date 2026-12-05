@@ -95,7 +95,7 @@ const TermsOverview: React.FC = () => {
       ref={root}
       className="relative border-b border-black/[0.06] bg-white"
     >
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)] lg:gap-0">
           {/* Left */}
           <div className="max-w-xl lg:pr-10">

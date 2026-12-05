@@ -70,14 +70,13 @@ const HomeWelcome: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-section">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="mx-auto flex max-w-6xl flex-col items-center text-center">
           <p
             data-eyebrow
             className="text-[10px] font-semibold uppercase tracking-[0.3em] text-secondary sm:text-[11px]"
           >
-            Welcome to AUREN <span className="mx-1.5 align-middle">•</span> A New
-            Paradigm in Education
+            Welcome to AUREN <span className="mx-1.5 align-middle">•</span> A New Way Of Learning
           </p>
 
           <h2

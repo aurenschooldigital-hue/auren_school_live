@@ -150,7 +150,7 @@ const AcademicsCta: React.FC = () => {
         </svg>
       </div>
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <p
             data-eyebrow
@@ -180,28 +180,15 @@ const AcademicsCta: React.FC = () => {
             truly become.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <div data-btn>
+          <div className="mt-9 flex w-full justify-center">
+            <div data-btn className="w-full sm:w-auto">
               <Link
                 // ref={enquireRef}
                 href="/enquiry"
-                className="group whitespace-nowrap relative inline-flex items-center overflow-hidden bg-secondary px-7 py-4 text-[11px] font-bold uppercase tracking-[0.14em] text-heading-dark"
+                className="group relative flex w-full items-center justify-center overflow-hidden bg-secondary px-6 py-4 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-heading-dark sm:inline-flex sm:w-auto sm:whitespace-nowrap sm:px-8"
               >
                 <span className="absolute inset-0 translate-y-full bg-white transition-transform duration-500 ease-out group-hover:translate-y-0" />
                 <span className="relative">Enquire About Admissions 2027–28</span>
-              </Link>
-            </div>
-            <div data-btn>
-              <Link
-                // ref={downloadRef}
-                href="/enquiry"
-                download
-                className="group relative inline-flex items-center overflow-hidden border border-white/40 px-7 py-4 text-[11px] font-bold uppercase tracking-[0.14em] text-white"
-              >
-                <span className="absolute inset-0 -translate-x-full bg-white transition-transform duration-500 ease-out group-hover:translate-x-0" />
-                <span className="relative transition-colors duration-500 group-hover:text-heading-dark">
-                  Download Academic Curriculum Prospectus
-                </span>
               </Link>
             </div>
           </div>

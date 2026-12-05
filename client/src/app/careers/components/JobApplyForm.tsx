@@ -280,7 +280,7 @@ const JobApplyForm: React.FC<{
       id="apply"
       className="relative scroll-mt-20 bg-[#f4f3ee]"
     >
-      <div className={`${CONTAINER} py-12 md:py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-card
           className="mx-auto max-w-[1264px] rounded-xl bg-white px-5 py-8 shadow-[0_4px_30px_-18px_rgba(10,33,72,0.35)] will-change-[clip-path] sm:px-8 sm:py-10 lg:px-12"

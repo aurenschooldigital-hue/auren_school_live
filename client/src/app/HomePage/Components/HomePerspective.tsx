@@ -70,21 +70,15 @@ const HomePerspective: React.FC = () => {
             { clipPath: "polygon(0 0, 100% 0, 100% 0, 0 0)" },
             {
               clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
-              duration: 1.7,
+              duration: 1.4,
               ease: "expo.inOut",
             },
             0.2,
           )
-          .fromTo(
-            "[data-photo-img]",
-            { scale: 1.3 },
-            { scale: 1, duration: 2.2 },
-            0.2,
-          )
           .from(
             "[data-ratio]",
-            { x: -50, y: 30, opacity: 0, duration: 1.3 },
-            "-=1",
+            { y: 24, opacity: 0, duration: 1 },
+            "-=0.7",
           );
 
         /* count-up for the 1:12 ratio */
@@ -944,31 +938,28 @@ const HomePerspective: React.FC = () => {
         @keyframes phraseShimmerGlow {
           0% {
             text-shadow:
-              0 0 14px rgba(255, 226, 150, 0.6),
-              0 0 30px rgba(212, 175, 55, 0.4);
-            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.3));
+              0 0 10px rgba(255, 226, 150, 0.45),
+              0 0 22px rgba(212, 175, 55, 0.25);
           }
           50% {
             text-shadow:
-              0 0 24px rgba(255, 240, 180, 0.9),
-              0 0 55px rgba(212, 175, 55, 0.7);
-            filter: drop-shadow(0 0 16px rgba(255, 226, 150, 0.55));
+              0 0 16px rgba(255, 240, 180, 0.75),
+              0 0 34px rgba(212, 175, 55, 0.5);
           }
           100% {
             text-shadow:
-              0 0 32px rgba(255, 248, 210, 1),
-              0 0 75px rgba(212, 175, 55, 0.9);
-            filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.75));
+              0 0 22px rgba(255, 248, 210, 0.9),
+              0 0 46px rgba(212, 175, 55, 0.65);
           }
         }
 
         .interactive-phrase.phrase-lit {
           background-size: 100% 1.5px;
           text-shadow:
-            0 0 35px rgba(255, 255, 230, 1),
-            0 0 85px rgba(212, 175, 55, 1);
-          filter: drop-shadow(0 0 28px rgba(255, 230, 140, 0.9));
+            0 0 24px rgba(255, 255, 230, 0.95),
+            0 0 52px rgba(212, 175, 55, 0.85);
         }
+
         .interactive-phrase:focus-visible {
           outline: 1px dashed var(--secondary, #c5a46d);
           outline-offset: 6px;
@@ -1133,7 +1124,7 @@ const HomePerspective: React.FC = () => {
           <circle cx="3" cy="7" r="1.7" fill="#FFF8DD" />
         </svg>
 
-        <div className={`${CONTAINER} relative z-10 py-16`}>
+        <div className={`${CONTAINER} relative z-10 py-20`}>
           <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12 xl:gap-16">
             {/* ---------- Left ---------- */}
             <div ref={leftRef}>
@@ -1192,7 +1183,7 @@ const HomePerspective: React.FC = () => {
                 className="mt-8 max-w-xl border-l-4 border-secondary bg-[#f5f0e6] px-6 py-5 will-change-[clip-path]"
               >
                 <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-heading-dark">
-                  AUREN — The Alchemy of Learning
+                  AUREN — The Art of Learning
                 </p>
                 <p className="mt-2 font-heading text-lg italic leading-snug text-heading-dark/80">
                   “Transforming every learning opportunity into meaningful
@@ -1206,23 +1197,22 @@ const HomePerspective: React.FC = () => {
               ref={photoWrapRef}
               onMouseMove={onMove}
               onMouseLeave={onLeave}
-              className="relative mb-10 lg:mb-0"
+              className="relative md:mb-10 lg:mb-0"
             >
-              <div ref={tiltRef} className="will-change-transform">
+              <div ref={tiltRef}>
                 <div
                   data-photo
                   className="relative aspect-[16/10] w-full overflow-hidden shadow-[0_30px_70px_-30px_rgba(0,0,0,0.6)] will-change-[clip-path]"
                 >
-                  <div
-                    data-photo-img
-                    className="absolute inset-x-0 -top-[8%] h-[116%] will-change-transform"
-                  >
+                  <div data-photo-img className="absolute inset-0">
                     <Image
                       src={Perspective}
                       alt="A teacher and children exploring a terrarium together in a bright classroom"
                       fill
+                      unoptimized
+                      priority
                       sizes="(min-width:1280px) 760px, (min-width:1024px) 52vw, 100vw"
-                      className="object-cover"
+                      className="object-cover object-center"
                     />
                   </div>
                 </div>
@@ -1231,7 +1221,7 @@ const HomePerspective: React.FC = () => {
               <div
                 ref={ratioRef}
                 data-ratio
-                className="absolute -bottom-8 left-3 max-w-[330px] border border-white/10 bg-heading-dark px-5 py-4 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] sm:-left-6 lg:-left-8"
+                className="relative mt-4 w-full border border-white/10 bg-heading-dark px-5 py-4 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] md:absolute md:-bottom-16 md:-left-6 md:mt-0 md:max-w-[310px] lg:-left-8 lg:max-w-[330px]"
               >
                 <p
                   data-count
@@ -1247,7 +1237,7 @@ const HomePerspective: React.FC = () => {
                   every child meaningful space for curiosity, participation, and
                   growth.
                 </p>
-              </div>
+            </div>
             </div>
           </div>
         </div>
@@ -1351,7 +1341,7 @@ const HomePerspective: React.FC = () => {
               Not just prepared for the future. Ready to shape it.
             </p>
             <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-secondary">
-              AUREN – The Alchemy of Learning.
+              AUREN – The Art of Learning.
             </p>
           </div>
         </div>

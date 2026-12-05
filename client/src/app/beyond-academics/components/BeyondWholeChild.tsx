@@ -157,7 +157,7 @@ const BeyondWholeChild: React.FC = () => {
       id="whole-child"
       className="relative border-b border-[#E7E2D9] scroll-mt-20 bg-white"
     >
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-head-wrap
           className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16"

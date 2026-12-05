@@ -180,7 +180,7 @@ try {
 
   if (loading) {
     return (
-      <main className="min-h-[70vh] bg-section py-16">
+      <main className="min-h-[70vh] bg-section py-20">
         <div className={`${CONTAINER} max-w-5xl space-y-6`}>
           <div className="h-6 w-48 animate-pulse rounded bg-black/5" />
           <div className="h-12 w-3/4 animate-pulse rounded bg-black/5" />

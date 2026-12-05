@@ -228,7 +228,7 @@ const TermsHero: React.FC = () => {
         </div>
       </div>
 
-      <div className={`${CONTAINER} relative py-16 md:py-20`}>
+      <div className={`${CONTAINER} relative py-20`}>
         <p
           data-eyebrow
           className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7a5c14] sm:text-[11px]"

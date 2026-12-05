@@ -46,35 +46,14 @@ const GUILDS: Record<string, Guild> = {
     tag: "Computational Mechanics",
     title: "Robotics and Technology Club",
     text: "Introducing computational thinking, basic coding, robotics concepts and technology-led creativity.",
-  },
-  "06": {
-    no: "06",
-    tag: "Culture",
-    title: "Heritage and Culture Club",
-    text: "Exploring India's rich cultural traditions, local heritage, art, history and diverse identities.",
-  },
-  "07": {
-    no: "07",
-    tag: "Discourse",
-    title: "Public Speaking and Debate Club",
-    text: "Building communication, articulation, reasoning, listening and confidence in expressing ideas.",
-  },
-  "08": {
-    no: "08",
-    tag: "Civic Stewardship",
-    title: "Community Service Club",
-    text: "Encouraging empathy, civic responsibility, community participation and meaningful acts of service.",
-  },
+  }
 };
 
-const TOP_RIGHT = [GUILDS["01"], GUILDS["05"]];
+const TOP_RIGHT = [GUILDS["01"], GUILDS["02"]];
 const BOTTOM = [
-  GUILDS["02"],
   GUILDS["03"],
   GUILDS["04"],
-  GUILDS["06"],
-  GUILDS["07"],
-  GUILDS["08"],
+  GUILDS["05"],
 ];
 
 const GuildCard: React.FC<{ g: Guild }> = ({ g }) => (
@@ -132,7 +111,7 @@ const BeyondClubs: React.FC = () => {
 
         const feature = gsap.timeline({
           defaults: { ease: "power4.out" },
-          scrollTrigger: { trigger: "[data-feature]", start: "top 82%" },
+          scrollTrigger: { trigger: "[data-feature]", start: "top 92%" },
         });
         feature
           .fromTo(
@@ -188,7 +167,7 @@ const BeyondClubs: React.FC = () => {
       onMouseMove={onMove}
       className="relative scroll-mt-20 bg-section"
     >
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-head-wrap
           className="mx-auto flex max-w-3xl flex-col items-center text-center"
@@ -224,7 +203,7 @@ const BeyondClubs: React.FC = () => {
         >
           <div
             data-feature
-            className="group relative min-h-[320px] overflow-hidden rounded-xl shadow-[0_30px_60px_-34px_rgba(10,33,72,0.6)] will-change-[clip-path] lg:min-h-[390px]"
+            className="group relative min-h-[320px] overflow-hidden rounded-xl bg-primary shadow-[0_30px_60px_-34px_rgba(10,33,72,0.6)] will-change-[clip-path] lg:min-h-[390px]"
           >
             <div
               data-feature-img
@@ -234,6 +213,7 @@ const BeyondClubs: React.FC = () => {
                 src={Discovery}
                 alt="A teacher guiding children as they build with cardboard and wooden materials in the discovery lab"
                 fill
+                priority
                 sizes="(min-width:1280px) 860px, (min-width:1024px) 58vw, 100vw"
                 className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
               />

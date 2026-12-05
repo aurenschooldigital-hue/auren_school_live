@@ -146,7 +146,7 @@ const EnquirySteps: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-head-wrap
           className="mx-auto flex max-w-3xl flex-col items-center text-center"

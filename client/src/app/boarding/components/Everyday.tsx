@@ -103,7 +103,7 @@ const Everyday: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-[#efede8]">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         {/* Heading */}
         <div data-head-wrap className="relative pb-8">
           <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.6fr)]">

@@ -217,7 +217,7 @@ const AboutFrontier: React.FC = () => {
         </div>
       </div>
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap className="max-w-4xl">
           <p
             data-eyebrow

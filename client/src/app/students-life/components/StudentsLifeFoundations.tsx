@@ -285,7 +285,7 @@ const StudentsLifeFoundations: React.FC = () => {
 
   return (
     <section ref={root} id="foundations" className="relative scroll-mt-20 bg-[#f4f3ee]">
-      <div className={`${CONTAINER} py-12 lg:py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         {/* Header */}
         <div
           data-head-wrap

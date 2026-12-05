@@ -243,7 +243,7 @@ const HomeAdmissionsForm: React.FC = () => {
     <section ref={root} className="relative overflow-hidden bg-heading-dark">
       <div className="pointer-events-none absolute -left-32 top-10 h-[380px] w-[380px] rounded-full bg-secondary/[0.07] blur-[120px]" />
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14 xl:gap-20">
           {/* ---------- Left ---------- */}
           <div>

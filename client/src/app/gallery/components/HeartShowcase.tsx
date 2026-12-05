@@ -86,6 +86,7 @@ const HeartShowcase: React.FC = () => {
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
   const [photos, setPhotos] = useState<string[]>([]);
   const polaroids = createPolaroids(photos);
+  const hasPhotos = photos.length > 0;
   const isSpread = useRef(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -203,6 +204,7 @@ const HeartShowcase: React.FC = () => {
 
   useGSAP(
     () => {
+      if (!hasPhotos) return;
       const mm = gsap.matchMedia();
 
       gsap.utils.toArray<HTMLElement>("[data-pol]").forEach((el) => {
@@ -236,7 +238,7 @@ const HeartShowcase: React.FC = () => {
 
       return () => mm.revert();
     },
-    { scope: root },
+    { scope: root, dependencies: [hasPhotos], revertOnUpdate: true },
   );
 
   const onCardEnter = (
@@ -274,10 +276,13 @@ const HeartShowcase: React.FC = () => {
     });
   };
 
+  /* no photos (loading / error / empty): hide the whole section, no blank gap */
+  if (!hasPhotos) return null;
+
   return (
     <section
       ref={root}
-      className="relative overflow-hidden bg-white py-14 md:py-16"
+      className="relative overflow-hidden bg-white py-20"
     >
       <div className={CONTAINER}>
         {/* Heart Mosaic Canvas */}

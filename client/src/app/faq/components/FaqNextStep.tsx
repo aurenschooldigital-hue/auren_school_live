@@ -120,7 +120,7 @@ const FaqNextStep: React.FC = () => {
         className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-secondary/60 via-secondary/20 to-transparent"
       />
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-12">
           <div className="max-w-3xl">
             <p

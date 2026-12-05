@@ -26,9 +26,7 @@ const PRINCIPAL = {
     "“An academic community must be a sanctuary of high standards and gentle patience. At AUREN, our faculty does not regard children as vessels to be filled, but as sacred fires to be kindled. We lead by balancing classical intellectual rigor with profound pastoral care, cultivating both sharp intellects and honorable hearts.”",
   chips: [
     "20+ Years Leadership in CBSE & International Schools",
-    "NEP Curriculum Specialist",
-    "[Mock Profile Placeholder]",
-  ],
+    "NEP Curriculum Specialist"  ],
   src: Principal,
 };
 
@@ -43,7 +41,7 @@ type Mentor = {
 const MENTORS: Mentor[] = [
   {
     role: "Coordinator: Pre-KG to Class II",
-    name: "Mrs. Ananya Sharma",
+    name: "Ms. Ananya sharma",
     creds: "M.Ed. Early Childhood, B.Ed.",
     bio: "Specialist in sensory-based early learning and phonetic play architectures with 12 years of nursery-to-primary mentorship experience.",
     src: FacultyOne,
@@ -57,7 +55,7 @@ const MENTORS: Mentor[] = [
   },
   {
     role: "Lead STEM & Mathematics",
-    name: "Mr. K. S. Ramanathan",
+    name: "Ms. Keerthana",
     creds: "M.Sc. Applied Mathematics, B.Ed.",
     bio: "Champion of spatial problem solving, mathematical modeling, and making numbers intuitive rather than intimidating.",
     src: FacultyThree,
@@ -218,8 +216,8 @@ const AcademicsFaculty: React.FC = () => {
   );
 
   return (
-    <section ref={root} className="relative bg-section">
-      <div className={`${CONTAINER} py-16`}>
+    <section ref={root} className="relative">
+      <div className={`${CONTAINER} py-20`}>
         {/* Heading */}
         <div data-head-wrap className="relative pb-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -228,12 +226,12 @@ const AcademicsFaculty: React.FC = () => {
                 data-eyebrow
                 className="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary"
               >
-                Section F · Teaching Faculty &amp; Mentors
+                Section D · Teaching Faculty &amp; Mentors
               </p>
-              <h2
-                aria-label="Our Academic Mentors & Leadership"
-                className="mt-3 max-w-xl font-heading text-3xl font-normal leading-[1.15] text-heading-dark md:text-4xl lg:text-5xl"
-              >
+             <h2
+  aria-label="Our Academic Mentors & Leadership"
+  className="mt-3 max-w-none font-heading text-3xl font-normal leading-[1.15] text-heading-dark md:text-4xl lg:whitespace-nowrap lg:text-5xl"
+>
                 <SplitWords text="Our Academic Mentors & Leadership" />
               </h2>
               <p
@@ -245,12 +243,6 @@ const AcademicsFaculty: React.FC = () => {
                 inspire by example.
               </p>
             </div>
-            <p
-              data-fade
-              className="w-fit border border-black/10 bg-white px-3 py-2 font-mono text-[10px] uppercase text-heading-dark/65"
-            >
-              [Editable Faculty Roster — Mock Profiles]
-            </p>
           </div>
           <span
             data-rule
@@ -356,22 +348,22 @@ const AcademicsFaculty: React.FC = () => {
                 {m.bio}
               </p>
 
-              <p className="mt-auto border-t border-black/10 pt-3 font-mono text-[10px] text-heading-dark/50">
+              {/* <p className="mt-auto border-t border-black/10 pt-3 font-mono text-[10px] text-heading-dark/50">
                 <span className="block h-4" />
                 [Mock Profile Placeholder]
-              </p>
+              </p> */}
             </li>
           ))}
         </ul>
 
-        <p
+        {/* <p
           data-note
           className="mt-8 border border-dashed border-black/20 px-4 py-4 text-center text-[11px] leading-relaxed text-heading-dark/70"
         >
           Faculty appointments are governed by CBSE guidelines and rigorous
           pedagogical evaluations. Full institutional faculty dossiers and
           subject mentor allocations are published upon session commencement.
-        </p>
+        </p> */}
       </div>
     </section>
   );

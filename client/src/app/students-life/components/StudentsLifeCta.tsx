@@ -152,7 +152,7 @@ const StudentsLifeCta: React.FC = () => {
         className="pointer-events-none absolute left-0 top-0 -z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/[0.09] blur-[110px]"
       />
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <div className="flex items-center gap-4">
             {/* <span

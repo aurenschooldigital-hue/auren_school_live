@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import {
-  ArrowRight,
+  // ArrowRight,
   Car,
   Check,
   Compass,
@@ -11,7 +11,7 @@ import {
   Lock,
   MapPin,
   Plane,
-  ShieldCheck,
+  // ShieldCheck,
   Train,
 } from "lucide-react";
 import gsap from "gsap";
@@ -161,12 +161,12 @@ const ContactMap: React.FC = () => {
     }
   };
 
-  const goVisit = (e: React.MouseEvent) => {
-    e.preventDefault();
-    document
-      .getElementById("visit")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  // const goVisit = (e: React.MouseEvent) => {
+  //   e.preventDefault();
+  //   document
+  //     .getElementById("visit")
+  //     ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  // };
 
   return (
     <section
@@ -174,7 +174,7 @@ const ContactMap: React.FC = () => {
       id="campus-map"
       className="relative scroll-mt-20 bg-section"
     >
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap>
           <p
             data-eyebrow
@@ -231,7 +231,7 @@ const ContactMap: React.FC = () => {
                 type="button"
                 onClick={copyCoords}
                 aria-label="Copy coordinates"
-                className="flex items-center gap-1.5 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.06em] text-heading-dark transition-colors hover:bg-heading-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary"
+                className="flex items-center gap-1.5 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.06em] text-heading-dark transition-colors hover:bg-heading-dark hover:text-white focus-visible:outline  focus-visible:outline-secondary"
               >
                 {copied ? <Check size={11} /> : <Copy size={11} />}
                 <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
@@ -351,41 +351,6 @@ const ContactMap: React.FC = () => {
                 </div>
               </div>
 
-              <div
-                data-inner
-                className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-heading-dark/80">
-                  <li className="flex items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="font-heading text-sm font-bold text-heading-dark"
-                    >
-                      P
-                    </span>
-                    Visitor Parking at Gate 01
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ShieldCheck size={14} className="text-secondary" />
-                    Security Clearance Checkpoint
-                  </li>
-                </ul>
-                <a
-                  // ref={dossierRef}
-                  href="#visit"
-                  onClick={goVisit}
-                  className="group relative inline-flex w-full items-center justify-between gap-6 overflow-hidden bg-heading-dark px-5 py-3.5 text-[13px] font-semibold text-white sm:w-fit"
-                >
-                  <span className="absolute inset-0 -translate-x-full bg-secondary transition-transform duration-500 ease-out group-hover:translate-x-0" />
-                  <span className="relative transition-colors duration-500 group-hover:text-heading-dark">
-                    Request Route Dossier
-                  </span>
-                  <ArrowRight
-                    size={14}
-                    className="relative transition-colors duration-500 group-hover:text-heading-dark"
-                  />
-                </a>
-              </div>
             </div>
 
             <div data-tiles className="grid gap-5 sm:grid-cols-2">

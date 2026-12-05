@@ -218,14 +218,14 @@ const stages = useMemo(
       ),
     [jobs, stage, subject]
   );
-
   const visible = filtered.slice(0, count);
   const hasMore = filtered.length > count;
+  const hasJobs = jobs.length > 0;
 
   /* Scroll reveals */
   useGSAP(
     () => {
-      if (loading) return;
+      if (loading || !hasJobs) return;
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -273,7 +273,7 @@ const stages = useMemo(
 
       return () => mm.revert();
     },
-    { scope: root, dependencies: [loading] }
+    { scope: root, dependencies: [loading, hasJobs] }
   );
 
   /* Re-flow on filter / load more */
@@ -322,12 +322,15 @@ const stages = useMemo(
     setCount((c) => c + STEP);
   };
 
+  /* backend returned nothing (loading / error / no vacancies): hide the section */
+  if (!hasJobs) return null;
+
   return (
     <section
       ref={root}
       id="careers-vacancies"
       className="relative scroll-mt-20 bg-white"
-    >
+    > 
       <div className={`${CONTAINER} pt-16 pb-8`}>
         {/* Heading + filters */}
         <div

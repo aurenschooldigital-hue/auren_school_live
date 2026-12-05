@@ -18,40 +18,38 @@ const QUOTE =
 
 const AREAS = [
   {
-    kicker: "Kinetic Arena",
+  
     title: "Indoor & Outdoor Sports",
     text: "Opportunities to develop agility, coordination and sporting skills through individual and team activities.",
-    tags: "Badminton · Table Tennis · Basketball · Futsal",
   },
   {
-    kicker: "Track & Field",
+  
     title: "Athletics",
     text: "Encouraging speed, endurance, balance and determination through age-appropriate athletic activities.",
-    tags: "Running · Long Jump · Endurance Running",
+
   },
   {
-    kicker: "Collective Synchrony",
+  
     title: "Team Games",
     text: "Learning cooperation, communication, strategic thinking and sportsmanship through shared challenges.",
-    tags: "Football · Cricket Nets · Volleyball",
+    
   },
   {
-    kicker: "Kinetic Equilibrium",
+
     title: "Yoga & Mindful Fitness",
     text: "Developing flexibility, concentration, body awareness and emotional balance through mindful movement.",
-    tags: "Pranayama · Postural Balance · Core Strength",
+    
   },
   {
-    kicker: "Somatic Literacy",
+    
     title: "Physical Wellness",
     text: "Building healthy habits through movement, fitness awareness and an understanding of personal well-being.",
-    tags: "Nutritional Science · Ergonomics · Recovery Cycles",
+  
   },
   {
-    kicker: "Championship Character",
     title: "Sports Competitions",
     text: "Celebrating participation, determination, fair play and the ability to learn from both success and setbacks.",
-    tags: "Inter-House Leagues · Annual Sports Gala · Meets",
+   
   },
 ];
 
@@ -189,7 +187,7 @@ const BeyondSports: React.FC = () => {
 
   return (
     <section ref={root} id="sports" className="relative scroll-mt-20 bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         {/* Heading */}
         <div data-head-wrap className="max-w-5xl">
           <p
@@ -302,11 +300,11 @@ const BeyondSports: React.FC = () => {
           onMouseMove={onMove}
           className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10"
         >
-          {AREAS.map((a, i) => (
+          {AREAS.map((a) => (
             <li
               key={a.title}
               data-area
-              className="group relative flex flex-col overflow-hidden rounded-lg border border-black/[0.07] bg-section p-6 transition-all duration-500 ease-out hover:-translate-y-2 hover:border-secondary/60 hover:shadow-[0_28px_48px_-28px_rgba(10,33,72,0.4)]"
+              className="group relative flex flex-col overflow-hidden rounded-lg border border-black/[0.07] p-6 transition-all duration-500 ease-out hover:-translate-y-2 hover:border-secondary/60 hover:shadow-[0_28px_48px_-28px_rgba(10,33,72,0.4)]"
             >
               <span
                 aria-hidden="true"
@@ -318,18 +316,14 @@ const BeyondSports: React.FC = () => {
               />
               <span className="absolute left-0 top-0 h-[2px] w-0 bg-secondary transition-all duration-700 ease-out group-hover:w-full" />
 
-              <p className="relative font-mono text-[10px] uppercase tracking-[0.14em] text-secondary">
-                Area {String(i + 1).padStart(2, "0")} · {a.kicker}
-              </p>
+             
               <h3 className="relative mt-3 font-heading text-xl font-bold text-heading-dark">
                 {a.title}
               </h3>
               <p className="relative mt-2 text-[13px] leading-[1.75] text-heading-dark/65">
                 {a.text}
               </p>
-              <p className="relative mt-auto pt-5 text-[10px] font-bold uppercase tracking-[0.06em] text-heading-dark/80">
-                {a.tags}
-              </p>
+            
             </li>
           ))}
         </ul>

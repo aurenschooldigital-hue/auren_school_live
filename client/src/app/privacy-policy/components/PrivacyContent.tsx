@@ -934,7 +934,7 @@ const PrivacyContent: React.FC = () => {
 
   return (
     <section ref={root} className="relative">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="grid items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[290px_minmax(0,1fr)] xl:gap-10">
           {/* ===== Sidebar (pinned by GSAP on desktop) ===== */}
           <aside data-sidebar className="flex flex-col gap-4">

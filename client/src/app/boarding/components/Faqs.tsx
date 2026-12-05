@@ -96,7 +96,7 @@ const Faqs: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-[#f5f5f5]">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-14 xl:gap-20">
           {/* Left */}
           <div data-head-wrap className="lg:sticky lg:top-28">
@@ -169,7 +169,7 @@ const Faqs: React.FC = () => {
                       aria-expanded={isOpen}
                       aria-controls={`faq-panel-${i}`}
                       onClick={() => setOpen(isOpen ? null : i)}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-heading text-base font-semibold text-heading-dark transition-colors hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary md:text-lg"
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-heading text-base font-semibold text-heading-dark transition-colors hover:text-secondary focus-visible:outline focus-visible:outline-secondary md:text-lg"
                     >
                       {f.q}
                       <ChevronDown

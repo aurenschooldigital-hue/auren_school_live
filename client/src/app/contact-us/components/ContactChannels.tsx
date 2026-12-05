@@ -106,7 +106,7 @@ const ContactChannels: React.FC = () => {
 
   return (
     <section ref={root} id="connect" className="relative scroll-mt-20 bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap className="relative">
           <p
             data-eyebrow

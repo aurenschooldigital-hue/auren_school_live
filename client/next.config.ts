@@ -3,18 +3,21 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   devIndicators: false,
 
-images: {
-  remotePatterns: [
-    {
-      protocol: "https",
-      hostname: "res.cloudinary.com",
-    },
-    {
-      protocol: "https",
-      hostname: "images.unsplash.com",
-    },
-  ],
-},
+  images: {
+    loaderFile: "./image-loader.ts",
+    formats: ["image/webp"],
+    qualities: [90],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+      },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+    ],
+  },
 
   turbopack: {
     rules: {

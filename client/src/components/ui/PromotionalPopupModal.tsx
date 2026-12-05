@@ -128,7 +128,7 @@ const PromotionalPopupModal: React.FC = () => {
       {/* Centered 500x500px Square Modal */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative aspect-square w-full max-w-[400px] overflow-hidden border border-secondary/50 bg-white shadow-[0_28px_60px_-15px_rgba(10,33,72,0.75)]"
+        className="relative aspect-square w-full max-w-[500px] overflow-hidden border border-secondary/50 bg-white shadow-[0_28px_60px_-15px_rgba(10,33,72,0.75)]"
       >
         <button
           type="button"

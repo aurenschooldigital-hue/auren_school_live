@@ -192,7 +192,7 @@ const StudentsLifeTimetable: React.FC = () => {
       id="school-life"
       className="relative scroll-mt-20 overflow-hidden bg-white"
     >
-      <div className={`${CONTAINER} pt-8 pb-16`}>
+      <div className={`${CONTAINER} pt-10 pb-20`}>
         <h2
           data-head
           aria-label={HEADING}

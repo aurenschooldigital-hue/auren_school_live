@@ -1,9 +1,5 @@
-import {
-  Playfair_Display,
-  Manrope,
-  Cormorant_Garamond,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Outfit, Nunito_Sans } from "next/font/google";
 
 import "./globals.css";
 import ScrollToTop from "@/utils/ScrollToTop";
@@ -14,54 +10,52 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import PromotionalPopupModal from "@/components/ui/PromotionalPopupModal";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const nunitoSans = Nunito_Sans({
+  variable: "--font-nunito-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-export const metadata = {
-  title: "Auren International School | Co-Educational School in Kadapa",
+export const metadata: Metadata = {
+  title: "International School in Kadapa | AUREN International School",
   description:
-    "Auren International School, EMC Kopparthy, Kadapa. Inaugural admissions AY 2027–28 for Pre-KG to Grade 8, with a CBSE pathway aligned to NEP 2020 and NCF.",
+    "Explore AUREN International School, Kadapa. Discover a progressive approach to education focused on experiential learning, critical thinking, creativity and future-ready skills.",
   keywords: [
-    "Auren International School",
-    "Auren International School Kadapa",
-    "international school in Kadapa",
-    "best school in Kadapa",
-    "CBSE school in Kadapa",
-    "co-educational school in Kadapa",
-    "residential school in Kadapa",
-    "boarding school in Kadapa",
-    "day and residential school Kadapa",
-    "school admissions Kadapa 2027-28",
-    "Pre-KG to Grade 8 school Kadapa",
-    "NEP 2020 school Andhra Pradesh",
-    "school in Kopparthy Kadapa",
-    "EMC Kopparthy school",
-    "top schools in Andhra Pradesh",
-    "primary school admissions Kadapa",
-    "inquiry based learning school India",
+    "International School in Kadapa",
+    "Schools in Kadapa",
+    "Best Schools in Kadapa",
+    "School Admissions in Kadapa",
+    "Future Ready Education",
+    "Experiential Learning School",
+    "Skill Based Learning",
+    "Progressive Education",
+    "Modern Education in Kadapa",
+    "AUREN International School",
   ],
+  authors: [{ name: "AUREN International School" }],
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "AUREN International School, Kadapa | A New Vision of Learning",
+    description:
+      "Discover AUREN's vision of future-ready education, where academic foundations, experiential learning, creativity and technology come together.",
+    type: "website",
+    siteName: "AUREN International School",
+    locale: "en_IN",
+  },
   manifest: "/manifest.json",
   icons: {
     icon: "/favicon.ico",
@@ -78,7 +72,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${playfair.variable} ${manrope.variable} ${cormorant.variable} ${jakarta.variable} h-full antialiased`}
+      className={`${outfit.variable} ${nunitoSans.variable} h-full antialiased`}
     >
       <body className="flex flex-col">
         <ScrollToTop />

@@ -117,7 +117,7 @@ const FacultyCta: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-[#f4f3ee]">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-card
           className="border border-black/[0.06] bg-white px-6 py-10 shadow-[0_4px_24px_-18px_rgba(10,33,72,0.3)] sm:px-10 lg:px-16 lg:py-[72px]"

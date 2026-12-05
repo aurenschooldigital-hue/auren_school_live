@@ -14,28 +14,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
-const STUDIOS = [
-  {
-    kicker: "01 / Drawing & Painting",
-    title: "Observation & Pigment",
-    text: "Botanical sketching, perspective drafting, charcoal contouring, gouache, watercolours, and botanical pigment harvesting from campus flora.",
-  },
-  {
-    kicker: "02 / Craft & Design",
-    title: "Applied Craftsmanship",
-    text: "Loom weaving, geometric origami paper engineering, rudimentary joinery, bookbinding, and regional textile preservation methodologies.",
-  },
-  {
-    kicker: "03 / Sculpture",
-    title: "Spatial Architecture",
-    text: "Discovering shape, texture, balance and structure through clay modelling, sculpture and three-dimensional art.",
-  },
-  {
-    kicker: "04 / Art Exhibitions",
-    title: "Creative Expression",
-    text: "Celebrating imagination and individuality by giving children opportunities to present, share and appreciate creative work.",
-  },
-];
+
 
 const BeyondAtelier: React.FC = () => {
   const root = useRef<HTMLElement>(null);
@@ -153,19 +132,9 @@ const BeyondAtelier: React.FC = () => {
       ease: "elastic.out(1, 0.75)",
     });
 
-  const onCardMove = (e: React.MouseEvent<HTMLUListElement>) => {
-    const card = (e.target as HTMLElement).closest<HTMLElement>(
-      "[data-studio]",
-    );
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    card.style.setProperty("--my", `${e.clientY - r.top}px`);
-  };
-
   return (
     <section ref={root} id="atelier" className="relative scroll-mt-20 bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} pt-16 pb-24`}>
         <div
           data-top
           className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14"
@@ -250,39 +219,7 @@ const BeyondAtelier: React.FC = () => {
           </div>
         </div>
 
-        <ul
-          data-grid
-          onMouseMove={onCardMove}
-          className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {STUDIOS.map((s) => (
-            <li
-              key={s.title}
-              data-studio
-              className="group relative overflow-hidden rounded-lg border border-black/[0.07] bg-section p-6 opacity-100 transition-all duration-500 ease-out hover:-translate-y-2 hover:border-secondary/60 hover:shadow-[0_28px_48px_-28px_rgba(10,33,72,0.4)]"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                style={{
-                  background:
-                    "radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(198,164,92,0.14), transparent 62%)",
-                }}
-              />
-              <span className="absolute left-0 top-0 h-[2px] w-0 bg-secondary transition-all duration-700 ease-out group-hover:w-full" />
-
-              <p className="relative font-mono text-[10px] uppercase tracking-[0.1em] text-secondary">
-                {s.kicker}
-              </p>
-              <h3 className="relative mt-4 font-heading text-lg font-bold text-heading-dark">
-                {s.title}
-              </h3>
-              <p className="relative mt-3 text-[12px] leading-[1.75] text-heading-dark/60">
-                {s.text}
-              </p>
-            </li>
-          ))}
-        </ul>
+      
       </div>
     </section>
   );
