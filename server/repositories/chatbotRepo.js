@@ -18,7 +18,7 @@ export const searchRelevantKnowledgeChunksRepo = async (
 const results = await KnowledgeChunk.aggregate([
   {
     $vectorSearch: {
-      index: "auren_vector_index",
+      index: "vector_index",
       path: "embedding",
       queryVector,
       numCandidates: 100,
