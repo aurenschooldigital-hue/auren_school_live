@@ -318,7 +318,7 @@ try {
       </section>
 
       {/* Main 2-Column Body + Sticky Sidebar */}
-      <section className="pb-16">
+      <section className="pb-20">
         <div className={CONTAINER}>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
             {/* Left Column */}

@@ -168,7 +168,7 @@ const CareersPedagogy: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} pt-8 pb-16`}>
+      <div className={`${CONTAINER} pt-10 pb-20`}>
         {/* Heading */}
         <div data-head-wrap>
           <p

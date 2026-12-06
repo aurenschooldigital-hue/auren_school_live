@@ -266,7 +266,7 @@ const ContactVisit: React.FC = () => {
 
   return (
     <section ref={root} id="visit" className="relative scroll-mt-20 bg-white">
-      <div className={`${CONTAINER} pt-8 pb-16`}>
+      <div className={`${CONTAINER} pt-10 pb-20`}>
         <div data-head-wrap>
           <p
             data-eyebrow

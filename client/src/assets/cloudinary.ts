@@ -36,9 +36,9 @@ const cloudinary = {
   },
 
   carrers: {
-    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1795689047/CareerBanner.webp",
-    cardOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795689046/CarrerCard1.webp",
-    cardTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795689046/CarrerCard2.webp",
+    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1796547212/Pedagogical_StudioImg.webp",
+    cardOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796547210/Pedagogical_GuildImg.webp",
+    cardTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796537637/Faculty_culture_01.webp",
   },
 
   aboutUs: {
@@ -83,11 +83,11 @@ const cloudinary = {
   },
 
   oueEducators: {
-    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1795849816/EDU_Banner.webp",
-    personOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795849816/PersonTwo.webp",
-    personTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795849816/PersonOne.webp",
-    techOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795849817/TechOne.webp",
-    techTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795849816/TechTwo.webp", 
+    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1796537638/banner_-_2560_1440_px.webp",
+    personOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796537637/Faculty_culture_01.webp",
+    personTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796537637/Faculty_culture_02.webp",
+    techOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796537638/Pottery_-_2560_1440_px.webp",
+    techTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796537897/Login_page_Webp.webp", 
   },
 
   admission: {
@@ -116,7 +116,7 @@ const cloudinary = {
     form: "https://res.cloudinary.com/aurenschool/image/upload/v1796461946/Admission_Journey_-_1200_900_px.webp",
     groundOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796483737/Map_section_-_gateway_-_1600_900_px.webp",
     groundTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796483723/Campus_Coordinates_Visitation_-_2400_1980_px.webp",
-    campus: "https://res.cloudinary.com/aurenschool/image/upload/v1796483718/Map_section_-_Cloisters-_1600_900_px.webp",
+    campus: "https://res.cloudinary.com/aurenschool/image/upload/v1796555672/Contact_-_us_page_upscaled.webp",
   },
 
   enquiry: {

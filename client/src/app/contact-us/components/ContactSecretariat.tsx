@@ -14,14 +14,14 @@ const CONTAINER =
 
 const STATS = [
   {
-    label: "Administrative Center",
-    value: "EMC Kopparthy",
-    sub: "Kadapa, Andhra Pradesh",
+    label: "Campus Location", // or "Administrative Center"
+    value: "Putampalli, Kadapa",
+    sub: "Near Yogi Vemana University, AP - 516004",
   },
   {
     label: "Helpline Hours",
-    value: "09:00 — 17:30 IST",
-    sub: "Monday through Saturday",
+    value: "09:00 AM — 05:30 PM IST",
+    sub: "Monday to Saturday",
   },
   {
     label: "Response Protocol",
@@ -84,7 +84,7 @@ const ContactSecretariat: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-white">
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+      <div className={`${CONTAINER} pt-20 pb-10`}>
         <div data-head-wrap>
           <p
             data-badge

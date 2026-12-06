@@ -14,16 +14,16 @@ const CONTAINER =
 const CARDS = [
   {
     tag: "Our Vision",
-    title: ["An Enduring Convergence of", "Intellect & Ethical Conviction"],
+    title: ["Combining Knowledge with", "Strong Values"],
     quote:
       "To nurture curious, confident and compassionate individuals who combine knowledge, creativity and ethical conviction to lead purposeful lives and contribute meaningfully to a better world.",
     subs: [
       {
-        t: "Global Horizon",
+        t: "Preparing Students for the World",
         d: "Developing an appreciation of diverse perspectives and a broader understanding of the world.",
       },
       {
-        t: "Moral Architecture",
+        t: "Building Good Character",
         d: "Grounded in integrity, empathy, responsibility and respect for humanity.",
       },
     ],
@@ -32,15 +32,15 @@ const CARDS = [
     tag: "Our Mission",
     title: ["Cultivating Independent Inquiry &", "Human Intellect"],
     quote:
-      "“To cultivate conceptual mastery beyond memorisation, empower independent enquiry through experiential pedagogy, celebrate individual potential, and harmonise human intellect with emerging technologies in an environment of safety, dignity, and intellectual wonder.”",
+      "To provide a meaningful, inclusive and engaging learning environment that encourages independent inquiry, strengthens academic foundations, nurtures individual potential and develops responsible, future-ready learners through experiential pedagogy, creativity, technology and strong human values.",
     subs: [
       {
         t: "Experiential Mastery",
-        d: "Deep conceptual roots over rote assessment.",
+        d: "Encouraging meaningful understanding through exploration, application and experience.",
       },
       {
         t: "Empowered Agency",
-        d: "Celebrating diverse individual trajectories.",
+        d: "Recognising individual strengths and encouraging learners to take ownership of their growth.",
       },
     ],
   },
@@ -50,7 +50,7 @@ const COMMITMENTS = [
   "Individual Potential",
   "Curiosity & Agency",
   "Ethical Leadership",
-  "Future-Ready Synthesis",
+  "Future-Ready Thinking",
 ];
 
 const AboutPrinciples: React.FC = () => {
@@ -133,7 +133,7 @@ const AboutPrinciples: React.FC = () => {
   );
 
   return (
-    <section ref={root} className="relative bg-white">
+    <section ref={root} className="relative bg-heading-dark">
       <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap>
           <p
@@ -141,11 +141,11 @@ const AboutPrinciples: React.FC = () => {
             className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-secondary sm:text-[11px]"
           >
             {/* <span aria-hidden="true" className="h-px w-6 bg-secondary sm:w-8" /> */}
-            Chapter 03 / Purpose &amp; Direction
+            Chapter 04 / Purpose &amp; Direction
           </p>
-          <h2
+            <h2
             aria-label="Guiding Principles for a Changing World."
-            className="mt-3 font-heading text-3xl font-normal leading-[1.15] text-heading-dark md:text-4xl lg:text-5xl"
+            className="mt-3 font-heading text-3xl font-normal leading-[1.15] text-white md:text-4xl lg:text-5xl"
           >
             <SplitWords text="Guiding Principles for a " />
             <span className="text-secondary">
@@ -215,6 +215,12 @@ const AboutPrinciples: React.FC = () => {
           data-strip
           className="mt-8 border-t-2 border-secondary/60 bg-heading-dark px-6 py-6 will-change-[clip-path] sm:px-7 lg:mt-10"
         >
+          <p
+            data-commit
+            className="mb-5 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/70"
+          >
+            Our Commitments
+          </p>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-4">
             {COMMITMENTS.map((c, i) => (
               <li key={c} data-commit className="group">

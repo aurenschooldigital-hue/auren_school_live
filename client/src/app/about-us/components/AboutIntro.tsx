@@ -107,7 +107,7 @@ const AboutIntro: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden">
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+      <div className={`${CONTAINER} pt-20 pb-10`}>
         {/* Top bar */}
         <div className="relative flex flex-col gap-2 pb-4 sm:flex-row sm:items-center sm:justify-between">
           <p

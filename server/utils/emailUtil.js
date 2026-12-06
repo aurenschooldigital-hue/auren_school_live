@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const SCHOOL_NAME = "Auren International School";
-const SCHOOL_TAGLINE = "AUREN – THE ALCHEMY OF LEARNING.";
+const SCHOOL_TAGLINE = "AUREN – THE ART OF LEARNING.";
 const SCHOOL_ADDRESS =
   process.env.SCHOOL_ADDRESS ||
   "AUREN International School · EMC Kopparthy, Kadapa, Andhra Pradesh.";

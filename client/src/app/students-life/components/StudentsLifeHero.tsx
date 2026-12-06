@@ -142,7 +142,7 @@ const StudentsLifeHero: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+      <div className={`${CONTAINER} pt-20 pb-10`}>
         <h1
           aria-label="Where Friendship, Belonging, and Purpose Flourish."
           className="max-w-4xl font-heading text-3xl sm:text-3xl font-normal leading-[1.12] text-heading-dark md:text-4xl lg:text-5xl xl:text-6xl"

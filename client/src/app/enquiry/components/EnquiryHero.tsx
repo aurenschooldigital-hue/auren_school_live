@@ -185,7 +185,7 @@ const EnquiryHero: React.FC = () => {
     <section ref={root} className="relative overflow-hidden">
       {/* ---------- Band 1 : page title ---------- */}
       <div className="bg-white">
-        <div className={`${CONTAINER} pt-16 pb-8`}>
+        <div className={`${CONTAINER} pt-20 pb-10`}>
           <p
             data-top-eyebrow
             className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#7a5c14]"

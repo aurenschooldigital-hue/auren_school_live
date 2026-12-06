@@ -72,9 +72,9 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${outfit.variable} ${nunitoSans.variable} h-full antialiased`}
-    >
-      <body className="flex flex-col">
+     className={`${outfit.variable} ${nunitoSans.variable} antialiased`}
+>
+  <body className="flex min-h-screen flex-col">
         <ScrollToTop />
         <PromotionalPopupModal />
         <FloatingChat />

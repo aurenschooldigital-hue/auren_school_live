@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import sharp from "sharp";
 
 import * as galleryRepo from "../repositories/galleryRepo.js";
 
@@ -42,6 +43,31 @@ const normalizeTag = (tag) => {
   return tag !== undefined && tag !== null ? String(tag).trim() : "";
 };
 
+// Read real pixel size from the uploaded buffer (never blocks the upload)
+const getImageDimensions = async (buffer) => {
+  try {
+    const meta = await sharp(buffer).metadata();
+    let width = meta.width || 0;
+    let height = meta.height || 0;
+
+    // EXIF orientation 5-8 means the image is displayed rotated 90deg
+    if (meta.orientation && meta.orientation >= 5) {
+      [width, height] = [height, width];
+    }
+
+    return { width, height };
+  } catch (error) {
+    console.error("Image metadata read failed:", error.message);
+    return { width: 0, height: 0 };
+  }
+};
+
+// Square images are treated as landscape
+const getOrientation = ({ width, height }) => {
+  if (!width || !height) return null;
+  return height > width ? "portrait" : "landscape";
+};
+
 // Upload images to Cloudinary
 const uploadGalleryFiles = async (
   files,
@@ -53,6 +79,8 @@ const uploadGalleryFiles = async (
   try {
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
+
+      const dimensions = await getImageDimensions(file.buffer);
 
       const cloudinaryResult = await uploadToCloudinary(
         file.buffer,
@@ -66,6 +94,9 @@ const uploadGalleryFiles = async (
         public_id: cloudinaryResult.publicId,
         originalFilename: file.originalname,
         tag: normalizeTag(imageTags[i]),
+        orientation: getOrientation(dimensions),
+        width: dimensions.width,
+        height: dimensions.height,
         uploadedAt: new Date(),
       });
     }
@@ -168,6 +199,7 @@ export const updateGalleryService = async (
       throw new Error("Invalid existing gallery image");
     }
 
+    // toObject() keeps orientation / width / height untouched
     retainedImages.push({
       ...existingImage.toObject(),
       title:

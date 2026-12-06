@@ -230,7 +230,7 @@ const AdmissionsProcess: React.FC = () => {
       id="process"
       className="relative scroll-mt-20 overflow-hidden bg-white"
     >
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+      <div className={`${CONTAINER} pt-20 pb-10`}>
         {/* Header */}
         <div
           data-head

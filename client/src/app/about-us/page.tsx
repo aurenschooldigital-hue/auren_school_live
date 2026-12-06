@@ -7,6 +7,7 @@ import AboutPrinciples from './components/AboutPrinciples'
 // import AboutFrontier from './components/AboutFrontier'
 // import AboutPrincipal from './components/AboutPrincipal'
 import AboutPledge from './components/AboutPledge'
+import CoreValues from './components/CoreValues'
 
 const page = () => {
   return (
@@ -16,6 +17,7 @@ const page = () => {
       <AboutJourney />
       <AboutLearnability />
       <AboutPrinciples />
+      <CoreValues/>
       {/* <AboutFrontier /> */}
       {/* <AboutPrincipal /> */}
       <AboutPledge />

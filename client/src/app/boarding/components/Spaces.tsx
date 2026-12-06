@@ -184,7 +184,7 @@ const Spaces: React.FC = () => {
         </div>
       </div>
 
-      <div className="space-y-6 pb-16">
+      <div className="space-y-6 pb-20">
         {HOUSES.map((h) => (
           <article
             key={h.badge}

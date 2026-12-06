@@ -1,12 +1,17 @@
 import api from "@/common/apiClient";
 import SummaryApi from "@/common/SummaryApi";
 
+export type ImageOrientation = "portrait" | "landscape";
+
 export type GalleryImage = {
   _id?: string;
   url: string;
   tag?: string;
   tags?: string[];
   title?: string;
+  orientation?: ImageOrientation | null;
+  width?: number;
+  height?: number;
   uploadedAt?: string;
 };
 
@@ -16,6 +21,28 @@ export type Gallery = {
   title: string;
   status?: string;
   createdAt?: string;
+};
+
+/*
+  Returns the image orientation, or null when it cannot be known (old data).
+  Order: server orientation -> width/height -> null
+*/
+export const getImageOrientation = (
+  img?: Partial<GalleryImage> | null,
+): ImageOrientation | null => {
+  if (!img) return null;
+  if (img.orientation === "portrait" || img.orientation === "landscape") {
+    return img.orientation;
+  }
+  if (
+    typeof img.width === "number" &&
+    typeof img.height === "number" &&
+    img.width > 0 &&
+    img.height > 0
+  ) {
+    return img.height > img.width ? "portrait" : "landscape";
+  }
+  return null;
 };
 
 export const fetchAllActiveGalleries = async (): Promise<Gallery[]> => {

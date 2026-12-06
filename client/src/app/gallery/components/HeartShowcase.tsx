@@ -1,26 +1,24 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { fetchAllActiveGalleries } from "@/services/galleryService";
+import {
+  fetchAllActiveGalleries,
+  getImageOrientation,
+  type Gallery,
+} from "@/services/galleryService";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
-type GalleryImage = {
-  url: string;
-  tag?: string;
-  uploadedAt?: string;
-};
 
-type Gallery = {
-  images?: GalleryImage[];
-  title: string;
-  createdAt?: string;
+type Photo = {
+  src: string;
+  portrait: boolean;
 };
 
 /* Classic parametric heart curve */
@@ -54,8 +52,28 @@ type Polaroid = {
   portrait: boolean;
 };
 
-const createPolaroids = (photos: string[]): Polaroid[] => {
+/*
+  Every third slot prefers a portrait photo, the rest prefer landscape.
+  The frame always follows the photo's REAL orientation, so a cropped
+  250x340 / 340x250 image is never stretched or re-cropped.
+  If one orientation is missing, the other fills the slot.
+*/
+const createPolaroids = (photos: Photo[]): Polaroid[] => {
   if (!photos.length) return [];
+
+  const portraits = photos.filter((p) => p.portrait);
+  const landscapes = photos.filter((p) => !p.portrait);
+  let pi = 0;
+  let li = 0;
+
+  const pick = (wantPortrait: boolean): Photo => {
+    const usePortrait = wantPortrait
+      ? portraits.length > 0
+      : landscapes.length === 0;
+
+    if (usePortrait) return portraits[pi++ % portraits.length];
+    return landscapes[li++ % landscapes.length];
+  };
 
   return RINGS.flatMap((ring, ringIndex) =>
     Array.from({ length: ring.count }, (_, i) => {
@@ -66,6 +84,7 @@ const createPolaroids = (photos: string[]): Polaroid[] => {
 
       const t = (i / ring.count) * Math.PI * 2 + ring.offset;
       const p = heartPoint(t);
+      const photo = pick(n % 3 === 0);
 
       return {
         id: n,
@@ -73,8 +92,8 @@ const createPolaroids = (photos: string[]): Polaroid[] => {
         y:
           Math.round((50 - ((p.y + 2.5) / 14.5) * ring.scale * 31) * 100) / 100,
         rot: (((n * 37) % 15) - 7) * 1.5,
-        src: photos[(n * 5) % photos.length],
-        portrait: n % 3 === 0,
+        src: photo.src,
+        portrait: photo.portrait,
       };
     }),
   ).filter((p) => !(Math.abs(p.x - 50) < 4 && p.y < 38));
@@ -84,8 +103,8 @@ const HeartShowcase: React.FC = () => {
   const root = useRef<HTMLElement>(null);
   const heartWrapRef = useRef<HTMLDivElement>(null);
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
-  const [photos, setPhotos] = useState<string[]>([]);
-  const polaroids = createPolaroids(photos);
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const polaroids = useMemo(() => createPolaroids(photos), [photos]);
   const hasPhotos = photos.length > 0;
   const isSpread = useRef(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -107,7 +126,7 @@ const HeartShowcase: React.FC = () => {
       const dx = Number(el.dataset.x) - 50;
       const dy = Number(el.dataset.y) - 50;
       const dist = Math.hypot(dx, dy) || 1;
-      // centre cards-ku athigam push, side cards-ku kammi push
+      // stronger push for centre cards, softer for side cards
       const inner = 1 - Math.min(dist / 40, 1);
       const boost = 1 + inner * 1.2;
       return {
@@ -134,19 +153,20 @@ const HeartShowcase: React.FC = () => {
   };
 
   useEffect(() => {
-    let alive: boolean = true;
+    let alive = true;
 
     const loadPhotos = async () => {
       try {
         const allGalleries = await fetchAllActiveGalleries();
 
-        const mappedPhotos: string[] = allGalleries.flatMap(
-          (gallery: Gallery) =>
-            (gallery.images ?? [])
-              .map((img) => img.url)
-              .filter(
-                (url): url is string => Boolean(url) && url.trim() !== "",
-              ),
+        const mappedPhotos: Photo[] = allGalleries.flatMap((gallery: Gallery) =>
+          (gallery.images ?? [])
+            .filter((img) => typeof img.url === "string" && img.url.trim() !== "")
+            .map((img) => ({
+              src: img.url,
+              // unknown (old data) falls back to landscape
+              portrait: getImageOrientation(img) === "portrait",
+            })),
         );
 
         if (alive) {
@@ -164,6 +184,13 @@ const HeartShowcase: React.FC = () => {
 
     return () => {
       alive = false;
+    };
+  }, []);
+
+  /* clear the pending reset timer on unmount */
+  useEffect(() => {
+    return () => {
+      if (resetTimer.current) clearTimeout(resetTimer.current);
     };
   }, []);
 
@@ -198,7 +225,7 @@ const HeartShowcase: React.FC = () => {
   };
 
   const handleLeave = () => {
-    // chinna delay: cards-ku naduvula irukkura gap-la cursor pona flicker aagaadhu
+    // small delay so moving the cursor through gaps between cards does not flicker
     resetTimer.current = setTimeout(resetPhotos, 200);
   };
 
@@ -280,10 +307,7 @@ const HeartShowcase: React.FC = () => {
   if (!hasPhotos) return null;
 
   return (
-    <section
-      ref={root}
-      className="relative overflow-hidden bg-white py-20"
-    >
+    <section ref={root} className="relative overflow-hidden bg-white py-20">
       <div className={CONTAINER}>
         {/* Heart Mosaic Canvas */}
         <div
@@ -324,7 +348,7 @@ const HeartShowcase: React.FC = () => {
                 >
                   <div
                     className={`relative w-full overflow-hidden rounded-[2px] bg-slate-100 ${
-                      p.portrait ? "aspect-[3/4]" : "aspect-[4/3]"
+                      p.portrait ? "aspect-[250/340]" : "aspect-[340/250]"
                     }`}
                   >
                     <Image

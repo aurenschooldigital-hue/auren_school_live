@@ -1136,7 +1136,7 @@ const HomePerspective: React.FC = () => {
               </p>
 
               <h2
-                aria-label="What Can a Child Become When Schooling Is Thought of Differently?"
+                aria-label="Thought of Differently?"
                 className="mt-4 max-w-lg font-heading text-3xl font-normal leading-[1.15] text-white sm:text-3xl md:text-4xl lg:text-5xl"
               >
                 <SplitWords text="What Can a Child Become When Schooling Is" />{" "}

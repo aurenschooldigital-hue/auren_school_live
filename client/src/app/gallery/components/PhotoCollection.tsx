@@ -461,7 +461,7 @@ const PhotoCollection: React.FC = () => {
       </div>
 
       {/* Heading */}
-      <div className={`${CONTAINER} pt-12 md:pt-14 xl:pt-16`}>
+      <div className={`${CONTAINER} pt-20`}>
         <div
           data-head-wrap
           className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
@@ -501,7 +501,7 @@ const PhotoCollection: React.FC = () => {
       </div>
 
       {/* Stack & Detail Panel */}
-      <div className={`${CONTAINER} pb-16 pt-10`}>
+      <div className={`${CONTAINER} pb-20 pt-10`}>
         <div className="grid items-center gap-12 lg:grid-cols-2 xl:gap-20">
           {/* Card Stack Container */}
           <div

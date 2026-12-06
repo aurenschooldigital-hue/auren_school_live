@@ -143,7 +143,7 @@ const AdmissionsGrades: React.FC<{
 
   return (
     <section ref={root} id="grades" className="relative scroll-mt-20 bg-white">
-      <div className={`${CONTAINER} pb-8 pt-16`}>
+      <div className={`${CONTAINER} pb-10 pt-20`}>
         <div data-head>
           <p
             data-pill

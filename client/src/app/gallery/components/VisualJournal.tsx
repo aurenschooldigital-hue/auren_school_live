@@ -6,7 +6,11 @@ import { RefreshCw, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { fetchAllActiveGalleries } from "@/services/galleryService";
+import {
+  fetchAllActiveGalleries,
+  getImageOrientation,
+  type Gallery,
+} from "@/services/galleryService";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -22,27 +26,24 @@ type Frame = {
   ratio: string;
 };
 
-type GalleryImage = {
-  url: string;
-  tag?: string | string[];
-  uploadedAt?: string;
-};
-
-type Gallery = {
-  images?: GalleryImage[];
-  title: string;
-  createdAt?: string;
-};
-
 const COLUMN_COUNT = 4;
 const MIN_PER_COLUMN = 6;
-const RATIOS = ["3 / 4", "4 / 3", "4 / 5", "3 / 2", "1 / 1", "3 / 5"];
+
+/* Used only for old images whose orientation is unknown */
+const LEGACY_RATIOS = ["3 / 4", "4 / 3", "4 / 5", "3 / 2", "1 / 1", "3 / 5"];
+
+/* Real card sizes: portrait 250x340, landscape 340x250 */
+const PORTRAIT_RATIO = "250 / 340";
+const LANDSCAPE_RATIO = "340 / 250";
 
 const buildColumns = (frames: Frame[]): Frame[][] => {
   if (!frames.length) return [];
 
   return Array.from({ length: COLUMN_COUNT }, (_, c) => {
-    const col = frames.filter((_, i) => i % COLUMN_COUNT === c);
+    let col = frames.filter((_, i) => i % COLUMN_COUNT === c);
+
+    if (col.length === 0) col = [frames[c % frames.length]];
+
     const out = [...col];
 
     while (out.length < MIN_PER_COLUMN) {
@@ -79,32 +80,39 @@ const VisualJournal: React.FC = () => {
       try {
         const allGalleries = await fetchAllActiveGalleries();
 
-        const mapped: Frame[] = allGalleries.flatMap((g: Gallery) =>
-          (g.images ?? [])
-            .filter((img) => Boolean(img.url))
-            .map((img) => ({
-              src: img.url,
-              category: Array.isArray(img.tag)
-                ? img.tag.join(", ")
-                : img.tag || "Gallery",
-              title: g.title,
-              date: new Date(
-                img.uploadedAt || g.createdAt || Date.now(),
-              ).toLocaleDateString("en-US", {
-                month: "short",
-                year: "numeric",
-              }),
-              ratio: RATIOS[0],
-            })),
-        );
+        const mapped: Frame[] = allGalleries
+          .flatMap((g: Gallery) =>
+            (g.images ?? [])
+              .filter((img) => Boolean(img.url))
+              .map((img) => ({
+                img,
+                src: img.url,
+                category: Array.isArray(img.tag)
+                  ? img.tag.join(", ")
+                  : img.tag || "Gallery",
+                title: g.title,
+                date: new Date(
+                  img.uploadedAt || g.createdAt || Date.now(),
+                ).toLocaleDateString("en-US", {
+                  month: "short",
+                  year: "numeric",
+                }),
+              })),
+          )
+          .map(({ img, ...frame }, i) => {
+            const orientation = getImageOrientation(img);
+            const ratio =
+              orientation === "portrait"
+                ? PORTRAIT_RATIO
+                : orientation === "landscape"
+                  ? LANDSCAPE_RATIO
+                  : LEGACY_RATIOS[i % LEGACY_RATIOS.length];
 
-        const finalFrames = mapped.map((frame, i) => ({
-          ...frame,
-          ratio: RATIOS[i % RATIOS.length],
-        }));
+            return { ...frame, ratio };
+          });
 
         if (alive) {
-          setFrames(finalFrames);
+          setFrames(mapped);
         }
       } catch (error) {
         console.error("Gallery fetch failed:", error);
@@ -205,7 +213,7 @@ const VisualJournal: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-white">
-      <div className={`${CONTAINER} pt-8 pb-16`}>
+      <div className={`${CONTAINER} pt-10 pb-20`}>
         {/* Heading */}
         <div
           data-head-wrap

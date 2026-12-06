@@ -285,7 +285,7 @@ const ChronicleArchive: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-white">
-      <div className={`${CONTAINER} pb-16 pt-4`}>
+      <div className={`${CONTAINER} pb-20 pt-10`}>
         {/* Heading + filters */}
         <div
           data-head-wrap

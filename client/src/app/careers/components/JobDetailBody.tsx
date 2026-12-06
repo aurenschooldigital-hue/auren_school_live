@@ -387,7 +387,7 @@ const JobDetailBody: React.FC<JobDetailBodyProps> = ({ job }) => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} pb-16 pt-4`}>
+      <div className={`${CONTAINER} pb-20 pt-10`}>
         {/* Banner */}
         <div data-banner className="relative">
           <div

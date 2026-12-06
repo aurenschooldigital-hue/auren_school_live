@@ -8,7 +8,11 @@ import {
   Gallery,
   GalleryStatus,
 } from "@/types/galleryTypes";
-import { formatShortGalleryId, getImageTag } from "@/lib/galleryUtils";
+import {
+  formatShortGalleryId,
+  getImageOrientation,
+  getImageTag,
+} from "@/lib/galleryUtils";
 import { formatDateTime } from "@/lib/enquiryUtils";
 import { showToast } from "@/lib/toast";
 
@@ -83,6 +87,9 @@ export default function GalleryInspectorDrawer({
   const { dateLabel, timeLabel } = formatDateTime(
     currentImage?.uploadedAt || gallery.createdAt
   );
+
+  const currentOrientation = getImageOrientation(currentImage);
+  const hasDimensions = Boolean(currentImage?.width && currentImage?.height);
 
   const handleCopyUrl = async () => {
     if (!currentImage?.url) return;
@@ -183,7 +190,7 @@ export default function GalleryInspectorDrawer({
                   alt={currentMeta.title || currentImage.originalFilename}
                   fill
                   sizes="(max-width: 640px) 100vw, 460px"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
               <div className="mt-2 flex items-center justify-between text-[11.5px]">
@@ -345,6 +352,20 @@ export default function GalleryInspectorDrawer({
                 <span className="text-slate-400 block text-[11px]">Upload Date</span>
                 <span className="font-bold text-[#0F1D36]">
                   {dateLabel} · {timeLabel}
+                </span>
+              </div>
+              <div>
+                <span className="text-slate-400 block text-[11px]">Orientation</span>
+                <span className="font-bold text-[#0F1D36]">
+                  {currentOrientation === "portrait" ? "Portrait" : "Landscape"}
+                </span>
+              </div>
+              <div>
+                <span className="text-slate-400 block text-[11px]">Dimensions</span>
+                <span className="font-bold text-[#0F1D36]">
+                  {hasDimensions
+                    ? `${currentImage?.width} × ${currentImage?.height} px`
+                    : "Not detected yet"}
                 </span>
               </div>
             </div>

@@ -106,7 +106,7 @@ const Footer: React.FC = () => {
         />
         <div className="absolute inset-0 -z-10 bg-black/20" />
 
-        <div className={`${CONTAINER} pb-10 pt-12 md:pt-14 xl:pt-16`}>
+        <div className={`${CONTAINER} pb-10 pt-20`}>
           <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1fr_1fr]">
             {/* Brand */}
             <div className="max-w-md space-y-5 sm:col-span-2 lg:col-span-1">
@@ -206,7 +206,13 @@ const Footer: React.FC = () => {
             </li>
             <li className="flex items-center gap-2">
               <MapPin size={14} className="shrink-0 text-secondary" />
-              <span>EMC Kopparthy, Kadapa, Andhra Pradesh, India.</span>
+              {/* Responsive address: short on mobile, clear on larger screens */}
+              <span>
+                <span className="sm:hidden">Putampalli, Kadapa, AP - 516004</span>
+                <span className="hidden sm:inline">
+                  Putampalli, Near Yogi Vemana University, Kadapa, AP - 516004
+                </span>
+              </span>
             </li>
             <li className="flex items-center gap-2">
               <Phone size={14} className="shrink-0 text-secondary" />

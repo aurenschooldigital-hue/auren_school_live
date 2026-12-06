@@ -331,7 +331,7 @@ const stages = useMemo(
       id="careers-vacancies"
       className="relative scroll-mt-20 bg-white"
     > 
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+      <div className={`${CONTAINER} pt-20 pb-10`}>
         {/* Heading + filters */}
         <div
           data-head-wrap

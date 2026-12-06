@@ -410,7 +410,7 @@ const EnquiryForm: React.FC = () => {
       id="enquiry-form"
       className="relative scroll-mt-20 bg-white"
     >
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+      <div className={`${CONTAINER} pt-20 pb-10`}>
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-10">
           {/* ---------- Left ---------- */}
           <div className="space-y-5">

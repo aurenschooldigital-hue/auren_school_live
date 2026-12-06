@@ -58,7 +58,7 @@ const STAGES: Stage[] = [
   },
   {
     no: "02",
-    tag: "[Building Conceptual Scaffolds]",
+    tag: "[Middle Conceptual Foundations]",
     title: "The Preparatory Stage",
     ages: "Classes III to V · Ages 8 to 11",
     intro:
@@ -213,7 +213,7 @@ const AcademicsHorizons: React.FC = () => {
 
   return (
     <section ref={root} id="academic-stages" className="relative scroll-mt-20 bg-white">
-      <div className={`${CONTAINER} pt-8 pb-16`}>
+      <div className={`${CONTAINER} pt-10 pb-20`}>
         {/* Heading */}
         <div data-head-wrap className="relative pb-8">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -235,8 +235,8 @@ const AcademicsHorizons: React.FC = () => {
                 className="mt-4 text-[15px] leading-[1.8] text-heading-dark/75"
               >
                 Constructed around the National Education Policy (NEP) 2020 and
-                the National Curriculum Framework (NCF), AUREN delivers a
-                progressive continuum of learning that supports children
+                the National Curriculum Framework (NCF), AUREN delivers a 
+                continuous learning and growth that supports children
                 through their developmental journey, with planned progression
                 through the school years.
               </p>

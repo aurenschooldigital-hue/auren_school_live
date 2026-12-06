@@ -18,8 +18,8 @@ const CONTAINER =
 const FACTS = [
   { label: "Affiliation Framework", value: "CBSE Pathway (NEP 2020 / NCF)" },
   { label: "Current Offerings", value: "Pre-KG to Grade VIII" },
-  { label: "Learning Sanctuary", value: "40-Acre Master-Planned Campus" },
-  { label: "Pedagogical Stance", value: "Human Inquiry + Responsible Tech" },
+  { label: "Learning Sanctuary", value: "5.5-Acre Master-Planned Campus" },
+  { label: "Our Teaching Approach", value: "Human Inquiry + Responsible Tech" },
 ];
 
 const goTo = (id: string) => (e: React.MouseEvent) => {
@@ -161,7 +161,7 @@ const AcademicsHero: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+      <div className={`${CONTAINER} pt-20 pb-10`}>
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-10 xl:gap-16">
           {/* ---------- Left ---------- */}
           <div>

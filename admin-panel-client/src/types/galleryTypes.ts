@@ -1,5 +1,7 @@
 export type GalleryStatus = "Active" | "Inactive";
 
+export type ImageOrientation = "portrait" | "landscape";
+
 export interface GalleryImage {
   _id: string;
   title?: string;
@@ -8,6 +10,9 @@ export interface GalleryImage {
   originalFilename: string;
   tag?: string;
   tags?: string[];
+  orientation?: ImageOrientation | null;
+  width?: number;
+  height?: number;
   uploadedAt: string;
 }
 

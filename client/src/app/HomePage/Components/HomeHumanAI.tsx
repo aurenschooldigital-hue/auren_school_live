@@ -154,7 +154,7 @@ const HomeHumanAI: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+      <div className={`${CONTAINER} pt-20 pb-10`}>
         {/* Heading */}
         <div
           data-head-wrap

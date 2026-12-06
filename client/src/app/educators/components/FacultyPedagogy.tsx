@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import cloudinary from "@/assets/cloudinary";
 import { SplitWords } from "@/components/ui/SplitText";
-/* TODO: point to your real asset keys */
+
 const Pottery = cloudinary.oueEducators.techOne;
 const Discovery = cloudinary.oueEducators.techTwo;
 
@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
-const HEADING = "A Different Approach to Teaching. A Deeper Approach to Learning.";
+const HEADING = "Learning Doesn't Happen in Just One Way.";
 
 type Item = {
   no: string;
@@ -29,35 +29,35 @@ type Item = {
 const ITEMS: Item[] = [
   {
     no: "01",
-    tag: "Differentiated Learning",
-    title: "Learning That Responds to the Child",
-    text: "Learning experiences are shaped around children's individual readiness, learning needs, pace and potential. The focus is not on expecting every child to learn in exactly the same way, but on creating meaningful opportunities for each learner.",
+    tag: "Formal Learning",
+    title: "Structured Academic Foundations",
+    text: "Structured learning experiences provide the foundation for academic understanding. Educators organise lessons, introduce concepts, encourage questioning and guide children through progressive learning objectives.",
     tone: "gold",
   },
   {
     no: "02",
-    tag: "Co-Construction of Knowledge",
-    title: "Knowledge Built Together",
-    text: "Children are encouraged to participate actively in building understanding. Through questions, conversations, shared experiences and reflection, learning becomes something they actively create rather than simply receive.",
+    tag: "Informal Learning",
+    title: "Everyday Discovery & Dialogue",
+    text: "Some of the most meaningful learning moments emerge through conversations, observations and everyday interactions. Educators encourage spontaneous questions, thoughtful discussions and the exchange of ideas beyond structured lessons.",
     tone: "navy",
   },
   {
     no: "03",
     tag: "Experiential Learning",
-    title: "Learning Through Experience",
-    text: "Learning extends beyond formal instruction. Meaningful experiences, exploration, observation and practical engagement help children connect ideas with the world around them.",
+    title: "Learning Through Direct Engagement",
+    text: "Learning becomes more meaningful when children have opportunities to engage directly with ideas. Educators create opportunities for practical application, demonstrations, investigations and activities that connect understanding with experience.",
     tone: "gold",
   },
   {
     no: "04",
-    tag: "Peer and Collaborative Learning",
-    title: "Learning With One Another",
-    text: "Children develop understanding through interaction, shared thinking and working together. Collaboration encourages communication, listening, respect for different perspectives and collective problem-solving.",
+    tag: "Collaborative Learning",
+    title: "Shared Thinking & Teamwork",
+    text: "Learning becomes richer when children share ideas, work together and learn from one another. Educators encourage group activities, peer discussions and collaborative projects that help children develop communication, teamwork and mutual understanding.",
     tone: "navy",
   },
 ];
 
-/* content stays visible until its trigger fires – see FacultyHero */
+/* content stays visible until its trigger fires */
 const whenVisible = (
   trigger: Element | null | undefined,
   run: () => void,
@@ -84,7 +84,7 @@ const Entry: React.FC<{ item: Item }> = ({ item }) => {
           gold ? "text-secondary" : "text-primary"
         }`}
       >
-        {item.no} • {item.tag}
+        {item.no}. {item.tag}
       </p>
       <h3
         data-text
@@ -94,7 +94,7 @@ const Entry: React.FC<{ item: Item }> = ({ item }) => {
       </h3>
       <p
         data-text
-        className="mt-3 max-w-md text-[14.5px] leading-[1.7] text-heading-dark/75"
+        className="mt-3 max-w-md text-[14px] leading-[1.7] text-heading-dark/75"
       >
         {item.text}
       </p>
@@ -116,6 +116,7 @@ const Photo: React.FC<{
               src={src}
               alt={alt}
               fill
+              unoptimized
               sizes="(min-width:1280px) 860px, (min-width:1024px) 60vw, 100vw"
               className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
             />
@@ -278,10 +279,10 @@ const FacultyPedagogy: React.FC = () => {
   return (
     <section
       ref={root}
-      id="pedagogy"
+      id="learning-environments"
       className="relative scroll-mt-20 overflow-hidden bg-white"
     >
-      <div className={`${CONTAINER} pb-8 pt-16`}>
+      <div className={`${CONTAINER} pb-10 pt-20`}>
         {/* Header */}
         <div data-head className="relative pb-8">
           <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
@@ -290,7 +291,7 @@ const FacultyPedagogy: React.FC = () => {
                 data-eyebrow
                 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-secondary sm:text-[11px]"
               >
-                Pedagogical Architecture
+                Different Learning Environments
               </p>
               <h2
                 aria-label={HEADING}
@@ -301,11 +302,11 @@ const FacultyPedagogy: React.FC = () => {
             </div>
             <p
               data-intro
-              className="max-w-sm text-sm leading-[1.9] text-heading-dark/75 lg:justify-self-end lg:pb-2"
+              className="max-w-sm text-sm leading-[1.8] text-heading-dark/75 lg:justify-self-end lg:pb-2"
             >
-              Every child learns differently. At AUREN, teaching responds to the
-              learner, the learning need and the possibilities within every
-              experience.
+              At AUREN, learning grows through instruction, interaction, and
+              real-world experiences, connecting what children learn with what
+              they experience.
             </p>
           </div>
           <span
@@ -315,11 +316,11 @@ const FacultyPedagogy: React.FC = () => {
         </div>
 
         <div className="mt-10 space-y-10 lg:mt-14 lg:space-y-14">
-          {/* Row 1 : text + image right */}
+          {/* Row 1 : Formal & Informal (Text Left, Image Right) */}
           <div
             data-row
             data-image-side="right"
-            className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)] lg:gap-16"
+            className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.4fr)] lg:gap-14"
           >
             <div className="space-y-8">
               <Entry item={ITEMS[0]} />
@@ -327,22 +328,22 @@ const FacultyPedagogy: React.FC = () => {
             </div>
             <Photo
               src={Pottery}
-              alt="Students working with clay at wooden tables in a brick-walled pottery studio"
-              caption="Collaborative Investigation & Inquiry"
+              alt="Educators guiding students through structured concept building and spontaneous discussion"
+              caption="Formal &amp; Informal Learning Environments"
             />
           </div>
 
-          {/* Row 2 : image left + text */}
+          {/* Row 2 : Experiential & Collaborative (Image Left, Text Right) */}
           <div
             data-row
             data-image-side="left"
-            className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,0.85fr)] lg:gap-16"
+            className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.95fr)] lg:gap-14"
           >
             <div className="order-2 lg:order-1">
               <Photo
                 src={Discovery}
-                alt="Children examining leaves with magnifying glasses beside a wooden architectural model"
-                caption="Hands-On Experiential Discovery"
+                alt="Students actively exploring hands-on materials and collaborating in a project setting"
+                caption="Experiential &amp; Collaborative Discovery"
               />
             </div>
             <div className="order-1 space-y-8 lg:order-2">

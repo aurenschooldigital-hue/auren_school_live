@@ -100,7 +100,7 @@ const DocumentationEthos: React.FC = () => {
               data-eyebrow
               className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#7a5c14] sm:text-[11px]"
             >
-              Our Documentation Ethos
+              Documenting Every Learning Journey
             </p>
 
             <h2 className="mt-3 font-heading font-medium text-3xl sm:text-3xl md:text-3xl lg:text-4xl leading-[1.1] text-heading-dark">

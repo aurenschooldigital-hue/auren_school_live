@@ -134,7 +134,7 @@ const BeyondAtelier: React.FC = () => {
 
   return (
     <section ref={root} id="atelier" className="relative scroll-mt-20 bg-white">
-      <div className={`${CONTAINER} pt-16 pb-24`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-top
           className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14"
@@ -178,7 +178,7 @@ const BeyondAtelier: React.FC = () => {
               data-eyebrow
               className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#7a5c14]"
             >
-              Atelier Studios &amp; Tactile Exploration
+              Creative Studios & Hands-on Learning 
             </p>
             <h2
               aria-label="Where Imagination Takes Physical Form."
