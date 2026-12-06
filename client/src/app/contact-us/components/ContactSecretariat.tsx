@@ -91,7 +91,7 @@ const ContactSecretariat: React.FC = () => {
             className="inline-flex items-center gap-2 bg-section px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-heading-dark/80 will-change-[clip-path]"
           >
             <ShieldCheck size={13} className="text-secondary" />
-            Pre-Inaugural Secretariat Desk Active — EMC Kopparthy, Kadapa
+            Pre-Inaugural Secretariat Desk Active — Putampalli, Kadapa
           </p>
           <h2
             aria-label="Connect with the Auren Secretariat."

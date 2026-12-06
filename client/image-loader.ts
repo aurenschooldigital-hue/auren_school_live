@@ -18,7 +18,7 @@ export default function imageLoader({
   if (src.includes("res.cloudinary.com") && src.includes("/image/upload/")) {
     return src.replace(
       "/image/upload/",
-      `/image/upload/f_auto,q_${QUALITY},w_${Math.min(width, MAX_WIDTH)},c_limit/`,
+            `/image/upload/f_webp,q_${QUALITY},w_${Math.min(width, MAX_WIDTH)},c_limit/`,
     );
   }
 

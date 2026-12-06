@@ -121,7 +121,7 @@ const AboutIntro: React.FC = () => {
             className="flex items-center gap-2 text-xs font-bold text-heading-dark/80"
           >
             <MapPin size={13} className="text-secondary" />
-            EMC Kopparthy · Kadapa, AP
+            Putampalli, Near YVU · Kadapa, AP
           </p>
           <span
             data-rule
@@ -169,7 +169,7 @@ const AboutIntro: React.FC = () => {
               className="mt-2.5 font-heading text-[11px] italic text-heading-dark/60"
             >
               Scholars collaborating on multi-disciplinary field analyses at the
-              Kopparthy Campus commons.
+              Auren Kadapa Campus commons.
             </figcaption>
           </figure>
 

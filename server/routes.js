@@ -148,6 +148,8 @@ import knowledgeRoutes from "./routes/knowledgeRoutes.js";
 
 import promotionalPopupRoutes from "./routes/promotionalPopupRoutes.js";
 
+import sitemapRoutes from "./routes/sitemapRoutes.js";
+
 
 
 
@@ -184,6 +186,8 @@ router.use("/knowledge", knowledgeRoutes);
 
 
 router.use("/promotional-popup", promotionalPopupRoutes);
+
+router.use("/", sitemapRoutes);
 
 
 export default router;

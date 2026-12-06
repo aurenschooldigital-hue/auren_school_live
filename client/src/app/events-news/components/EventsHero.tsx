@@ -250,7 +250,7 @@ const EventsHero: React.FC = () => {
                 className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-6"
               >
                 <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-secondary">
-                  AUREN CHRONICLE
+                  AUREN NEWS & UPDATES
                 </p>
                 <p className="mt-1.5 max-w-xl font-heading text-lg font-medium leading-snug sm:text-xl xl:text-2xl">
                   Founders&apos; Vision Gathering — Learning, Community &

@@ -353,7 +353,7 @@ const CLAUSES: Clause[] = [
             {
               icon: ShieldCheck,
               lead: "Campus Security & Access Governance",
-              text: "Managing biometric turnstiles, issuing digital visitor passes, verifying authorized escorts during weekend leaves, and preserving digital audit trails across the Kopparthy campus.",
+              text: "Managing biometric turnstiles, issuing digital visitor passes, verifying authorized escorts during weekend leaves, and preserving digital audit trails across the Putampalli campus.",
             },
             {
               icon: MessageSquare,
@@ -714,7 +714,7 @@ const CLAUSES: Clause[] = [
             <Mail size={16} className="mt-0.5 shrink-0 text-secondary" />
             <div>
               <p className="font-heading text-sm font-semibold text-heading-dark">
-                Electronic Mail (Data Officer)
+                Mail (Data Officer)
               </p>
               <a
                 href="mailto:sreemedhafoundation@gmail.com"

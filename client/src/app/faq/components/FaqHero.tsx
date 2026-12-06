@@ -321,7 +321,7 @@ const FaqHero: React.FC = () => {
             >
               <span className="flex items-center gap-2">
                 <BadgeCheck size={18} className="text-[#7a5c14]" />
-                2025–26 Official Prospectus
+                2026–27 Official Prospectus
               </span>
               <span className="flex items-center gap-2">
                 <Clock size={18} className="text-[#7a5c14]" />
@@ -366,7 +366,7 @@ const FaqHero: React.FC = () => {
               >
                 <span className="flex items-center gap-2 font-semibold uppercase tracking-[0.06em] text-heading-dark">
                   <span className="h-2 w-2 rounded-full bg-[#7a5c14]" />
-                  Kopparthy Sanctuary
+                  Putampalli Sanctuary
                 </span>
                 <span className="text-heading-dark/75">
                   Dialogue &amp; Clarity in Inquiry
@@ -388,7 +388,7 @@ const FaqHero: React.FC = () => {
                       Auren Secretariat
                     </p>
                     <p className="mt-0.5 text-[11px] text-white/80">
-                      EMC Kadapa Sanctuary
+                      Kadapa Sanctuary
                     </p>
                   </div>
                 </div>

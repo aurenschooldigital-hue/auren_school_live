@@ -49,7 +49,7 @@ const FLOATING = [
 // const STATS = [
 //   { value: 8, pad: 2, suffix: "", label: "Curated Folios" },
 //   { value: 120, pad: 0, suffix: "+", label: "Archival Frames" },
-//   { value: 2025, pad: 0, suffix: "", label: "Termly Monograph" },
+//   { value: 2026, pad: 0, suffix: "", label: "Termly Monograph" },
 // ];
 
 const GalleryHero: React.FC = () => {

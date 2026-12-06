@@ -309,7 +309,7 @@ const AdmissionsJourney: React.FC = () => {
               <span className="block">
                 <SplitWords text="A Thoughtful First Step." />
               </span>
-              <span className="block italic text-[#7a5c14]">
+              <span className="italic text-secondary">
                 <SplitWords text="A World of Possibilities." />
               </span>
             </h2>

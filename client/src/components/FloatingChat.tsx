@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BotMessageSquare, ExternalLink, Send, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import SummaryApi from "@/common/SummaryApi";
@@ -60,6 +61,7 @@ const Tip: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 const FloatingChat: React.FC = () => {
+  const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -76,21 +78,35 @@ const FloatingChat: React.FC = () => {
   ]);
   const endRef = useRef<HTMLDivElement>(null);
 
-  /* slide away while the footer is on screen */
+  /* slide away while the footer is on screen.
+     Re-attaches on every route change, so it always watches the CURRENT footer
+     and never leaves a stale hidden/visible state after navigation. */
   useEffect(() => {
-    const footer = document.querySelector("footer");
-    if (!footer) return;
+    let observer: IntersectionObserver | null = null;
+    let raf = 0;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setHidden(entry.isIntersecting);
-        if (entry.isIntersecting) setOpen(false);
-      },
-      { threshold: 0.05 },
-    );
-    observer.observe(footer);
-    return () => observer.disconnect();
-  }, []);
+    const attach = () => {
+      const footer = document.querySelector("footer");
+      if (!footer) return;
+
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          setHidden(entry.isIntersecting);
+          if (entry.isIntersecting) setOpen(false);
+        },
+        { threshold: 0.05 },
+      );
+      observer.observe(footer);
+    };
+
+    /* wait one frame so the new page has rendered its footer */
+    raf = requestAnimationFrame(attach);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      observer?.disconnect();
+    };
+  }, [pathname]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });

@@ -19,7 +19,7 @@ const CONTAINER =
 const FACTS = [
   { label: "Response Window", value: "< 24 hrs" },
   { label: "Visitation Protocol", value: "Guided Only" },
-  { label: "Regional Hub", value: "EMC Kopparthy" },
+  { label: "Campus Location", value: "Putampalli, Kadapa" },
 ];
 
 const goTo = (id: string) => (e: React.MouseEvent) => {
@@ -266,8 +266,8 @@ const ContactHero: React.FC = () => {
                     Architectural Sanctuary
                   </p>
                   <p className="mt-1.5 max-w-md text-xs leading-relaxed text-white/90">
-                    Auren International School Campus · EMC Kopparthy, Kadapa,
-                    Andhra Pradesh
+                    Auren International School Campus · Putampalli, Near Yogi Vemana University,
+                    Kadapa, Andhra Pradesh
                   </p>
                 </div>
               </div>

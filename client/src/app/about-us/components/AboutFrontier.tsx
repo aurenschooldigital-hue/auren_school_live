@@ -270,7 +270,7 @@ const AboutFrontier: React.FC = () => {
               data-cap
               className="mt-3 text-center text-[10px] uppercase tracking-[0.14em] text-secondary/90"
             >
-              The Human-Machine Equilibrium Lab · Kopparthy
+              The Human-Machine Equilibrium Lab · Putampalli
             </figcaption>
           </figure>
 

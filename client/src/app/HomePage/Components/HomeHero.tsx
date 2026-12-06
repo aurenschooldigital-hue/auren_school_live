@@ -36,7 +36,7 @@ const FACTS = [
   },
   {
     label: "CAMPUS LOCATION",
-    title: "EMC Kopparthy",
+    title: "Putampalli",
     lines: [
       "Kadapa, Andhra Pradesh",
       "A thoughtfully planned learning environment surrounded by nature.",

@@ -9,8 +9,7 @@ const SCHOOL_NAME = "Auren International School";
 const SCHOOL_TAGLINE = "AUREN – THE ART OF LEARNING.";
 const SCHOOL_ADDRESS =
   process.env.SCHOOL_ADDRESS ||
-  "AUREN International School · EMC Kopparthy, Kadapa, Andhra Pradesh.";
-
+  "AUREN International School · Putampalli, Near Yogi Vemana University, Kadapa, Andhra Pradesh - 516004.";
 const transporter = nodemailer.createTransport({
   host: process.env.EMAIL_HOST,
   port: Number(process.env.EMAIL_PORT) || 587,

@@ -109,9 +109,9 @@ const BeyondClubs: React.FC = () => {
           )
           .from("[data-fade]", { y: 22, opacity: 0, duration: 1.1 }, "-=0.8");
 
-        const feature = gsap.timeline({
+             const feature = gsap.timeline({
           defaults: { ease: "power4.out" },
-          scrollTrigger: { trigger: "[data-feature]", start: "top 92%" },
+          scrollTrigger: { trigger: "[data-feature]", start: "top 100%" },
         });
         feature
           .fromTo(
@@ -119,11 +119,11 @@ const BeyondClubs: React.FC = () => {
             { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)" },
             {
               clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
-              duration: 1.6,
-              ease: "expo.inOut",
+              duration: 1,
+              ease: "power3.inOut",
             },
           )
-          .fromTo("[data-feature-img]", { scale: 1.3 }, { scale: 1, duration: 2.2 }, 0)
+          .fromTo("[data-feature-img]", { scale: 1.3 }, { scale: 1, duration: 1.4 }, 0)
           .from(
             "[data-feature-text]",
             { y: 22, opacity: 0, duration: 1.1, stagger: 0.1 },

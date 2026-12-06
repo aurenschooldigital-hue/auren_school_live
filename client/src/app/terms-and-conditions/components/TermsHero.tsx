@@ -12,8 +12,8 @@ const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
 /* TODO: update whenever the terms are revised */
-const LAST_UPDATED = "26/11/2026";
-const EFFECTIVE_DATE = "26/11/2026";
+const LAST_UPDATED = "05/12/2026";
+const EFFECTIVE_DATE = "05/12/2026";
 const EDITION = "Public Edition v2.1";
 
 /* Splits text into words → characters for the cinematic heading reveal */

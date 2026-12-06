@@ -265,7 +265,7 @@ const EnquiryHero: React.FC = () => {
                 </button>
 
                 <Link
-                  href="/gallery"
+                  href="/about-us"
                   className="group inline-flex items-center gap-2 text-[13px] font-semibold text-heading-dark"
                 >
                   <span className="relative">
@@ -320,7 +320,7 @@ const EnquiryHero: React.FC = () => {
                   >
                     <div>
                       <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#7a5c14]">
-                        Kopparthy Sanctuary
+                        Putampalli Sanctuary
                       </p>
                       <p className="mt-1 font-heading text-[15px] font-bold text-heading-dark sm:text-lg">
                         A Space for Human Flourishing

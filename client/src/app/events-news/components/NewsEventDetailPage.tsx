@@ -302,15 +302,17 @@ try {
           </div>
 
           {/* Hero Image */}
-     {heroImage && (
-            <div className="relative mt-8 h-[280px] w-full overflow-hidden rounded-md border border-black/[0.06] bg-white shadow-sm sm:h-[400px] lg:h-[520px]">
+          {heroImage && (
+            <div className="relative mt-8 flex w-full justify-center overflow-hidden rounded-md border border-black/[0.06] bg-white shadow-sm">
               <Image
                 src={heroImage}
                 alt={item.primaryMedia?.originalFilename || title}
-                fill
+                width={0}
+                height={0}
+                sizes="100vw"
                 unoptimized
                 priority
-                className="object-cover"
+                className="block h-auto w-auto max-w-full"
               />
             </div>
           )}
@@ -512,7 +514,7 @@ try {
                     href={`/events-news/${relId}`}
                     className="group flex flex-col overflow-hidden rounded-md border border-black/[0.06] bg-section transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                   >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#eab308]">
+                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#eab308]">
                       {relImg && (
                         <Image
                           src={relImg}

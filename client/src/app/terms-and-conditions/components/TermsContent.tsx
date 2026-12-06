@@ -345,10 +345,10 @@ const CLAUSES: Clause[] = [
                 Website
               </p>
               <a
-                href="https://auren.edu.in"
+                href="https://www.aureninternationalschool.com"
                 className="mt-0.5 inline-block text-[13px] text-heading-dark/75 transition-colors hover:text-secondary"
               >
-                https://auren.edu.in
+                www.aureninternationalschool.com
               </a>
             </div>
           </div>

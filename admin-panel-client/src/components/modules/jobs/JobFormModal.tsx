@@ -66,7 +66,7 @@ export default function JobFormModal({
     editJob?.requisitionNumber || generateRequisitionCode()
   );
   const [location, setLocation] = useState(
-    editJob?.location || "EMC Kopparthy Campus, Kadapa"
+    editJob?.location || "Putampalli Campus, Kadapa"
   );
   const [selectedDepartments, setSelectedDepartments] = useState<string[]>(
     editJob?.department?.length ? editJob.department : [DEPARTMENTS[0]]
@@ -337,7 +337,7 @@ const toggleArrayItem = (
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  placeholder="e.g. EMC Kopparthy Campus, Kadapa"
+                  placeholder="e.g. Putampalli Campus, Kadapa"
                   className="w-full rounded-lg border border-[#E5DEC9] bg-[#FAF8F3] px-3.5 py-2.5 text-xs font-semibold text-[#0F1D36] focus:border-[#C4A04B] focus:bg-white focus:outline-none"
                 />
               </div>

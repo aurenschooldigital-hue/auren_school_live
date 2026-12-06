@@ -70,11 +70,12 @@ const CareersPedagogy: React.FC = () => {
           scrollTrigger: { trigger: "[data-head-wrap]", start: "top 88%" },
         });
 
-        /* each image: curtain wipe + zoom settle + parallax */
+        /* each image: curtain wipe + zoom settle (+ parallax, except natural-size image) */
         gsap.utils.toArray<HTMLElement>("[data-photo]").forEach((photo) => {
           const clip = photo.querySelector("[data-clip]");
           const inner = photo.querySelector("[data-inner]");
           const label = photo.querySelector("[data-label]");
+          const isNatural = photo.hasAttribute("data-natural");
 
           const tl = gsap.timeline({
             defaults: { ease: "power4.out" },
@@ -99,20 +100,23 @@ const CareersPedagogy: React.FC = () => {
               0.9,
             );
 
-          gsap.fromTo(
-            inner,
-            { yPercent: -5 },
-            {
-              yPercent: 5,
-              ease: "none",
-              scrollTrigger: {
-                trigger: photo,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1.2,
+          /* parallax needs the oversize box, so skip it for the natural-size image */
+          if (!isNatural) {
+            gsap.fromTo(
+              inner,
+              { yPercent: -5 },
+              {
+                yPercent: 5,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: photo,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 1.2,
+                },
               },
-            },
-          );
+            );
+          }
         });
 
         /* quote */
@@ -185,27 +189,28 @@ const CareersPedagogy: React.FC = () => {
           </h2>
         </div>
 
-        <div className="mt-8 grid items-start gap-5 md:mt-10 lg:grid-cols-[minmax(0,1.42fr)_minmax(0,1fr)] lg:gap-6">
+        {/* items-stretch: right column grows to the left column's height on desktop */}
+        <div className="mt-8 grid items-stretch gap-5 md:mt-10 lg:grid-cols-[minmax(0,1.42fr)_minmax(0,1fr)] lg:gap-6">
           {/* ===== Left ===== */}
-          <div className="flex flex-col gap-4 lg:mt-[86px]">
+          <div className="flex flex-col gap-4">
             <div
               data-photo
+              data-natural
               className="relative rounded-md shadow-[0_24px_50px_-30px_rgba(10,33,72,0.45)] ring-1 ring-secondary/40"
             >
+              {/* natural ratio: image sets its own height, zero crop */}
               <div
                 data-clip
-                className="relative aspect-[4/3] w-full overflow-hidden rounded-md will-change-[clip-path] sm:aspect-[16/10] lg:aspect-[2.2/1]"
+                className="relative w-full overflow-hidden rounded-md will-change-[clip-path]"
               >
-                <div
-                  data-inner
-                  className="absolute inset-x-0 -top-[8%] h-[116%] will-change-transform"
-                >
+                <div data-inner className="will-change-transform">
                   <Image
                     src={StudioImg}
                     alt="Teacher sitting beside a young student in a bright, plant-filled atrium"
-                    fill
+                    width={0}
+                    height={0}
                     sizes="(min-width:1280px) 800px, (min-width:1024px) 58vw, 100vw"
-                    className="object-cover"
+                    className="block h-auto w-full"
                   />
                 </div>
                 <span
@@ -226,13 +231,14 @@ const CareersPedagogy: React.FC = () => {
 
           {/* ===== Right ===== */}
           <div className="flex flex-col gap-5">
+            {/* mobile/tablet: fixed 16/10. desktop: fills all free height (no bottom gap) */}
             <div
               data-photo
-              className="relative rounded-md shadow-[0_24px_50px_-30px_rgba(10,33,72,0.45)] ring-1 ring-secondary/40"
+              className="relative rounded-md shadow-[0_24px_50px_-30px_rgba(10,33,72,0.45)] ring-1 ring-secondary/40 lg:min-h-[320px] lg:flex-1"
             >
               <div
                 data-clip
-                className="relative aspect-[16/10] w-full overflow-hidden rounded-md will-change-[clip-path] lg:aspect-[1.82/1]"
+                className="relative aspect-[16/10] w-full overflow-hidden rounded-md will-change-[clip-path] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
               >
                 <div
                   data-inner
@@ -243,7 +249,7 @@ const CareersPedagogy: React.FC = () => {
                     alt="Senior educator smiling thoughtfully in a bright, book-filled study space"
                     fill
                     sizes="(min-width:1280px) 560px, (min-width:1024px) 40vw, 100vw"
-                    className="object-cover"
+                    className="object-cover object-[50%_30%]"
                   />
                 </div>
                 <span

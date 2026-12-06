@@ -24,7 +24,7 @@ const STEPS = [
       "The idea behind AUREN is rooted in the belief that every child deserves an opportunity to discover their abilities, develop their individuality and grow with confidence.",
       "Education should go beyond textbooks and examinations. It should encourage children to question, explore, think independently, express ideas and transform what they learn into meaningful experiences.",
     ],
-    footer: "Conceived to serve curious minds in Kopparthy & beyond",
+    footer: "Conceived to serve curious minds in Putampalli & beyond",
   },
   {
     num: "02",
@@ -250,7 +250,7 @@ const AboutJourney: React.FC = () => {
                   data-cap
                   className="mt-3 text-[10px] uppercase tracking-[0.1em] text-white/70"
                 >
-                  Auren Campus Reserve · Kopparthy, Kadapa
+                  Auren Campus Reserve · Putampalli, Kadapa
                 </p>
               </div>
             </div>

@@ -17,7 +17,7 @@ const CONTAINER =
 // const PROSPECTUS = "/downloads/auren-academic-prospectus.pdf";
 
 const META = [
-  "Campus: Kopparthy, Kadapa, Andhra Pradesh",
+  "Campus: Putampalli, Kadapa, Andhra Pradesh",
   "Co-Educational Day & Residential Ecosystem",
   "Affiliation: CBSE Framework Aligned",
 ];

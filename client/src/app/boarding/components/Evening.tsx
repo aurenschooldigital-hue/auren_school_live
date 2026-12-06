@@ -22,7 +22,7 @@ const SLOTS = [
     time: "16:45 – 18:00",
     label: "Outdoor Vitality",
     title: "Athletics, Swimming & Outdoor Discovery",
-    text: "Structured physical recreation including pool laps, basketball, badminton, or naturalist trails across the Kopparthy reserve grounds.",
+    text: "Structured physical recreation including pool laps, basketball, badminton, or naturalist trails across the Putampalli reserve grounds.",
   },
   {
     time: "18:15 – 19:45",

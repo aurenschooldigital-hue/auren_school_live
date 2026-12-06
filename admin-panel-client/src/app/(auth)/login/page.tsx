@@ -109,7 +109,7 @@ export default function LoginPage() {
           <div className="relative lg:col-span-7 min-h-[280px] sm:min-h-[360px] lg:min-h-[620px] bg-[#0F1D36] flex flex-col justify-between p-6 sm:p-8 overflow-hidden">
             <Image
               src={loginBgImage}
-              alt="EMC Kopparthy Academic Sanctuary"
+              alt="Putampalli Academic Sanctuary"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 58vw"
@@ -120,7 +120,7 @@ export default function LoginPage() {
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 rounded-lg bg-white/95 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-[#0F1D36] shadow-sm uppercase backdrop-blur-xs">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C4A04B]" />
-                EMC KOPPARTHY SANCTUARY
+                Putampalli Sanctuary
               </span>
 
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F1D36]/85 px-3 py-1.5 text-[10.5px] font-semibold text-white shadow-sm backdrop-blur-xs border border-white/10">
