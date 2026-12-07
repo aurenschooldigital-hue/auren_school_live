@@ -4,11 +4,10 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import { FilePenLine, Phone } from "lucide-react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 // import { useMagnetic } from "@/components/ui/useMagnetic";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
@@ -21,57 +20,84 @@ const FaqUnanswered: React.FC = () => {
 
   useGSAP(
     () => {
+      const card = root.current?.querySelector<HTMLElement>("[data-card]");
+      if (!card) return;
+
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Keep timeline paused until the card enters the viewport
         const tl = gsap.timeline({
-          defaults: { ease: "power4.out" },
-          scrollTrigger: { trigger: root.current, start: "top 78%" },
+          paused: true,
+          defaults: { ease: "power3.out" },
         });
 
-        tl.fromTo(
-          "[data-card]",
-          {
-            clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
-            y: 40,
-          },
-          {
-            clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
-            y: 0,
-            duration: 1.5,
-            ease: "expo.inOut",
-          },
-        )
-          .from("[data-eyebrow]", { y: 14, opacity: 0, duration: 0.9 }, 0.6)
-          .from("[data-line]", { yPercent: 120, rotateZ: 1.5, duration: 1.3 }, 0.7)
+        // Animate opacity and position immediately without clipping the card blank
+        tl.from(card, {
+          opacity: 0,
+          y: 20,
+          duration: 0.45,
+        })
+          .from("[data-eyebrow]", { y: 10, opacity: 0, duration: 0.35 }, 0.05)
+          .from("[data-line]", { yPercent: 100, duration: 0.45 }, 0.08)
           .from(
             "[data-rule]",
-            { scaleX: 0, transformOrigin: "left center", duration: 1.4, ease: "expo.inOut" },
-            0.9,
+            { scaleX: 0, transformOrigin: "left center", duration: 0.45 },
+            0.12,
           )
           .from(
             "[data-fade]",
-            { y: 24, opacity: 0, duration: 1, stagger: 0.1 },
-            "-=1",
+            { y: 12, opacity: 0, duration: 0.4 },
+            0.15,
           )
           .from(
             "[data-btn]",
-            { x: 50, opacity: 0, duration: 1.2, stagger: 0.12 },
-            "-=1.1",
+            { x: 20, opacity: 0, duration: 0.4, stagger: 0.06 },
+            0.15,
           );
 
-        /* cursor-following gold glow inside the card */
-        const gx = gsap.quickTo(glowRef.current, "x", { duration: 1.2, ease: "power3.out" });
-        const gy = gsap.quickTo(glowRef.current, "y", { duration: 1.2, ease: "power3.out" });
-        const card = root.current?.querySelector<HTMLElement>("[data-card]");
+        // Trigger immediately if already visible on mount, otherwise observe entry
+        const rect = card.getBoundingClientRect();
+        let observer: IntersectionObserver | null = null;
+
+        if (rect.top <= window.innerHeight + 40 && rect.bottom >= 0) {
+          tl.play();
+        } else {
+          observer = new IntersectionObserver(
+            (entries) => {
+              if (entries[0]?.isIntersecting) {
+                tl.play();
+                observer?.disconnect();
+              }
+            },
+            // Start slightly before the card reaches the bottom edge of the viewport
+            { rootMargin: "0px 0px 40px 0px", threshold: 0 },
+          );
+          observer.observe(card);
+        }
+
+        // Cursor-following gold glow inside the card
+        const gx = gsap.quickTo(glowRef.current, "x", {
+          duration: 1.2,
+          ease: "power3.out",
+        });
+        const gy = gsap.quickTo(glowRef.current, "y", {
+          duration: 1.2,
+          ease: "power3.out",
+        });
+
         const onMove = (e: MouseEvent) => {
-          if (!card) return;
           const r = card.getBoundingClientRect();
           gx(e.clientX - r.left);
           gy(e.clientY - r.top);
         };
-        card?.addEventListener("mousemove", onMove);
-        return () => card?.removeEventListener("mousemove", onMove);
+
+        card.addEventListener("mousemove", onMove);
+
+        return () => {
+          observer?.disconnect();
+          card.removeEventListener("mousemove", onMove);
+        };
       });
 
       return () => mm.revert();
@@ -84,7 +110,7 @@ const FaqUnanswered: React.FC = () => {
       <div className={`${CONTAINER} py-20`}>
         <div
           data-card
-          className="relative overflow-hidden rounded-xl bg-white px-6 py-8 shadow-[0_4px_24px_-18px_rgba(10,33,72,0.35)] will-change-[clip-path] sm:px-10 sm:py-10 lg:px-12"
+          className="relative overflow-hidden rounded-xl bg-white px-6 py-8 shadow-[0_4px_24px_-18px_rgba(10,33,72,0.35)] will-change-transform sm:px-10 sm:py-10 lg:px-12"
         >
           <div
             ref={glowRef}
@@ -93,7 +119,7 @@ const FaqUnanswered: React.FC = () => {
           />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-            {/* Text */}
+            {/* Text content */}
             <div className="max-w-2xl">
               <p
                 data-eyebrow
@@ -123,7 +149,7 @@ const FaqUnanswered: React.FC = () => {
               </p>
             </div>
 
-            {/* Buttons */}
+            {/* Action buttons */}
             <div className="flex w-full flex-col gap-2.5 lg:w-[420px] xl:w-[475px]">
               <div data-btn>
                 <Link

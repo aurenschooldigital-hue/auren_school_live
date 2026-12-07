@@ -5,7 +5,7 @@ import { getIO } from "../config/socket.js";
 
 if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
   webpush.setVapidDetails(
-    process.env.VAPID_SUBJECT || "mailto:admissions@auren.edu.in",
+    process.env.VAPID_SUBJECT || "mailto:sreemedhafoundation@gmail.com",
     process.env.VAPID_PUBLIC_KEY,
     process.env.VAPID_PRIVATE_KEY
   );

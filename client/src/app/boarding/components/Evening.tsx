@@ -13,37 +13,37 @@ const CONTAINER =
 
 const SLOTS = [
   {
-    time: "16:00 – 16:45",
-    label: "Colonnade Leisure",
-    title: "Tea, Seasonal Fruit & Colonnade Leisure",
-    text: "Scholars unwind in the shaded cloisters with freshly made herbal infusions, buttermilk, seasonal stone fruits, and informal chats with resident house staff.",
+    time: "04:00 PM – 04:45 PM",
+    label: "Evening Refreshments",
+    title: "Tea, Seasonal Fruit & Courtyard Unwind",
+    text: "Scholars unwind in the shaded courtyard with freshly made herbal infusions, buttermilk, seasonal fruits, and informal chats with resident house staff.",
   },
   {
-    time: "16:45 – 18:00",
+    time: "04:45 PM – 06:00 PM",
     label: "Outdoor Vitality",
     title: "Athletics, Swimming & Outdoor Discovery",
     text: "Structured physical recreation including pool laps, basketball, badminton, or naturalist trails across the Putampalli reserve grounds.",
   },
   {
-    time: "18:15 – 19:45",
+    time: "06:15 PM – 07:45 PM",
     label: "Intellectual Prep",
     title: "Quiet Archival Study & Academic Tutorial Assistance",
     text: "Scholars enter the silent oak study halls. Subject faculty are on duty for one-on-one clarifying tutorials, homework coaching, and laboratory write-ups.",
   },
   {
-    time: "19:45 – 20:45",
+    time: "07:45 PM – 08:45 PM",
     label: "Commensal Dining",
     title: "Communal Dining & House Dialogue",
     text: "A shared, slow evening dinner featuring balanced hot courses. House tables rotate conversing on global affairs, literature, and school life.",
   },
   {
-    time: "20:45 – 21:30",
+    time: "08:45 PM – 09:30 PM",
     label: "Introspective Rest",
     title: "Reading, Journaling & Silent Reflection",
     text: "Screens remain safely stored away. Scholars read fiction, write reflective journals, connect with home via designated communications suites, and prepare their berths.",
   },
   {
-    time: "21:30",
+    time: "09:30 PM",
     label: "Restoration",
     title: "Lights Out & Restorative Sleep",
     text: "House corridors fall silent. Resident tutors complete evening pastoral check-ins, allowing a clean 8 to 9 hours of uninterrupted restorative slumber.",
@@ -58,20 +58,52 @@ const Evening: React.FC = () => {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const observers: IntersectionObserver[] = [];
+
+        // Trigger animation once the element is visibly inside the viewport
+        const playOnEnter = (
+          el: HTMLElement | null,
+          tl: gsap.core.Timeline,
+        ) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= window.innerHeight - 40 && rect.bottom >= 0) {
+            tl.play();
+            return;
+          }
+          const observer = new IntersectionObserver(
+            (entries) => {
+              if (entries[0]?.isIntersecting) {
+                tl.play();
+                observer.disconnect();
+              }
+            },
+            // Wait until 40px inside the bottom edge so the animation is clearly seen
+            { rootMargin: "0px 0px -40px 0px", threshold: 0 },
+          );
+          observer.observe(el);
+          observers.push(observer);
+        };
+
+        // Balanced header reveal
+        const headWrap =
+          root.current?.querySelector<HTMLElement>("[data-head-wrap]") ?? null;
         const head = gsap.timeline({
-          defaults: { ease: "power4.out" },
-          scrollTrigger: { trigger: "[data-head-wrap]", start: "top 85%" },
+          paused: true,
+          defaults: { ease: "power3.out" },
         });
         head
-          .from("[data-eyebrow]", { y: 14, opacity: 0, duration: 1 })
+          .from("[data-eyebrow]", { y: 12, opacity: 0, duration: 0.55 })
           .from(
             "[data-word]",
-            { yPercent: 120, rotateZ: 3, duration: 1.2, stagger: 0.06 },
-            0.1,
+            { yPercent: 110, rotateZ: 2.5, duration: 0.75, stagger: 0.045 },
+            0.06,
           )
-          .from("[data-fade]", { y: 24, opacity: 0, duration: 1.1 }, "-=0.9");
+          .from("[data-fade]", { y: 18, opacity: 0, duration: 0.65 }, 0.25);
 
-        /* the spine draws itself as the reader scrolls */
+        playOnEnter(headWrap, head);
+
+        // Draw the timeline spine smoothly as the user scrolls
         gsap.fromTo(
           "[data-spine]",
           { scaleY: 0 },
@@ -81,56 +113,58 @@ const Evening: React.FC = () => {
             ease: "none",
             scrollTrigger: {
               trigger: "[data-timeline]",
-              start: "top 70%",
+              start: "top 75%",
               end: "bottom 75%",
-              scrub: 1,
+              scrub: 0.8,
             },
           },
         );
 
+        // Smooth, clearly visible reveal for each timeline slot (~0.75s)
         gsap.utils.toArray<HTMLElement>("[data-slot]").forEach((slot) => {
           const q = gsap.utils.selector(slot);
-
           const card = q("[data-slot-card]");
           const dot = q("[data-dot]");
           const inner = q("[data-slot-inner]");
 
-          gsap
-            .timeline({
-              defaults: { ease: "power4.out" },
-              scrollTrigger: {
-                trigger: slot,
-                start: "top 88%",
-                once: true,
-              },
-            })
-            .from(dot, {
-              scale: 0,
-              duration: 0.8,
-              ease: "back.out(2)",
-            })
+          const tl = gsap.timeline({
+            paused: true,
+            defaults: { ease: "power3.out" },
+          });
+
+          tl.from(dot, {
+            scale: 0,
+            duration: 0.45,
+            ease: "back.out(2)",
+          })
             .from(
               card,
               {
-                x: 40,
+                x: 36,
                 opacity: 0,
-                duration: 1.1,
+                duration: 0.65,
                 clearProps: "transform,opacity",
               },
-              0.1,
+              0.06,
             )
             .from(
               inner,
               {
                 y: 12,
                 opacity: 0,
-                duration: 0.9,
+                duration: 0.55,
                 stagger: 0.08,
                 clearProps: "transform,opacity",
               },
-              0.3,
+              0.16,
             );
+
+          playOnEnter(slot, tl);
         });
+
+        return () => {
+          observers.forEach((observer) => observer.disconnect());
+        };
       });
 
       return () => mm.revert();
@@ -201,9 +235,10 @@ const Evening: React.FC = () => {
                 <span className="h-1.5 w-1.5 rounded-full bg-white" />
               </span>
 
+              {/* Avoid transition-all so CSS transitions do not conflict with GSAP transforms */}
               <div
                 data-slot-card
-                className="group grid gap-3 border border-secondary/25 bg-white p-5 transition-all duration-500 ease-out hover:border-secondary/60 hover:shadow-[0_26px_44px_-30px_rgba(10,33,72,0.35)] sm:p-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] md:items-center md:gap-8"
+                className="group grid gap-3 border border-secondary/25 bg-white p-5 transition-[border-color,box-shadow] duration-500 ease-out hover:border-secondary/60 hover:shadow-[0_26px_44px_-30px_rgba(10,33,72,0.35)] sm:p-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] md:items-center md:gap-8"
               >
                 <div data-slot-inner>
                   <p className="font-mono text-[13px] font-semibold text-heading-dark">

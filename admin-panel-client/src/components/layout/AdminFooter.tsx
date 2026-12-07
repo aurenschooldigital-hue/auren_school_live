@@ -15,8 +15,8 @@ export default function AdminFooter({
   tagline = "Curious minds. Confident learners. Compassionate futures.",
   locationLine = "Kadapa Campus Sanctuary, Andhra Pradesh.",
   address = "Putampalli, Kadapa, AP",
-  phone = "+91 (08562) 289-400",
-  email = "admissions@auren.edu.in",
+  phone = "+91 97387 79999",
+  email = "sreemedhafoundation@gmail.com",
 }: AdminFooterProps) {
   return (
     <footer className="mt-8 rounded-xl bg-[#0F1D36] px-6 sm:px-7 py-6 text-white shadow-sm">

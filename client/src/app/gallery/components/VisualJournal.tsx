@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { RefreshCw, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import SafeImage from "@/components/ui/SafeImage";
 import {
   fetchAllActiveGalleries,
   getImageOrientation,
@@ -65,12 +67,78 @@ const COLUMN_VISIBILITY = ["", "", "hidden md:block", "hidden lg:block"];
 const MASK =
   "[mask-image:linear-gradient(to_bottom,transparent,black_7%,black_93%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_7%,black_93%,transparent)] motion-reduce:[mask-image:none] motion-reduce:[-webkit-mask-image:none]";
 
+/* ------------------------------------------------------------------ */
+/*  Skeleton shown while the gallery data is being fetched             */
+/* ------------------------------------------------------------------ */
+const SKELETON_COLUMNS: string[][] = [
+  [PORTRAIT_RATIO, LANDSCAPE_RATIO, PORTRAIT_RATIO, LANDSCAPE_RATIO],
+  [LANDSCAPE_RATIO, PORTRAIT_RATIO, LANDSCAPE_RATIO, PORTRAIT_RATIO],
+  [PORTRAIT_RATIO, LANDSCAPE_RATIO, LANDSCAPE_RATIO, PORTRAIT_RATIO],
+  [LANDSCAPE_RATIO, PORTRAIT_RATIO, PORTRAIT_RATIO, LANDSCAPE_RATIO],
+];
+
+const SK = "bg-black/[0.07] motion-reduce:animate-none";
+
+const JournalSkeleton: React.FC = () => (
+  <section
+    className="relative bg-white"
+    role="status"
+    aria-busy="true"
+    aria-label="Loading gallery"
+  >
+    <div className={`${CONTAINER} pt-10 pb-20`}>
+      {/* Heading */}
+      <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+        <div className="animate-pulse motion-reduce:animate-none">
+          <div className={`h-2.5 w-44 rounded ${SK}`} />
+          <div className={`mt-3 h-8 w-60 rounded md:h-10 md:w-80 ${SK}`} />
+        </div>
+        <div className="hidden w-full max-w-sm animate-pulse space-y-2 motion-reduce:animate-none md:block">
+          <div className={`ml-auto h-2.5 w-full rounded ${SK}`} />
+          <div className={`ml-auto h-2.5 w-4/5 rounded ${SK}`} />
+          <div className={`ml-auto h-2.5 w-3/5 rounded ${SK}`} />
+        </div>
+      </div>
+
+      {/* Columns */}
+      <div
+        className={`relative h-[700px] overflow-hidden md:h-[820px] xl:h-[920px] 2xl:h-[980px] ${MASK}`}
+      >
+        <div className="grid h-full grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
+          {SKELETON_COLUMNS.map((ratios, ci) => (
+            <div
+              key={ci}
+              className={`h-full overflow-hidden ${COLUMN_VISIBILITY[ci]}`}
+            >
+              {ratios.map((ratio, i) => (
+                <div key={i} className="pb-3 md:pb-4">
+                  <div className="animate-pulse overflow-hidden rounded-lg bg-section-alt motion-reduce:animate-none">
+                    <div
+                      className="w-full bg-black/[0.07]"
+                      style={{ aspectRatio: ratio }}
+                    />
+                    <div className="space-y-2 px-3 py-3">
+                      <div className={`h-2 w-1/3 rounded ${SK}`} />
+                      <div className={`h-3 w-2/3 rounded ${SK}`} />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
 const VisualJournal: React.FC = () => {
   const root = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const tweens = useRef<(gsap.core.Tween | undefined)[]>([]);
   const [open, setOpen] = useState<Frame | null>(null);
   const [frames, setFrames] = useState<Frame[]>([]);
+  const [loading, setLoading] = useState(true);
   const columns = React.useMemo(() => buildColumns(frames), [frames]);
 
   useEffect(() => {
@@ -119,6 +187,8 @@ const VisualJournal: React.FC = () => {
         if (alive) {
           setFrames([]);
         }
+      } finally {
+        if (alive) setLoading(false);
       }
     };
 
@@ -132,6 +202,7 @@ const VisualJournal: React.FC = () => {
   useGSAP(
     () => {
       tweens.current = [];
+      if (!columns.length) return;
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -208,7 +279,8 @@ const VisualJournal: React.FC = () => {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  /* no images (loading / error / empty): hide the whole section, no blank gap */
+  /* while the data is loading: skeleton. After loading with no images: hide */
+  if (loading) return <JournalSkeleton />;
   if (frames.length === 0) return null;
 
   return (
@@ -276,7 +348,12 @@ const VisualJournal: React.FC = () => {
                                 className="relative w-full overflow-hidden"
                                 style={{ aspectRatio: f.ratio }}
                               >
-                                <Image
+                                {/* image placeholder: visible until the photo paints over it */}
+                                <span
+                                  aria-hidden="true"
+                                  className="absolute inset-0 animate-pulse bg-black/[0.07] motion-reduce:animate-none"
+                                />
+                                <SafeImage
                                   src={f.src}
                                   alt={f.title}
                                   fill
@@ -310,46 +387,59 @@ const VisualJournal: React.FC = () => {
         </div>
       </div>
 
-      {/* Lightbox */}
-      {open && (
-        <div
-          data-lenis-prevent
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setOpen(null)}
-          className="fixed inset-0 z-[70] flex flex-col items-center justify-center gap-4 bg-heading-dark/95 p-4 sm:p-10"
-        >
-          <button
-            type="button"
-            aria-label="Close"
+      {/* Lightbox (portal to body: always above header / transforms) */}
+      {open &&
+        createPortal(
+          <div
+            data-lenis-prevent
+            role="dialog"
+            aria-modal="true"
             onClick={() => setOpen(null)}
-            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white transition hover:bg-white hover:text-primary sm:right-8 sm:top-8"
+            className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-4 bg-heading-dark/95 p-4 sm:p-10"
           >
-            <X size={20} />
-          </button>
-          <div
-            className="relative h-[70vh] w-full max-w-5xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Image
-              src={open.src}
-              alt={open.title}
-              fill
-              sizes="100vw"
-              className="object-contain"
-            />
-          </div>
-          <div
-            className="text-center text-white"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-secondary">
-              {open.category} · {open.date}
-            </p>
-            <p className="mt-1 font-heading text-2xl">{open.title}</p>
-          </div>
-        </div>
-      )}
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={() => setOpen(null)}
+              className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white transition hover:bg-white hover:text-primary sm:right-8 sm:top-8"
+            >
+              <X size={20} />
+            </button>
+
+            <div
+              className="relative flex min-h-[160px] min-w-[160px] max-w-full items-center justify-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* loading spinner: sits behind the photo, hidden once it paints */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-center text-white/60"
+              >
+                <RefreshCw size={26} className="animate-spin" />
+              </span>
+              <Image
+                src={open.src}
+                alt={open.title}
+                width={0}
+                height={0}
+                unoptimized
+                sizes="100vw"
+                className="relative block h-auto max-h-[60vh] w-auto max-w-[92vw] object-contain lg:max-w-4xl"
+              />
+            </div>
+
+            <div
+              className="text-center text-white"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-secondary">
+                {open.category} · {open.date}
+              </p>
+              <p className="mt-1 font-heading text-2xl">{open.title}</p>
+            </div>
+          </div>,
+          document.body,
+        )}
 
       {/* Discover More Button */}
       <div className="mt-6 flex justify-center px-3 pb-8 sm:mt-10 sm:pb-12">

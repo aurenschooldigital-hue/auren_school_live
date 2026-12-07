@@ -134,7 +134,7 @@ const BeyondAtelier: React.FC = () => {
 
   return (
     <section ref={root} id="atelier" className="relative scroll-mt-20 bg-white">
-      <div className={`${CONTAINER} py-20`}>
+      <div className={`${CONTAINER} pb-20`}>
         <div
           data-top
           className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14"

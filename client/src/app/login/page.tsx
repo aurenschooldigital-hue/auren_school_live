@@ -370,8 +370,11 @@ const LoginPage = () => {
               Directory Authentication v4.8
             </li>
           </ul>
-          <p className="font-semibold uppercase tracking-[0.1em] text-secondary">
+          {/* <p className="font-semibold uppercase tracking-[0.1em] text-secondary">
             Session Region: AP-South (Hyderabad Primary)
+          </p> */}
+          <p className="font-semibold uppercase tracking-[0.1em] text-secondary">
+            Campus: Putampalli, Kadapa (AP)
           </p>
         </div>
       </div>

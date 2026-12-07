@@ -160,7 +160,7 @@ const AcademicsMethodology: React.FC = () => {
 
   return (
     <section ref={root} className="relative">
-      <div className={`${CONTAINER} py-20`}>
+      <div className={`${CONTAINER} pb-20`}>
         <div data-head-wrap className="max-w-4xl">
           <p
             data-eyebrow

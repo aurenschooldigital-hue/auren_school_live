@@ -283,10 +283,10 @@
 //                   appointments:
 //                 </p>
 //                 <a
-//                   href="mailto:careers@auren.edu.in"
+//                   href="mailto:sreemedhafoundation@gmail.com"
 //                   className="mt-0.5 inline-block text-xs font-semibold text-heading-dark transition-colors hover:text-[#7a5c14]"
 //                 >
-//                   careers@auren.edu.in
+//                   sreemedhafoundation@gmail.com
 //                 </a>
 //               </div>
 //             </div>

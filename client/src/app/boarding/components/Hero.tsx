@@ -259,18 +259,18 @@ const Hero: React.FC = () => {
             </aside>
 
             {/* Disclaimer text right below card */}
-            <p
+            {/* <p
               data-foot
               className="mt-3 text-right text-[10px] italic leading-tight text-heading-dark/55"
             >
               * Approved photography will reflect verified operational campus
               facilities upon opening.
-            </p>
+            </p> */}
           </div>
         </div>
 
         {/* Bottom strip */}
-        <div className="mt-8 flex items-center justify-between gap-4 pt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-heading-dark/70">
+        {/* <div className="mt-8 flex items-center justify-between gap-4 pt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-heading-dark/70">
           <p data-foot className="flex items-center gap-2">
             <span aria-hidden="true" className="text-secondary">
               ↓
@@ -283,7 +283,7 @@ const Hero: React.FC = () => {
             className="hidden h-px w-44 bg-black/15 md:block"
           />
           <p data-foot>Chapter 01 — Ethos</p>
-        </div>
+        </div> */}
       </div>
     </section>
   );

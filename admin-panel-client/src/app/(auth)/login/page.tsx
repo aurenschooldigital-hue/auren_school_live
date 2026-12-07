@@ -360,10 +360,10 @@ export default function LoginPage() {
               <div className="text-[11.5px] leading-relaxed text-slate-600">
                 Facing credential issues? Contact{" "}
                 <a
-                  href="mailto:ithelpdesk@auren.edu.in"
+                  href="mailto:sreemedhafoundation@gmail.com"
                   className="font-bold text-[#0F1D36] hover:underline"
                 >
-                  ithelpdesk@auren.edu.in
+                  sreemedhafoundation@gmail.com
                 </a>
                 {view === "login" && (
                   <>

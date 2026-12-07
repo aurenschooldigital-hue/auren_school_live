@@ -8,12 +8,12 @@ import { FaWhatsapp } from "react-icons/fa";
 import SummaryApi from "@/common/SummaryApi";
 
 /* TODO: confirm the real admissions number (digits only for WhatsApp) */
-const WHATSAPP_NUMBER = "919876543210";
+const WHATSAPP_NUMBER = "919738779999";
 
 const WHATSAPP_MESSAGE = [
   "Hello Auren International School Admissions Team,",
   "",
-  "I found your school through the website and would like to know more about admissions for 2027–28 and arranging a campus visit.",
+  "I found your school through the website and would like to know more about upcoming admissions and arranging a campus visit.",
   "",
   "Please share the details. Thank you.",
 ].join("\n");
@@ -25,7 +25,7 @@ const BASE_ORIGIN = (
   .replace(/\/$/, "");
 
 const BASE =
-  "group relative flex h-14 w-14 items-center justify-center rounded-full shadow-[0_18px_36px_-16px_rgba(10,33,72,0.6)] transition-transform duration-300 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100";
+  "group relative flex size-14 items-center justify-center rounded-full shadow-[0_18px_36px_-16px_rgba(10,33,72,0.6)] transition-transform duration-300 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100";
 
 type ChatLink =
   | string
@@ -46,7 +46,7 @@ type Msg = {
 };
 
 const QUICK_PROMPTS = [
-  "Admissions 2027–28",
+  "Admissions Inquiry",
   "Fee Structure",
   "School Timings",
 ];
@@ -68,7 +68,6 @@ const FloatingChat: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [reminderDismissed, setReminderDismissed] = useState(false);
 
-  /* bubble loops via CSS until the user opens the chat once */
   const showReminder = !reminderDismissed && !open && !hidden;
   const [messages, setMessages] = useState<Msg[]>([
     {
@@ -78,14 +77,13 @@ const FloatingChat: React.FC = () => {
   ]);
   const endRef = useRef<HTMLDivElement>(null);
 
-  /* slide away while the footer is on screen.
-     Re-attaches on every route change, so it always watches the CURRENT footer
-     and never leaves a stale hidden/visible state after navigation. */
+  /* Hide while footer is visible; reset safely on route change */
   useEffect(() => {
     let observer: IntersectionObserver | null = null;
     let raf = 0;
 
     const attach = () => {
+      setHidden(false);
       const footer = document.querySelector("footer");
       if (!footer) return;
 
@@ -99,7 +97,6 @@ const FloatingChat: React.FC = () => {
       observer.observe(footer);
     };
 
-    /* wait one frame so the new page has rendered its footer */
     raf = requestAnimationFrame(attach);
 
     return () => {
@@ -108,7 +105,9 @@ const FloatingChat: React.FC = () => {
     };
   }, [pathname]);
 
+  /* Scroll to latest message ONLY when chat panel is open */
   useEffect(() => {
+    if (!open) return;
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading, open]);
 
@@ -166,11 +165,13 @@ const FloatingChat: React.FC = () => {
     }
   };
 
+  /* Mobile scroll-lock without breaking scroll position after route navigation */
   useEffect(() => {
     if (!open) return;
     if (!window.matchMedia("(max-width: 767px)").matches) return;
 
     const scrollY = window.scrollY;
+    const openedPath = window.location.pathname;
     const body = document.body;
     const html = document.documentElement;
 
@@ -193,7 +194,9 @@ const FloatingChat: React.FC = () => {
       }
 
       html.style.overflow = previousHtmlOverflow;
-      window.scrollTo(0, scrollY);
+      if (window.location.pathname === openedPath) {
+        window.scrollTo(0, scrollY);
+      }
     };
   }, [open]);
 
@@ -249,22 +252,22 @@ const FloatingChat: React.FC = () => {
         role="dialog"
         aria-label="Admissions chatbot"
         aria-hidden={!open}
-        className={`absolute bottom-[8rem] right-0 flex h-[420px] w-[320px] min-h-0 max-w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden border border-secondary/40 bg-white shadow-[0_24px_48px_-16px_rgba(10,33,72,0.6)] transition-all duration-300 motion-reduce:transition-none overscroll-contain ${
+        className={`absolute bottom-32 right-0 flex h-[420px] max-h-[calc(100dvh-10rem)] w-[320px] min-h-0 max-w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden border border-secondary/40 bg-white shadow-[0_24px_48px_-16px_rgba(10,33,72,0.6)] transition-all duration-300 motion-reduce:transition-none overscroll-contain ${
           open
-            ? "translate-y-0 scale-100 opacity-100"
-            : "pointer-events-none translate-y-4 scale-95 opacity-0"
+            ? "visible translate-y-0 scale-100 opacity-100"
+            : "invisible pointer-events-none translate-y-4 scale-95 opacity-0"
         }`}
       >
         {/* Header */}
         <div className="flex items-center justify-between bg-heading-dark px-4 py-3 text-white">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center bg-secondary text-heading-dark">
+            <span className="flex size-9 items-center justify-center bg-secondary text-heading-dark">
               <BotMessageSquare size={18} strokeWidth={1.8} />
             </span>
             <div className="leading-tight">
               <p className="text-sm font-semibold">Auren Assist</p>
               <p className="flex items-center gap-1.5 text-[11px] text-white/70">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" />
+                <span className="size-1.5 rounded-full bg-[#25D366]" />
                 {loading ? "Typing…" : "Online"}
               </p>
             </div>
@@ -318,9 +321,9 @@ const FloatingChat: React.FC = () => {
           {loading && (
             <div className="flex justify-start">
               <div className="flex items-center gap-1.5 border border-neutral-200 bg-white px-3.5 py-2.5 text-neutral-500">
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-secondary [animation-delay:-0.3s]" />
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-secondary [animation-delay:-0.15s]" />
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-secondary" />
+                <span className="size-1.5 animate-bounce rounded-full bg-secondary [animation-delay:-0.3s]" />
+                <span className="size-1.5 animate-bounce rounded-full bg-secondary [animation-delay:-0.15s]" />
+                <span className="size-1.5 animate-bounce rounded-full bg-secondary" />
               </div>
             </div>
           )}
@@ -332,7 +335,9 @@ const FloatingChat: React.FC = () => {
                 <button
                   key={q}
                   type="button"
-                  onClick={() => void send(q)}
+                  onClick={() => {
+                    send(q);
+                  }}
                   className="border border-secondary/60 bg-white px-3 py-1.5 text-[11px] font-semibold text-heading-dark transition-colors hover:bg-secondary"
                 >
                   {q}
@@ -352,7 +357,7 @@ const FloatingChat: React.FC = () => {
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 e.preventDefault();
-                void send(input);
+                send(input);
               }
             }}
             placeholder={loading ? "Auren Assist is typing…" : "Type your message…"}
@@ -362,16 +367,18 @@ const FloatingChat: React.FC = () => {
           <button
             type="button"
             disabled={loading || !input.trim()}
-            onClick={() => void send(input)}
+            onClick={() => {
+              send(input);
+            }}
             aria-label="Send message"
-            className="flex h-10 w-10 items-center justify-center bg-secondary text-heading-dark transition-colors hover:bg-heading-dark hover:text-secondary disabled:opacity-50"
+            className="flex size-10 items-center justify-center bg-secondary text-heading-dark transition-colors hover:bg-heading-dark hover:text-secondary disabled:opacity-50"
           >
             <Send size={16} />
           </button>
         </div>
       </div>
 
-      {/* WhatsApp (Pure Round, No White Border) */}
+      {/* WhatsApp */}
       <a
         href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`}
         target="_blank"
@@ -379,13 +386,13 @@ const FloatingChat: React.FC = () => {
         aria-label="Chat with admissions on WhatsApp"
         className={BASE}
       >
-        <span className="flex h-full w-full items-center justify-center rounded-full bg-[#25D366] text-white transition-colors duration-300 hover:bg-[#1ebe5b]">
+        <span className="flex size-full items-center justify-center rounded-full bg-[#25D366] text-white transition-colors duration-300 hover:bg-[#1ebe5b]">
           <FaWhatsapp size={26} />
         </span>
         <Tip>WhatsApp Us</Tip>
       </a>
 
-      {/* Chatbot Row: animated bot avatar + "Ask Auren" speech bubble */}
+      {/* Chatbot Row */}
       <div className="relative flex items-center">
         <style>{`
           @keyframes auren-avatar-in {
@@ -430,7 +437,6 @@ const FloatingChat: React.FC = () => {
           }
         `}</style>
 
-        {/* Speech bubble (loops: pop in, hold, collapse). Click opens chat */}
         {showReminder && (
           <button
             type="button"
@@ -442,15 +448,13 @@ const FloatingChat: React.FC = () => {
             className="auren-bubble absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-heading-dark px-4 py-2 text-[12.5px] font-semibold tracking-wide text-white shadow-[0_14px_28px_-12px_rgba(10,33,72,0.6)]"
           >
             Ask Auren
-            {/* tail pointing at the avatar */}
             <span
               aria-hidden="true"
-              className="absolute -right-1 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-heading-dark"
+              className="absolute -right-1 top-1/2 size-2.5 -translate-y-1/2 rotate-45 bg-heading-dark"
             />
           </button>
         )}
 
-        {/* Bot avatar button */}
         <button
           type="button"
           onClick={() => {
@@ -459,13 +463,13 @@ const FloatingChat: React.FC = () => {
           }}
           aria-label={open ? "Close chatbot" : "Open chatbot"}
           aria-expanded={open}
-          className="auren-avatar group relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-secondary bg-heading-dark shadow-[0_18px_36px_-14px_rgba(10,33,72,0.75)] transition-transform duration-300 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
+          className="auren-avatar group relative flex size-14 items-center justify-center rounded-full border-2 border-secondary bg-heading-dark shadow-[0_18px_36px_-14px_rgba(10,33,72,0.75)] transition-transform duration-300 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
         >
           {open ? (
             <X size={22} strokeWidth={1.8} className="text-secondary" />
           ) : (
-            <span className="flex h-full w-full items-end justify-center overflow-hidden rounded-full">
-              <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+            <span className="flex size-full items-end justify-center overflow-hidden rounded-full">
+              <svg viewBox="0 0 64 64" className="size-full" aria-hidden="true">
                 {/* antennas */}
                 <g stroke="#e5e7eb" strokeWidth="1.5" strokeLinecap="round">
                   <g className="auren-antenna">
@@ -492,11 +496,10 @@ const FloatingChat: React.FC = () => {
             </span>
           )}
 
-          {/* notification dot */}
           {!open && (
-            <span className="absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-75 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-heading-dark bg-secondary" />
+            <span className="absolute -right-0.5 -top-0.5 flex size-3.5">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-secondary opacity-75 motion-reduce:animate-none" />
+              <span className="relative inline-flex size-3.5 rounded-full border-2 border-heading-dark bg-secondary" />
             </span>
           )}
         </button>

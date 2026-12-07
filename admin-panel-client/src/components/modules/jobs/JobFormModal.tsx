@@ -641,7 +641,7 @@ const toggleArrayItem = (
                 {
                   key: "publicPortal" as const,
                   title: "Publish on Public /careers Site Immediately",
-                  desc: "Activates public application form on auren.edu.in/careers.",
+                  desc: "Activates public application form on www.aureninternationalschool.com/careers.",
                 },
                 {
                   key: "tesGlobal" as const,

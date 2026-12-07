@@ -157,7 +157,7 @@ const BeyondWholeChild: React.FC = () => {
       id="whole-child"
       className="relative border-b border-[#E7E2D9] scroll-mt-20 bg-white"
     >
-      <div className={`${CONTAINER} py-20`}>
+      <div className={`${CONTAINER} pb-20`}>
         <div
           data-head-wrap
           className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16"
@@ -212,7 +212,7 @@ const BeyondWholeChild: React.FC = () => {
           data-sub
           className="mt-16 text-center text-[10px] font-semibold uppercase tracking-[0.28em] text-heading-dark/60"
         >
-          Ten Pillars of Singular Human Potential
+          Nurturing the Potential Within Every Child
         </p>
 
         <ul
@@ -236,13 +236,13 @@ const BeyondWholeChild: React.FC = () => {
               />
               <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-secondary transition-all duration-700 ease-out group-hover:w-full" />
 
-              <p className="relative font-mono text-[10px] text-secondary transition-colors duration-500 group-hover:text-[#7a5c14]">
+              <p className="relative font-mono text-[12px] text-secondary transition-colors duration-500 group-hover:text-[#7a5c14]">
                 {String(i + 1).padStart(2, "0")}
               </p>
-              <h3 className="relative mt-2 text-[14px] font-semibold text-heading-dark">
+              <h3 className="relative mt-2 text-[15px] font-semibold text-heading-dark">
                 {p.title}
               </h3>
-              <p className="relative mx-auto mt-2 max-w-[190px] text-[11px] leading-[1.7] text-heading-dark/60">
+              <p className="relative mx-auto mt-2 max-w-[190px] text-[13px] leading-[1.7] text-heading-dark/60">
                 {p.text}
               </p>
             </li>

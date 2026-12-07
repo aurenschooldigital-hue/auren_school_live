@@ -17,10 +17,10 @@ const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
 const PILLARS = [
-  { n: "Pillar 01", t: "Curiosity-Led Inquiry" },
-  { n: "Pillar 02", t: "Learner-Centred Pedagogy" },
-  { n: "Pillar 03", t: "Responsible Innovation" },
-  { n: "Pillar 04", t: "Rooted in Kadapa, Open to the World" },
+  { n: "OUR PURPOSE", t: "Shaping Tomorrow's Thinkers" },
+  { n: "OUR BELIEF", t: "Learning with Purpose" },
+  { n: "OUR PROMISE", t: "Every Child. Every Possibility" },
+  { n: "OUR ROOTS", t: "Rooted in Kadapa. Inspired by the World" },
 ];
 
 const AboutIntro: React.FC = () => {

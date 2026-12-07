@@ -161,7 +161,7 @@ const FaqNextStep: React.FC = () => {
           <div data-btn className="shrink-0">
             <Link
               // ref={btnRef}
-              href="/gallery"
+              href="/about-us"
               className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-[3px] bg-secondary px-8 py-4 text-sm font-semibold text-heading-dark shadow-[0_20px_40px_-18px_rgba(198,164,92,0.6)]"
             >
               <span className="absolute inset-0 translate-y-full bg-white transition-transform duration-500 ease-out group-hover:translate-y-0" />

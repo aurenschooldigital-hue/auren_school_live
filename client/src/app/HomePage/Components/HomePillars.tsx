@@ -124,10 +124,10 @@ const HomePillars: React.FC = () => {
             Our Distinctive Hallmarks
           </p>
           <h2
-            aria-label="The Pillars of Distinction at AUREN"
+            aria-label="Why Parents Choose AUREN"
             className="mt-3 font-heading text-3xl font-normal leading-[1.15] text-heading-dark md:text-4xl lg:text-5xl"
           >
-            <SplitWords text="The Pillars of Distinction at AUREN" />
+            <SplitWords text="Why Parents Choose AUREN" />
           </h2>
           <p
             data-fade

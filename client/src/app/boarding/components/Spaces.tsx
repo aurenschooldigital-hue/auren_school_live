@@ -50,7 +50,7 @@ const HOUSES: House[] = [
         d: "Atmosphere tailored for focused revision, self-study, and peaceful evening winding down.",
       },
     ],
-    cta: "Inquiries regarding boys' cohort allocations",
+    cta: "Inquiries regarding boys' batch allocations",
     src: BoysImg,
     alt: "Boys studying at a long oak table in a book-lined study lounge",
     side: "right",
@@ -73,7 +73,7 @@ const HOUSES: House[] = [
         d: "Tranquil environments designed for reading, healthy dialogue, and restorative rest.",
       },
     ],
-    cta: "Inquiries regarding girls' cohort allocations",
+    cta: "Inquiries regarding girls' batch allocations",
     src: GirlsImg,
     alt: "Girls studying together around a wooden table in a sunlit sitting room",
     side: "left",
@@ -280,16 +280,16 @@ const Spaces: React.FC = () => {
                     href="/enquiry"
                     className="group/link inline-flex w-fit items-center gap-2 border-b border-secondary pb-1 text-[10px] font-bold uppercase tracking-[0.1em] text-heading-dark transition-colors hover:text-secondary"
                   >
-                    <span className="max-w-[160px] leading-snug">{h.cta}</span>
+                    <span className="leading-snug">{h.cta}</span>
                     <ArrowRight
                       size={12}
                       className="shrink-0 transition-transform duration-300 group-hover/link:translate-x-1"
                     />
                   </Link>
-                  <p className="max-w-[200px] text-[10px] italic leading-snug text-heading-dark/55">
+                  {/* <p className="max-w-[200px] text-[10px] italic leading-snug text-heading-dark/55">
                     * Approved photography will reflect verified operational
                     campus facilities upon opening.
-                  </p>
+                  </p> */}
                 </div>
               </div>
             </div>

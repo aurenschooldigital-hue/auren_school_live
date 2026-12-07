@@ -214,7 +214,7 @@ const CLAUSES: Clause[] = [
           This comprehensive Privacy Policy delineates our protocols regarding
           the collection, handling, safeguarding, and statutory disclosure of
           personal data acquired through our digital admissions portal,
-          institutional website (<Code>auren.edu.in</Code>), on-campus
+          institutional website (<Code>www.aureninternationalschool.com</Code>), on-campus
           admissions secretariat, visitor management consoles, and affiliated
           communications channels.
         </P>

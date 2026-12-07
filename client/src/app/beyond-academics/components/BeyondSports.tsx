@@ -190,12 +190,12 @@ const BeyondSports: React.FC = () => {
       <div className={`${CONTAINER} py-20`}>
         {/* Heading */}
         <div data-head-wrap className="max-w-5xl">
-          <p
+          {/* <p
             data-eyebrow
             className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#7a5c14]"
           >
             Dimension 03 · Move
-          </p>
+          </p> */}
           <h2
             aria-label="Play is not just an activity. It is a way of learning. A way of life."
             className="mt-3 font-heading text-3xl sm:text-3xl font-normal leading-[1.15] text-heading-dark md:text-4xl lg:text-5xl"

@@ -148,8 +148,6 @@ const BeyondHero: React.FC = () => {
             data-pill
             className="inline-flex items-center gap-2.5 rounded-full border border-secondary/30 bg-section-alt px-4 py-1.5 text-[9px] font-medium uppercase tracking-[0.22em] text-heading-dark sm:text-[10px]"
           >
-            Dimension 03 &amp; 04
-            <span className="h-1 w-1 rounded-full bg-secondary" />
             Education Beyond Textbooks
           </p>
 

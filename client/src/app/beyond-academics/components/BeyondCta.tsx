@@ -3,53 +3,79 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { SplitWords } from "@/components/ui/SplitText";
 // import { useMagnetic } from "@/components/ui/useMagnetic";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
 const BeyondCta: React.FC = () => {
   const root = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   // const discoverRef = useMagnetic<HTMLAnchorElement>(0.2);
   // const enquireRef = useMagnetic<HTMLAnchorElement>(0.2);
 
   useGSAP(
     () => {
+      const target = contentRef.current;
+      if (!target) return;
+
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Keep timeline paused until the content enters the viewport
         const tl = gsap.timeline({
-          defaults: { ease: "power4.out" },
-          scrollTrigger: { trigger: root.current, start: "top 75%" },
+          paused: true,
+          defaults: { ease: "power3.out" },
         });
 
+        // Fast, tightly overlapped sequence (~0.75s total)
         tl.from("[data-rule]", {
           scaleX: 0,
-          duration: 1.4,
-          ease: "expo.inOut",
+          duration: 0.4,
         })
           .from(
             "[data-eyebrow]",
-            { y: 14, opacity: 0, letterSpacing: "0.55em", duration: 1.4 },
-            "-=1",
+            { y: 10, opacity: 0, letterSpacing: "0.42em", duration: 0.4 },
+            0.05,
           )
           .from(
             "[data-word]",
-            { yPercent: 120, rotateZ: 3, duration: 1.2, stagger: 0.06 },
-            "-=1",
+            { yPercent: 100, rotateZ: 2, duration: 0.5, stagger: 0.03 },
+            0.08,
           )
-          .from("[data-fade]", { y: 22, opacity: 0, duration: 1.1 }, "-=0.8")
+          .from("[data-fade]", { y: 14, opacity: 0, duration: 0.4 }, 0.22)
           .from(
             "[data-btn]",
-            { y: 24, opacity: 0, duration: 1, stagger: 0.12 },
-            "-=0.8",
+            { y: 14, opacity: 0, duration: 0.4, stagger: 0.06 },
+            0.28,
           )
-          .from("[data-meta]", { opacity: 0, y: 10, duration: 1 }, "-=0.6");
+          .from("[data-meta]", { opacity: 0, y: 8, duration: 0.35 }, 0.38);
+
+        // Play immediately if already in view on mount, otherwise observe entry
+        const rect = target.getBoundingClientRect();
+        let observer: IntersectionObserver | null = null;
+
+        if (rect.top <= window.innerHeight + 40 && rect.bottom >= 0) {
+          tl.play();
+        } else {
+          observer = new IntersectionObserver(
+            (entries) => {
+              if (entries[0]?.isIntersecting) {
+                tl.play();
+                observer?.disconnect();
+              }
+            },
+            // Trigger slightly before entering the bottom of the viewport
+            { rootMargin: "0px 0px 40px 0px", threshold: 0 },
+          );
+          observer.observe(target);
+        }
+
+        return () => observer?.disconnect();
       });
 
       return () => mm.revert();
@@ -60,7 +86,10 @@ const BeyondCta: React.FC = () => {
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
       <div className={`${CONTAINER} py-20`}>
-        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+        <div
+          ref={contentRef}
+          className="mx-auto flex max-w-4xl flex-col items-center text-center"
+        >
           <span
             data-rule
             className="mb-8 block h-px w-16 origin-center bg-secondary"
