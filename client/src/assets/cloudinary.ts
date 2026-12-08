@@ -121,7 +121,7 @@ const cloudinary = {
 
   enquiry: {
     banner: "https://res.cloudinary.com/aurenschool/image/upload/v1796484187/Hero_section_-_2560_1440_px.webp",
-    form: "https://res.cloudinary.com/aurenschool/image/upload/v1796484179/Enquiry_Form_-_2000_2100_px.webp",
+    form: "https://res.cloudinary.com/aurenschool/image/upload/v1796706870/Enquiry_Form_-_2000_2100_px.webp",
   }
 };
 
