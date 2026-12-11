@@ -191,7 +191,7 @@ export default function ProfilePage() {
               Administrator Account
             </h1>
             <p className="mt-0.5 text-xs text-slate-600">
-              Verified credentials and system authorizations for the Auren Master Portal.
+              Verified credentials and system authorizations for the AUREN Master Portal.
             </p>
           </div>
 
@@ -225,7 +225,7 @@ export default function ProfilePage() {
               <div className="relative flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#C4A04B] bg-[#FAF8F3] p-1 shadow-md">
                 <Image
                   src={logoRoundSvg}
-                  alt="Auren Logo"
+                  alt="AUREN Logo"
                   width={68}
                   height={68}
                   className="h-full w-full object-contain"
@@ -381,7 +381,7 @@ export default function ProfilePage() {
             </div>
             <div>
               <p className="font-bold text-[#0F1D36]">
-                Auren Admissions & Content Stewardship
+                AUREN Admissions & Content Stewardship
               </p>
               <p className="text-[11px] text-slate-500">
                 You possess full administrative command over admissions records, discovery calls, and media syndications.

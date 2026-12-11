@@ -1,6 +1,7 @@
 {
-  "short_name": "Zion Fitness",
-  "name": "Zion Fitness Equipments",
+  "short_name": "AUREN School",
+  "name": "AUREN International School, Kadapa",
+  "description": "AUREN International School, Kadapa: a progressive, future-ready approach to education.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -18,8 +19,8 @@
       "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#0a2148",
   "background_color": "#ffffff"
 }

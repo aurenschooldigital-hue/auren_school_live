@@ -271,7 +271,7 @@ const [formOpen, setFormOpen] = useState(false);
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-600 max-w-2xl">
               Publish, curate, schedule, and review academic, administrative, and
-              pastoral vacancies across the Auren public careers portal.
+              pastoral vacancies across the AUREN public careers portal.
             </p>
           </div>
 

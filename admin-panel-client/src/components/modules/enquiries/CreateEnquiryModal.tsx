@@ -391,7 +391,7 @@ export default function CreateEnquiryModal({
                 className="h-4 w-4 rounded accent-[#0F1D36]"
               />
               <span>
-                Guardian consent confirmed for Auren Admissions communication.
+                Guardian consent confirmed for AUREN Admissions communication.
               </span>
             </label>
 

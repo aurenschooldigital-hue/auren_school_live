@@ -87,7 +87,7 @@ function DashboardContent() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-[10.5px] font-bold tracking-[0.16em] text-[#855E14] uppercase">
-                  Academic Intake 2026/27 · Auren Master Portal
+                  Academic Intake 2027/28 · AUREN Master Portal
                 </span>
                 <span className="flex h-1.5 w-1.5 rounded-full bg-[#C4A04B]" />
                 <span className="text-[10px] font-semibold text-emerald-700">

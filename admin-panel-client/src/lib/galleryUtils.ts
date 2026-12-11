@@ -1,4 +1,4 @@
-import { Gallery, GalleryImage } from "@/types/galleryTypes";
+import { Gallery, GalleryImage, ImageOrientation } from "@/types/galleryTypes";
 
 export function formatShortGalleryId(id: string): string {
   return `#MED-${id.slice(-6).toUpperCase()}`;
@@ -11,6 +11,18 @@ export function getImageTag(img?: Partial<GalleryImage> | null): string {
   return "";
 }
 
+/* Old images without orientation fall back to width/height, then landscape */
+export function getImageOrientation(
+  img?: Partial<GalleryImage> | null
+): ImageOrientation {
+  if (!img) return "landscape";
+  if (img.orientation) return img.orientation;
+  if (img.width && img.height) {
+    return img.height > img.width ? "portrait" : "landscape";
+  }
+  return "landscape";
+}
+
 export function getGalleryDisplayTitle(gallery: Gallery): string {
   const first = gallery.images[0];
   return first?.title || first?.originalFilename || "Untitled Media";
@@ -21,6 +33,7 @@ export function exportGalleriesToCsv(galleries: Gallery[]) {
     "Asset ID",
     "Image Titles",
     "Tags",
+    "Orientations",
     "Status",
     "Image Count",
     "Image URLs",
@@ -37,11 +50,15 @@ export function exportGalleriesToCsv(galleries: Gallery[]) {
       .map((img) => img.title || img.originalFilename)
       .join(" | ");
     const allUrls = g.images.map((img) => img.url).join(" | ");
+    const allOrientations = g.images
+      .map((img) => getImageOrientation(img))
+      .join(" | ");
 
     return [
       formatShortGalleryId(g._id),
       allTitles,
       allTags || "Untagged",
+      allOrientations,
       g.status,
       String(g.images.length),
       allUrls,

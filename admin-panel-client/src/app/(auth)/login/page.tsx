@@ -109,7 +109,7 @@ export default function LoginPage() {
           <div className="relative lg:col-span-7 min-h-[280px] sm:min-h-[360px] lg:min-h-[620px] bg-[#0F1D36] flex flex-col justify-between p-6 sm:p-8 overflow-hidden">
             <Image
               src={loginBgImage}
-              alt="EMC Kopparthy Academic Sanctuary"
+              alt="Putampalli Academic Sanctuary"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 58vw"
@@ -120,12 +120,12 @@ export default function LoginPage() {
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 rounded-lg bg-white/95 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-[#0F1D36] shadow-sm uppercase backdrop-blur-xs">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C4A04B]" />
-                EMC KOPPARTHY SANCTUARY
+                Putampalli Sanctuary
               </span>
 
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F1D36]/85 px-3 py-1.5 text-[10.5px] font-semibold text-white shadow-sm backdrop-blur-xs border border-white/10">
                 <Building2 className="h-3.5 w-3.5 text-[#E0BE6B]" />
-                Auren International School
+                AUREN International School
               </span>
             </div>
 
@@ -136,7 +136,7 @@ export default function LoginPage() {
               </p>
               <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#EFEAE0] pt-2.5 text-[10.5px]">
                 <span className="font-bold tracking-[0.16em] text-[#855E14] uppercase">
-                  Auren Academic Covenant
+                  AUREN Academic Covenant
                 </span>
                 <span className="text-slate-500">
                   Admissions & Content Stewardship
@@ -153,7 +153,7 @@ export default function LoginPage() {
                 <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#C4A04B]/60 bg-white p-0.5 shadow-xs">
                   <Image
                     src={logoRoundSvg}
-                    alt="Auren Logo"
+                    alt="AUREN Logo"
                     width={36}
                     height={36}
                     className="h-full w-full object-contain"
@@ -196,7 +196,7 @@ export default function LoginPage() {
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
               {view === "login"
                 ? "Enter your verified credentials to access admissions, candidate triage, and CMS."
-                : "Create the primary single owner authority account for Auren CMS."}
+                : "Create the primary single owner authority account for AUREN CMS."}
             </p>
 
             <div className="my-5 h-px w-full bg-[#EAE3D2]" />
@@ -360,10 +360,10 @@ export default function LoginPage() {
               <div className="text-[11.5px] leading-relaxed text-slate-600">
                 Facing credential issues? Contact{" "}
                 <a
-                  href="mailto:ithelpdesk@auren.edu.in"
+                  href="mailto:sreemedhafoundation@gmail.com"
                   className="font-bold text-[#0F1D36] hover:underline"
                 >
-                  ithelpdesk@auren.edu.in
+                  sreemedhafoundation@gmail.com
                 </a>
                 {view === "login" && (
                   <>

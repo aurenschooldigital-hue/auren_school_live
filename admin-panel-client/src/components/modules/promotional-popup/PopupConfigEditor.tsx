@@ -402,7 +402,7 @@ export default function PopupConfigEditor({
               type="text"
               value={destinationUrl}
               onChange={(e) => setDestinationUrl(e.target.value)}
-              placeholder="https://auren.edu.in/admissions or /enquiry"
+              placeholder="https://www.aureninternationalschool.com/admissions or /enquiry"
               className="w-full rounded-lg border border-[#E5DEC9] bg-[#FAF8F3] px-3.5 py-2.5 text-xs sm:text-sm text-[#0F1D36] focus:border-[#C4A04B] focus:bg-white focus:outline-none transition"
             />
           </div>

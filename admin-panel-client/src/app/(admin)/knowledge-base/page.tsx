@@ -279,7 +279,7 @@ const [formOpen, setFormOpen] = useState(false);
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-600 max-w-2xl">
               Upload institutional PDFs, DOCX handbooks, or text briefs to
-              generate 384-dimensional vector embeddings for the Auren AI
+              generate 384-dimensional vector embeddings for the AUREN AI
               Assistant.
             </p>
           </div>

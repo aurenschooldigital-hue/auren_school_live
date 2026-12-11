@@ -188,7 +188,7 @@ export default function Sidebar({
           >
             <Image
               src={logoSvg}
-              alt="Auren Logo"
+              alt="AUREN Logo"
               width={100}
               height={100}
               className="h-10 w-10 shrink-0 object-contain"
@@ -327,7 +327,7 @@ export default function Sidebar({
               <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#C4A04B]/60 bg-white shadow-sm group-hover:ring-2 group-hover:ring-[#C4A04B]/50 transition">
                 <Image
                   src={logoRoundSvg}
-                  alt="Auren Emblem"
+                  alt="AUREN Emblem"
                   width={34}
                   height={34}
                   className="h-8 w-8 object-contain"
@@ -363,7 +363,7 @@ export default function Sidebar({
       <ConfirmModal
         open={logoutConfirmOpen}
         title="Confirm Sign Out"
-        description="Are you sure you want to sign out of Auren Website CMS? You will need to sign in again to manage admissions and content."
+        description="Are you sure you want to sign out of AUREN Website CMS? You will need to sign in again to manage admissions and content."
         confirmLabel="Yes, Sign Out"
         variant="primary"
         onCancel={() => setLogoutConfirmOpen(false)}

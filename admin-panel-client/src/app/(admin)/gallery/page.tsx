@@ -27,6 +27,7 @@ import {
   exportGalleriesToCsv,
   formatShortGalleryId,
   getGalleryDisplayTitle,
+  getImageOrientation,
   getImageTag,
 } from "@/lib/galleryUtils";
 import { formatDateTime } from "@/lib/enquiryUtils";
@@ -55,7 +56,7 @@ function GalleryContent() {
   const [currentPage, setCurrentPage] = useState(1);
 
   const [activeGallery, setActiveGallery] = useState<Gallery | null>(null);
-const [formOpen, setFormOpen] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
   const [editTarget, setEditTarget] = useState<Gallery | null>(null);
   const isFormOpen = formOpen || createParam === "true";
   const activeEditTarget =
@@ -453,7 +454,10 @@ const [formOpen, setFormOpen] = useState(false);
                     <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
                       <span className="rounded bg-[#0F1D36]/85 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-xs">
                         {item.images.length} Photo
-                        {item.images.length > 1 ? "s" : ""} · WebP
+                        {item.images.length > 1 ? "s" : ""} ·{" "}
+                        {getImageOrientation(cover) === "portrait"
+                          ? "Portrait"
+                          : "Landscape"}
                       </span>
                       <span
                         className={`rounded px-2.5 py-1 text-[10px] font-bold ${
@@ -698,7 +702,7 @@ const [formOpen, setFormOpen] = useState(false);
         />
       )}
 
-{isFormOpen && (
+      {isFormOpen && (
         <GalleryFormModal
           key={
             activeEditTarget

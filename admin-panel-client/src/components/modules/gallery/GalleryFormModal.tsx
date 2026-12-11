@@ -4,8 +4,9 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { CloudUpload, Trash2, X } from "lucide-react";
 import UnsavedChangesModal from "@/components/ui/UnsavedChangesModal";
+import ImageCropModal from "@/components/modules/gallery/ImageCropModal";
 import { showToast } from "@/lib/toast";
-import { getImageTag } from "@/lib/galleryUtils";
+import { getImageOrientation, getImageTag } from "@/lib/galleryUtils";
 import {
   ExistingImageUpdate,
   Gallery,
@@ -18,6 +19,7 @@ interface ExistingEntry {
   originalFilename: string;
   title: string;
   tag: string;
+  orientationLabel: string;
 }
 
 interface NewFileEntry {
@@ -80,10 +82,13 @@ export default function GalleryFormModal({
           originalFilename: img.originalFilename,
           title: img.title || "",
           tag: getImageTag(img),
+          orientationLabel:
+            getImageOrientation(img) === "portrait" ? "Portrait" : "Landscape",
         }))
       : []
   );
   const [newFiles, setNewFiles] = useState<NewFileEntry[]>([]);
+  const [cropQueue, setCropQueue] = useState<File[]>([]);
   const [customTagDrafts, setCustomTagDrafts] = useState<Record<string, string>>(
     {}
   );
@@ -91,6 +96,8 @@ export default function GalleryFormModal({
   const [error, setError] = useState("");
   const [showUnsaved, setShowUnsaved] = useState(false);
   const [dragActive, setDragActive] = useState(false);
+
+  const isCropping = cropQueue.length > 0;
 
   const isDirty = isEdit
     ? newFiles.length > 0 ||
@@ -110,14 +117,15 @@ export default function GalleryFormModal({
   }, []);
 
   const attemptClose = useCallback(() => {
-    if (submitting) return;
+    // Crop modal has its own cancel button; don't close the form behind it
+    if (submitting || isCropping) return;
     if (isDirty) {
       setShowUnsaved(true);
     } else {
       cleanupPreviews(newFiles);
       onClose();
     }
-  }, [cleanupPreviews, isDirty, newFiles, onClose, submitting]);
+  }, [cleanupPreviews, isCropping, isDirty, newFiles, onClose, submitting]);
 
   useEffect(() => {
     if (!open) return;
@@ -135,9 +143,10 @@ export default function GalleryFormModal({
 
   if (!open) return null;
 
+  /* Validate, then send every valid file to the crop queue (not straight to the list) */
   const handleFilesAdded = (fileList: FileList | null) => {
     if (!fileList) return;
-    const validEntries: NewFileEntry[] = [];
+    const validFiles: File[] = [];
 
     Array.from(fileList).forEach((file) => {
       if (!ALLOWED_TYPES.includes(file.type)) {
@@ -148,19 +157,33 @@ export default function GalleryFormModal({
         showToast(`${file.name}: Exceeds 15MB limit.`, "error");
         return;
       }
-      validEntries.push({
-        id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-        file,
-        previewUrl: URL.createObjectURL(file),
-        title: "",
-        tag: "",
-      });
+      validFiles.push(file);
     });
 
-    if (validEntries.length > 0) {
-      setNewFiles((prev) => [...prev, ...validEntries]);
+    if (validFiles.length > 0) {
+      setCropQueue((prev) => [...prev, ...validFiles]);
       setError("");
     }
+
+    // allow picking the same file again
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  /* Cropped file arrives here -> becomes a normal "new file" entry */
+  const handleCropDone = (cropped: File) => {
+    const entry: NewFileEntry = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      file: cropped,
+      previewUrl: URL.createObjectURL(cropped),
+      title: "",
+      tag: "",
+    };
+    setNewFiles((prev) => [...prev, entry]);
+    setCropQueue((prev) => prev.slice(1));
+  };
+
+  const handleCropSkip = () => {
+    setCropQueue((prev) => prev.slice(1));
   };
 
   const setSingleTag = (id: string, tag: string, isExisting: boolean) => {
@@ -206,6 +229,10 @@ export default function GalleryFormModal({
 
   const handleSave = async (targetStatus: GalleryStatus) => {
     setError("");
+    if (isCropping) {
+      setError("Finish or skip the image crop before saving.");
+      return;
+    }
     if (existingImages.length + newFiles.length === 0) {
       setError("At least one gallery image is required.");
       return;
@@ -381,7 +408,8 @@ export default function GalleryFormModal({
                 {isEdit ? "Edit Media Assets" : "Add Media & Archival Assets"}
               </h2>
               <p className="text-xs text-slate-500">
-                Upload JPG, PNG, or WebP images with a title and 1 category tag per photo.
+                Each new photo is cropped to Portrait (250×340) or Landscape
+                (340×250) before upload.
               </p>
             </div>
             <button
@@ -456,7 +484,7 @@ export default function GalleryFormModal({
                       filename: img.originalFilename,
                       title: img.title,
                       tag: img.tag,
-                      subtitle: "Hosted on Cloudinary",
+                      subtitle: `Hosted on Cloudinary · ${img.orientationLabel}`,
                     },
                     true,
                     (val) =>
@@ -487,7 +515,7 @@ export default function GalleryFormModal({
                       filename: entry.file.name,
                       title: entry.title,
                       tag: entry.tag,
-                      subtitle: `${(entry.file.size / (1024 * 1024)).toFixed(2)} MB`,
+                      subtitle: `Cropped · ${(entry.file.size / (1024 * 1024)).toFixed(2)} MB`,
                     },
                     false,
                     (val) =>
@@ -516,7 +544,7 @@ export default function GalleryFormModal({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                disabled={submitting}
+                disabled={submitting || isCropping}
                 onClick={() => void handleSave("Inactive")}
                 className="rounded-lg border border-[#E5DEC9] bg-white px-4 py-2 text-xs font-semibold text-[#0F1D36] hover:bg-slate-50 disabled:opacity-60"
               >
@@ -524,7 +552,7 @@ export default function GalleryFormModal({
               </button>
               <button
                 type="button"
-                disabled={submitting}
+                disabled={submitting || isCropping}
                 onClick={() => void handleSave("Active")}
                 className="rounded-lg bg-[#0F1D36] px-5 py-2 text-xs font-semibold text-white hover:bg-[#192C4F] disabled:opacity-60"
               >
@@ -538,6 +566,16 @@ export default function GalleryFormModal({
           </div>
         </div>
       </div>
+
+      {/* Crop modal: sibling of the backdrop, so clicks never bubble to attemptClose */}
+      {cropQueue[0] && (
+        <ImageCropModal
+          key={`${cropQueue[0].name}-${cropQueue[0].size}-${cropQueue[0].lastModified}-${cropQueue.length}`}
+          file={cropQueue[0]}
+          onCancel={handleCropSkip}
+          onDone={handleCropDone}
+        />
+      )}
 
       <UnsavedChangesModal
         open={showUnsaved}

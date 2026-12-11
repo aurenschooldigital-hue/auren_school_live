@@ -21,8 +21,8 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Auren Website CMS | Admissions & Administration",
-  description: "Auren International School Official Admin Portal",
+  title: "AUREN Website CMS | Admissions & Administration",
+  description: "AUREN International School Official Admin Portal",
 };
 
 export default function RootLayout({

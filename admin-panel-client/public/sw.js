@@ -8,13 +8,13 @@ self.addEventListener("push", (event) => {
       data = event.data.json();
     } catch {
       data = {
-        title: "Auren Admissions Portal",
+        title: "AUREN Admissions Portal",
         message: event.data.text(),
       };
     }
   }
 
-  const title = data.title || "Auren Admissions Portal";
+  const title = data.title || "AUREN Admissions Portal";
   const options = {
     body: data.message || data.body || "You have received a new admissions update.",
     icon: "/favicon.ico",

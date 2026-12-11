@@ -422,7 +422,7 @@ export default function GlobalSearchBar() {
             </div>
           ) : results.length === 0 && !loading ? (
             <div className="p-6 text-center text-xs text-slate-500">
-              No matching records found across Auren Portal.
+              No matching records found across AUREN Portal.
             </div>
           ) : (
             <div className="p-2 space-y-1">

@@ -129,7 +129,7 @@ export default function ForgotPasswordPage() {
         </div>
 
         <p className="text-[11px] text-slate-400 border-t border-white/10 pt-4">
-          Auren International School · Security Secretariat
+          AUREN International School · Security Secretariat
         </p>
       </div>
 

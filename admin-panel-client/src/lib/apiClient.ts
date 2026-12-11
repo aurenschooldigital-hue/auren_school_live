@@ -84,7 +84,7 @@ export async function apiClient<T>(
       removeAuthTokenCookie();
       localStorage.removeItem("auren_user");
       if (!window.location.pathname.startsWith("/login")) {
-        window.location.href = "/login";
+        (window as Window).location.href = "/login";
       }
     }
 

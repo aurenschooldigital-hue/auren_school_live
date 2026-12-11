@@ -24,7 +24,7 @@ export default function ChatbotPlaygroundModal({
     {
       id: "welcome",
       role: "assistant",
-      text: "Hello! Ask a question to test the Auren RAG Knowledge Base embeddings and verify AI responses.",
+      text: "Hello! Ask a question to test the AUREN RAG Knowledge Base embeddings and verify AI responses.",
     },
   ]);
 

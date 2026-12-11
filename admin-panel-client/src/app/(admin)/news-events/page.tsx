@@ -297,7 +297,7 @@ const [formOpen, setFormOpen] = useState(false);
             <p className="mt-1 text-xs sm:text-sm text-slate-600 max-w-2xl">
               Curate, schedule, and publish institutional announcements, academic
               symposia, campus milestones, and press communications across the
-              Auren digital network.
+              AUREN digital network.
             </p>
           </div>
 
@@ -626,7 +626,7 @@ const [formOpen, setFormOpen] = useState(false);
                         </td>
                         <td className="px-4 py-4">
                           <p className="text-xs text-[#0F1D36] truncate max-w-[160px]">
-                            {item.campusLocation || "Auren Global Campus"}
+                            {item.campusLocation || "AUREN Global Campus"}
                           </p>
                         </td>
                         <td className="px-4 py-4">

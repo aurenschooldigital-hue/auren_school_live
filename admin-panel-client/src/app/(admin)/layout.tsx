@@ -74,7 +74,7 @@ useEffect(() => {
         <div className="flex flex-col items-center gap-3">
           <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#C4A04B] border-t-transparent" />
           <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
-            Loading Auren ADMIN PANEL...
+            Loading AUREN ADMIN PANEL...
           </p>
         </div>
       </div>
