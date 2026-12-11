@@ -185,7 +185,7 @@ const EnquiryHero: React.FC = () => {
     <section ref={root} className="relative overflow-hidden">
       {/* ---------- Band 1 : page title ---------- */}
       <div className="bg-white">
-        <div className={`${CONTAINER} pt-16 pb-8`}>
+        <div className={`${CONTAINER} pt-20 pb-10`}>
           <p
             data-top-eyebrow
             className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#7a5c14]"
@@ -222,19 +222,19 @@ const EnquiryHero: React.FC = () => {
 
       {/* ---------- Band 2 : feature ---------- */}
       <div data-feature className="bg-section">
-        <div className={`${CONTAINER} py-16`}>
+        <div className={`${CONTAINER} py-20`}>
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
             {/* copy */}
             <div>
               <h2
-                aria-label="Let's Begin Your Auren Journey."
+                aria-label="Let's Begin Your AUREN Journey."
                 className="max-w-xl font-heading text-3xl leading-[1.12] text-heading-dark sm:text-4xl lg:text-5xl xl:text-[3.4rem]"
               >
                 <span className="font-semibold">
                   <SplitWords text="Let’s Begin Your" />
                 </span>{" "}
                 <span className="font-normal italic text-secondary">
-                  <SplitWords text="Auren Journey." />
+                  <SplitWords text="AUREN Journey." />
                 </span>
               </h2>
 
@@ -245,7 +245,7 @@ const EnquiryHero: React.FC = () => {
                 Every educational journey begins with a question, a
                 conversation, and a possibility. Tell us a little about your
                 family&apos;s interests, and take the first deliberate step
-                toward discovering Auren.
+                toward discovering AUREN.
               </p>
 
               <div data-fade className="mt-8 flex flex-wrap items-center gap-5">
@@ -265,11 +265,11 @@ const EnquiryHero: React.FC = () => {
                 </button>
 
                 <Link
-                  href="/gallery"
+                  href="/about-us"
                   className="group inline-flex items-center gap-2 text-[13px] font-semibold text-heading-dark"
                 >
                   <span className="relative">
-                    Explore Auren
+                    Explore AUREN
                     <span className="absolute -bottom-1 left-0 h-px w-0 bg-secondary transition-all duration-500 group-hover:w-full" />
                   </span>
                   <ArrowRight
@@ -320,7 +320,7 @@ const EnquiryHero: React.FC = () => {
                   >
                     <div>
                       <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#7a5c14]">
-                        Kopparthy Sanctuary
+                        Putampalli Sanctuary
                       </p>
                       <p className="mt-1 font-heading text-[15px] font-bold text-heading-dark sm:text-lg">
                         A Space for Human Flourishing

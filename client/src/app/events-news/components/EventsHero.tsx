@@ -153,7 +153,7 @@ const EventsHero: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12 xl:gap-16">
           {/* Left Column */}
           <div className="relative z-10">
@@ -181,7 +181,7 @@ const EventsHero: React.FC = () => {
               className="mt-6 max-w-xl text-base leading-[1.8] text-heading-dark/80 md:text-lg"
             >
               Discover the moments, ideas, achievements, and experiences that
-              bring the Auren community together. Explore the stories that
+              bring the AUREN community together. Explore the stories that
               reflect our approach to learning and life beyond the classroom.
             </p>
 
@@ -250,7 +250,7 @@ const EventsHero: React.FC = () => {
                 className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-6"
               >
                 <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-secondary">
-                  AUREN CHRONICLE
+                  AUREN NEWS & UPDATES
                 </p>
                 <p className="mt-1.5 max-w-xl font-heading text-lg font-medium leading-snug sm:text-xl xl:text-2xl">
                   Founders&apos; Vision Gathering — Learning, Community &

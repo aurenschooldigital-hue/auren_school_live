@@ -266,7 +266,7 @@ const ContactVisit: React.FC = () => {
 
   return (
     <section ref={root} id="visit" className="relative scroll-mt-20 bg-white">
-      <div className={`${CONTAINER} pt-8 pb-16`}>
+      <div className={`${CONTAINER} pt-10 pb-20`}>
         <div data-head-wrap>
           <p
             data-eyebrow
@@ -276,17 +276,17 @@ const ContactVisit: React.FC = () => {
             Individual Visitation
           </p>
           <h2
-            aria-label="Experience Auren in Person."
+            aria-label="Experience AUREN in Person."
             className="mt-3 font-heading text-3xl font-medium leading-[1.15] text-heading-dark md:text-4xl lg:text-5xl"
           >
-            <SplitWords text="Experience Auren in Person." />
+            <SplitWords text="Experience AUREN in Person." />
           </h2>
           <p
             data-fade
             className="mt-4 max-w-2xl text-[15px] leading-[1.8] text-heading-dark/75"
           >
             We would be delighted to hear from families interested in
-            discovering more about the Auren learning community. Send us a visit
+            discovering more about the AUREN learning community. Send us a visit
             enquiry and our team can help you with the next steps.
           </p>
         </div>

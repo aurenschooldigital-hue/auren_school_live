@@ -3,15 +3,14 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  BedDouble,
   BookOpen,
-  Building2,
   ChevronDown,
   ClipboardList,
-  Landmark,
+  GraduationCap,
+  Lightbulb,
   Mail,
   Phone,
-  Users,
+  Sparkles,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -41,168 +40,107 @@ type Cat = {
 /* TODO: replace answers with approved school copy */
 const CATS: Cat[] = [
   {
-    id: "admissions",
-    tab: "Admissions",
-    chapter: "Admissions Inquiries",
-    title: "Admissions & Intake",
-    icon: ClipboardList,
+    id: "philosophy",
+    tab: "Philosophy & Vision",
+    chapter: "Philosophy & Vision",
+    title: "Philosophy & Vision",
+    icon: Lightbulb,
     items: [
       {
-        q: "How can I enquire about admission at Auren International School?",
-        a: "You can submit an enquiry through the Enquire Now page, write to sreemedhafoundation@gmail.com, or call +91 97387 79999 during academic weekdays. A member of the team will respond personally.",
+        q: "What is the educational philosophy of the school?",
+        a: "The educational philosophy is based on “The Art of Learning,” which focuses on transforming learning opportunities into meaningful experiences that encourage curiosity, understanding, skill development, and personal growth.",
       },
       {
-        q: "Which grades are available at Auren?",
-        a: "The grades currently open for admission are listed in the official 2025–26 prospectus and confirmed by the Admissions Secretariat at the start of each admission cycle.",
+        q: "What makes this school different from other schools in Kadapa?",
+        a: "The approach focuses on connecting academic knowledge with practical understanding, creativity, collaboration, independent thinking, and essential life skills.",
       },
       {
-        q: "How can I learn about the admission process?",
-        a: "The Admission Process page walks through each stage, from the first enquiry and campus conversation to assessment and enrolment. The Secretariat is always happy to guide families step by step.",
-      },
-      {
-        q: "Can I visit the campus before making a decision?",
-        a: "Yes. We warmly encourage families to experience the campus in person. Private walkthroughs of the studios, cloisters and learning spaces can be arranged by appointment.",
-      },
-      {
-        q: "How can I check admission availability?",
-        a: "Availability changes with each cohort. Please contact the Admissions Secretariat with the grade you are interested in, and we will confirm current openings.",
-      },
-      {
-        q: "Is there an application or registration fee?",
-        a: "Details of any application or registration charges are shared by the Admissions Secretariat along with the prospectus, so that families receive complete and current information.",
+        q: "What is the main focus of education?",
+        a: "The focus is on building strong academic foundations while developing communication, creativity, collaboration, critical thinking, problem-solving, and adaptability.",
       },
     ],
   },
   {
-    id: "academics",
-    tab: "Academics & Learning",
-    chapter: "Academics & Curriculum",
-    title: "Academics & Learning",
+    id: "learning",
+    tab: "Learning Approach",
+    chapter: "Learning Approach",
+    title: "Learning Approach",
     icon: BookOpen,
     items: [
       {
-        q: "Which curriculum or educational board does Auren follow?",
-        a: "Our curriculum framework and affiliations are described in detail in the Learning section and in the official prospectus. The Admissions Secretariat can walk you through how it progresses across grades.",
+        q: "What is experiential learning, and why is it important?",
+        a: "Experiential learning helps children understand concepts through exploration, participation, practical activities, and meaningful experiences. It connects classroom knowledge with real-life situations.",
       },
       {
-        q: "What is the school's approach to teaching and learning?",
-        a: "Learning at Auren is inquiry-led and relational. Socratic seminars, studio work and hands-on projects sit alongside rigorous academics, so students learn to question, make and reflect.",
+        q: "What is skill-based learning?",
+        a: "Skill-based learning connects academic knowledge with practical application. It helps students develop communication, critical thinking, creativity, collaboration, and problem-solving skills.",
       },
       {
-        q: "What subjects and learning areas are offered?",
-        a: "Students explore the sciences, mathematics, languages and humanities alongside arts, design, robotics and outdoor learning. The full list by grade is available in the prospectus.",
+        q: "How does the school encourage creativity and critical thinking?",
+        a: "Students are encouraged to ask questions, explore different perspectives, express ideas, solve problems, and develop their own understanding rather than simply memorising information.",
       },
       {
-        q: "How does the school support individual student development?",
-        a: "Small learning communities, house mentors and regular teacher dialogue help us understand each child's strengths and next steps, and shape support around the individual.",
-      },
-      {
-        q: "What academic year structure does the school follow?",
-        a: "The academic year is organised into terms, beginning with Michaelmas Term. Each term is documented through a termly monograph shared with families.",
+        q: "Why is learning beyond textbooks important?",
+        a: "Learning beyond textbooks helps children connect concepts with real-life situations. It develops communication, teamwork, decision-making, creativity, confidence, and practical understanding.",
       },
     ],
   },
   {
-    id: "student-life",
-    tab: "Student Life",
-    chapter: "Student Life & Community",
-    title: "Student Life & Community",
-    icon: Users,
+    id: "growth",
+    tab: "Growth & Future Skills",
+    chapter: "Student Growth & Future Skills",
+    title: "Student Growth & Future Skills",
+    icon: Sparkles,
     items: [
       {
-        q: "What does a typical day at Auren look like?",
-        a: "Days begin with assembly or a pastoral walk, move through inquiry-led lessons and studio time, and close with guilds, sport or quiet study. The A Day at Auren page follows a full schedule.",
+        q: "How does the school support the overall development of children?",
+        a: "The learning approach considers intellectual, social, emotional, physical, and personal development, helping children grow into confident, curious, creative, and responsible individuals.",
       },
       {
-        q: "What extracurricular activities are available?",
-        a: "Students participate in diverse guilds across music, visual arts, robotics, debate, athletics, and outdoor pursuits, alongside regular showcases and friendly house challenges.",
+        q: "What are the essential skills children need for the future?",
+        a: "Essential future-ready skills include critical thinking, communication, creativity, collaboration, problem-solving, adaptability, and responsible technology use.",
       },
       {
-        q: "How can parents learn about school events and celebrations?",
-        a: "Parents receive termly monographs, calendar notices, and regular digital bulletins highlighting upcoming assemblies, symposiums, and community celebrations.",
-      },
-      {
-        q: "How does Auren encourage student participation and creativity?",
-        a: "Through studio-based learning, open ateliers, student-led assemblies, and house leadership roles, every learner is empowered to explore ideas and express original thinking.",
+        q: "What qualities should a child develop through education?",
+        a: "Education should nurture curiosity, creativity, confidence, compassion, collaboration, and responsibility, preparing children to contribute positively to society.",
       },
     ],
   },
   {
-    id: "campus",
-    tab: "Campus & Facilities",
-    chapter: "Campus & Facilities",
-    title: "Campus & Facilities",
-    icon: Building2,
+    id: "teachers-technology",
+    tab: "Teachers & Technology",
+    chapter: "Teachers & Technology",
+    title: "Teachers & Technology",
+    icon: GraduationCap,
     items: [
       {
-        q: "Where is Auren International School located?",
-        a: "Auren International School is situated at Putampalli, Near Yogi Vemana University, Kadapa, YSR Kadapa District, Andhra Pradesh - 516004, India.",
+        q: "How is technology integrated into education?",
+        a: "Technology and Artificial Intelligence are recognised as important parts of modern education. The aim is to help students use technology thoughtfully while strengthening human intelligence, creativity, and independent thinking.",
       },
       {
-        q: "How can I find directions to the campus?",
-        a: "The campus is well-connected by road and rail via Kadapa. Detailed driving directions, route maps, and arrival coordinates are available on our Contact page or through the Admissions Secretariat.",
-      },
-      {
-        q: "Can parents arrange a campus visit?",
-        a: "Yes. We warmly encourage private family walkthroughs of our studios, learning pavilions, and athletic facilities by prior appointment.",
-      },
-      {
-        q: "What facilities are available on campus?",
-        a: "Light-filled academic studios, specialised science and design ateliers, an archival library, amphitheatre, sports grounds, running trails, and an aquatics pavilion set within serene cloisters.",
+        q: "What role do teachers play in the learning process?",
+        a: "Teachers act as facilitators, mentors, and learning partners who guide students, encourage questions, support individual learning needs, and create meaningful learning opportunities.",
       },
     ],
   },
   {
-    id: "residential",
-    tab: "Residential Life",
-    chapter: "Residential Life & Boarding",
-    title: "Residential Life & Boarding",
-    icon: BedDouble,
+    id: "admissions",
+    tab: "Admissions & Enquiry",
+    chapter: "Admissions & Enquiry",
+    title: "Admissions & Enquiry",
+    icon: ClipboardList,
     items: [
       {
-        q: "Does Auren provide residential accommodation?",
-        a: "Yes. Auren offers a comprehensive residential programme fostering independence, community stewardship, and structured pastoral care.",
+        q: "Where is the school located?",
+        a: "AUREN International School is located in Kadapa, Andhra Pradesh, and is preparing to offer a progressive learning experience for children in the region.",
       },
       {
-        q: "Are boys and girls accommodated separately?",
-        a: "Yes. Boys and girls reside in dedicated, separate residential houses, each fully overseen by round-the-clock residential housemasters and pastoral staff.",
+        q: "When will admissions begin for the 2027–28 academic year?",
+        a: "Admissions are being prepared for the 2027–28 academic year. Parents can contact the official enquiry channels for confirmed admission dates, eligibility criteria, and application updates.",
       },
       {
-        q: "What residential facilities and amenities are available?",
-        a: "Air-conditioned living spaces, dedicated prep study areas, recreational commons, health centre support, and communal dining at the Sunlit Refectory.",
-      },
-      {
-        q: "How can parents enquire about residential accommodation?",
-        a: "Parents can register interest via our online enquiry form, connect with the Admissions Secretariat, or request a dedicated residential walkthrough.",
-      },
-      {
-        q: "What are the residential timings and arrangements?",
-        a: "The routine includes morning reflections, scheduled academic study, evening guilds, recreation, and designated calling hours, ensuring balanced rest and activity.",
-      },
-    ],
-  },
-  {
-    id: "general",
-    tab: "General",
-    chapter: "General Information & Institutional Updates",
-    title: "General Information & Institutional Updates",
-    icon: Landmark,
-    items: [
-      {
-        q: "How can I contact Auren International School?",
-        a: "You can reach us at +91 97387 79999 or write directly to sreemedhafoundation@gmail.com during academic weekdays.",
-      },
-      {
-        q: "How can I send a general enquiry?",
-        a: "You can complete the online enquiry form on our Enquire Now page, and our administrative team will respond promptly with personal guidance.",
-      },
-      {
-        q: "Where can I find the latest school updates?",
-        a: "Recent milestones, monographs, and community announcements are published in the Events & News section as well as through termly school monographs.",
-      },
-      {
-        q: "Where can I learn more about the school's community and activities?",
-        a: "Explore our 'A Day at Auren' and 'Events & News' pages to discover our daily ethos, pupil achievements, and collaborative gatherings.",
+        q: "How can parents get more information about the school?",
+        a: "Parents interested in learning more about AUREN International School, Kadapa, can use the official website's enquiry section to connect with the school and receive updates about its educational approach and upcoming admissions.",
       },
     ],
   },

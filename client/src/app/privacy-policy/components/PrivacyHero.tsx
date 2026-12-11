@@ -12,8 +12,8 @@ const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
 /* TODO: update when the policy is sealed / revised */
-const DOC_CODE = "POL-PRIV-2026-v1.0";
-const LAST_UPDATED = "[Approved Date - Pending Seal]";
+// const DOC_CODE = "POL-PRIV-2026-v1.0";
+const LAST_UPDATED = "05-12-2026";
 const EFFECTIVE_CYCLE = "AY 2026-2027 Admissions";
 const STANDARD = "India DPDP Act 2023 & Global Standards";
 
@@ -128,12 +128,12 @@ const PrivacyHero: React.FC = () => {
             duration: 1.3,
             delay: 1.2,
             ease: "none",
-            onUpdate: () => {
-              el.textContent = DOC_CODE.slice(
-                0,
-                Math.round(o.p * DOC_CODE.length),
-              );
-            },
+            // onUpdate: () => {
+            //   el.textContent = DOC_CODE.slice(
+            //     0,
+            //     Math.round(o.p * DOC_CODE.length),
+            //   );
+            // },
           });
         }
 
@@ -216,7 +216,7 @@ const PrivacyHero: React.FC = () => {
         </div>
       </div>
 
-      <div className={`${CONTAINER} relative py-16 md:py-20`}>
+      <div className={`${CONTAINER} relative py-20`}>
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,470px)] lg:gap-12">
           {/* ---------- Left ---------- */}
           <div>
@@ -225,21 +225,21 @@ const PrivacyHero: React.FC = () => {
               className="text-[10px] font-medium uppercase tracking-[0.18em] sm:text-[11px]"
             >
               <span className="font-bold text-[#7a5c14]">
-                Auren International School
+                AUREN International School
               </span>
               <span className="mx-2 text-heading-dark/40">/</span>
               <span className="text-heading-dark/70">Legal &amp; Governance</span>
             </p>
 
             <h1
-              aria-label="Privacy Policy & Data Stewardship"
+              aria-label="Privacy Policy & Responsible Data Management"
               className="mt-3 font-heading text-3xl font-semibold leading-[1.12] text-heading-dark sm:text-4xl xl:text-5xl"
             >
               <span className="block">
                 <SplitWords text="Privacy Policy &" />
               </span>
               <span className="block font-medium italic text-[#7a5c14]">
-                <SplitWords text="Data Stewardship" />
+                <SplitWords text="Responsible Data Management" />
               </span>
             </h1>
 
@@ -247,7 +247,7 @@ const PrivacyHero: React.FC = () => {
               data-fade
               className="mt-6 max-w-2xl text-base leading-[1.8] text-heading-dark/80 md:text-lg"
             >
-              Please review how Auren International School collects, protects,
+              Please review how AUREN International School collects, protects,
               manages, and respects personal information submitted by
               prospective families, enrolled students, guardians, educators, and
               community members across our digital and campus touchpoints.
@@ -279,7 +279,7 @@ const PrivacyHero: React.FC = () => {
                 />
 
                 <div className="relative space-y-3.5 text-[11px]">
-                  <div data-row className="flex items-center justify-between gap-4">
+                  {/* <div data-row className="flex items-center justify-between gap-4">
                     <span className="font-semibold uppercase tracking-[0.04em] text-heading-dark">
                       Document Code
                     </span>
@@ -289,7 +289,7 @@ const PrivacyHero: React.FC = () => {
                     >
                       {DOC_CODE}
                     </span>
-                  </div>
+                  </div> */}
 
                   <div data-row className="flex items-center justify-between gap-4">
                     <span className="font-semibold uppercase tracking-[0.04em] text-heading-dark">

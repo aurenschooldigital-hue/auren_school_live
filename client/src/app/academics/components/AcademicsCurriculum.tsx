@@ -177,7 +177,7 @@ const AcademicsCurriculum: React.FC = () => {
       id="curriculum"
       className="relative scroll-mt-20 bg-white"
     >
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         {/* Heading */}
         <div data-head-wrap className="relative pb-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

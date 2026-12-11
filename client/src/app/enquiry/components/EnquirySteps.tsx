@@ -18,7 +18,7 @@ const STEPS = [
     no: "01",
     label: "Initiation",
     title: "Share Your Interest",
-    text: "Tell us a little about your family and what educational hallmarks you are eager to discover at Auren.",
+    text: "Tell us a little about your family and what educational hallmarks you are eager to discover at AUREN.",
   },
   {
     no: "02",
@@ -146,7 +146,7 @@ const EnquirySteps: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-head-wrap
           className="mx-auto flex max-w-3xl flex-col items-center text-center"

@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { SplitWords } from "@/components/ui/SplitText";
 import cloudinary from "@/assets/cloudinary";
+
 const Journey = cloudinary.aboutUs.journey;
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -17,13 +18,13 @@ const CONTAINER =
 const STEPS = [
   {
     num: "01",
-    title: "Why AUREN Began",
+    title: "What AUREN Brings",
     tag: "The Beginning",
     paras: [
       "The idea behind AUREN is rooted in the belief that every child deserves an opportunity to discover their abilities, develop their individuality and grow with confidence.",
       "Education should go beyond textbooks and examinations. It should encourage children to question, explore, think independently, express ideas and transform what they learn into meaningful experiences.",
     ],
-    footer: "Conceived to serve curious minds in Kopparthy & beyond",
+    footer: "Conceived to serve curious minds in Putampalli & beyond",
   },
   {
     num: "02",
@@ -44,79 +45,55 @@ const AboutJourney: React.FC = () => {
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const head = gsap.timeline({
-          defaults: { ease: "power4.out" },
+          defaults: { ease: "power3.out" },
           scrollTrigger: { trigger: "[data-head-wrap]", start: "top 85%" },
         });
         head
-          .from("[data-eyebrow]", { y: 14, opacity: 0, duration: 1 })
+          .from("[data-eyebrow]", { y: 14, opacity: 0, duration: 0.9 })
           .from(
             "[data-word]",
-            { yPercent: 120, rotateZ: 3, duration: 1.2, stagger: 0.06 },
+            { yPercent: 110, opacity: 0, duration: 0.95, stagger: 0.05 },
             0.1,
           )
-          .from("[data-fade]", { y: 24, opacity: 0, duration: 1.1 }, "-=0.8")
+          .from("[data-fade]", { y: 20, opacity: 0, duration: 0.9 }, "-=0.6")
           .from(
             "[data-rule]",
             {
               scaleX: 0,
               transformOrigin: "left center",
-              duration: 1.6,
+              duration: 1.2,
               ease: "expo.inOut",
             },
-            0.3,
+            0.2,
           );
 
-        /* photo */
+        /* photo — clean clip reveal without scale blur */
         const photo = gsap.timeline({
-          defaults: { ease: "power4.out" },
+          defaults: { ease: "power3.out" },
           scrollTrigger: { trigger: "[data-photo-wrap]", start: "top 85%" },
         });
         photo
-          .from("[data-back]", { x: -20, y: 20, opacity: 0, duration: 1.2 })
+          .from("[data-back]", { x: -16, y: 16, opacity: 0, duration: 1 })
           .fromTo(
             "[data-photo]",
             { clipPath: "inset(0% 100% 0% 0%)" },
             {
               clipPath: "inset(0% 0% 0% 0%)",
-              duration: 1.6,
+              duration: 1.3,
               ease: "expo.inOut",
             },
             0.1,
           )
-          .fromTo(
-            "[data-photo-img]",
-            { scale: 1.3 },
-            { scale: 1, duration: 2.2 },
-            0.1,
-          )
           .from(
             "[data-cap]",
-            { y: 20, opacity: 0, duration: 1, stagger: 0.1 },
-            "-=1",
+            { y: 16, opacity: 0, duration: 0.8, stagger: 0.08 },
+            "-=0.7",
           );
-
-        gsap.fromTo(
-          "[data-photo-img]",
-          { yPercent: -5 },
-          {
-            yPercent: 5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "[data-photo-wrap]",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.2,
-            },
-          },
-        );
 
         /* timeline */
         gsap.fromTo(
           "[data-sub]",
-          {
-            y: 10,
-            opacity: 0,
-          },
+          { y: 10, opacity: 0 },
           {
             y: 0,
             opacity: 1,
@@ -130,21 +107,25 @@ const AboutJourney: React.FC = () => {
           },
         );
 
-        gsap.fromTo(
-          "[data-vline]",
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            transformOrigin: "top center",
-            scrollTrigger: {
-              trigger: "[data-steps]",
-              start: "top 75%",
-              end: "bottom 65%",
-              scrub: 1,
+             gsap.utils.toArray<HTMLElement>("[data-step]").forEach((step) => {
+          const seg = step.querySelector("[data-vline]");
+          if (!seg) return;
+          gsap.fromTo(
+            seg,
+            { scaleY: 0 },
+            {
+              scaleY: 1,
+              ease: "none",
+              transformOrigin: "top center",
+              scrollTrigger: {
+                trigger: step,
+                start: "top 75%",
+                end: "bottom 55%",
+                scrub: 1,
+              },
             },
-          },
-        );
+          );
+        });
 
         gsap.utils.toArray<HTMLElement>("[data-step]").forEach((step) => {
           const tl = gsap.timeline({
@@ -158,10 +139,7 @@ const AboutJourney: React.FC = () => {
 
           tl.fromTo(
             step.querySelector("[data-node]"),
-            {
-              scale: 0.6,
-              opacity: 0,
-            },
+            { scale: 0.6, opacity: 0 },
             {
               scale: 1,
               opacity: 1,
@@ -171,29 +149,14 @@ const AboutJourney: React.FC = () => {
           )
             .fromTo(
               step.querySelector("[data-stepcard]"),
-              {
-                x: 20,
-                opacity: 0,
-              },
-              {
-                x: 0,
-                opacity: 1,
-                duration: 0.7,
-              },
+              { x: 20, opacity: 0 },
+              { x: 0, opacity: 1, duration: 0.7 },
               "-=0.25",
             )
             .fromTo(
               step.querySelectorAll("[data-stepfade]"),
-              {
-                y: 10,
-                opacity: 0,
-              },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.6,
-                stagger: 0.05,
-              },
+              { y: 10, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.6, stagger: 0.05 },
               "-=0.35",
             );
         });
@@ -206,7 +169,7 @@ const AboutJourney: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} pt-8 pb-16`}>
+      <div className={`${CONTAINER} pt-8 pb-20`}>
         {/* Heading */}
         <div data-head-wrap className="relative pb-8">
           <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
@@ -215,21 +178,14 @@ const AboutJourney: React.FC = () => {
                 data-eyebrow
                 className="flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-secondary sm:text-[11px]"
               >
-                {/* <span
-                  aria-hidden="true"
-                  className="h-px w-6 bg-secondary sm:w-8"
-                /> */}
                 The Beginning of a Vision
-                <span className="rounded-full bg-[#f6efdc] px-2.5 py-1 text-[9px] tracking-[0.14em] text-[#8c6f33]">
-                  Est. Kopparthy
-                </span>
               </p>
               <h2
-                aria-label="Where a Vision Became a Journey."
+                aria-label="Where every Vision Becomes a Journey."
                 className="mt-4 max-w-xl font-heading text-3xl font-normal leading-[1.15] text-heading-dark md:text-4xl lg:text-5xl"
               >
-                <SplitWords text="Where a Vision Became a" />{" "}
-                <span className="italic text-secondary">
+                <SplitWords text="Where every Vision Becomes a" />{" "}
+                <span className="text-secondary">
                   <SplitWords text="Journey." />
                 </span>
               </h2>
@@ -238,7 +194,7 @@ const AboutJourney: React.FC = () => {
               data-fade
               className="max-w-md text-sm leading-[1.8] text-heading-dark/70 md:text-base lg:justify-self-end"
             >
-              Every meaningful institution begins with an idea. A belief that
+              Every meaningful journey begins with an idea. A belief that
               something can be different, something can be better, and something
               meaningful can be created for future generations.
             </p>
@@ -249,38 +205,38 @@ const AboutJourney: React.FC = () => {
           />
         </div>
 
-        <div className="mt-10 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
-          {/* Photo */}
-          <div data-photo-wrap className="relative">
+        {/* Balanced 0.85 : 1.15 Grid so Image height matches Timeline height */}
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+          {/* Photo — exact 2400x2520 ratio, zero cut-off */}
+          <div data-photo-wrap className="relative mx-auto w-full max-w-[520px] lg:max-w-none">
             <span
               data-back
               aria-hidden="true"
-              className="absolute -inset-2.5 -z-0 rounded-2xl bg-[#f3ede0] shadow-[0_30px_60px_-30px_rgba(10,33,72,0.3)]"
+              className="absolute -inset-2.5 z-0 rounded-2xl bg-[#f3ede0] shadow-[0_30px_60px_-30px_rgba(10,33,72,0.3)]"
             />
             <div
               data-photo
-              className="relative aspect-[4/4.2] w-full overflow-hidden rounded-xl will-change-[clip-path] sm:aspect-[4/3.6] lg:aspect-[1/1.02]"
+              className="relative aspect-[2400/2520] w-full overflow-hidden rounded-xl will-change-[clip-path]"
             >
-              <div
-                data-photo-img
-                className="absolute inset-x-0 -top-[8%] h-[116%] will-change-transform"
-              >
+              <div data-photo-img className="absolute inset-0">
                 <Image
                   src={Journey}
-                  alt="Teacher guiding children over open notebooks in a timber-framed, book-lined classroom"
+                  alt="Smiling students in school uniforms collaborating together in a bright classroom"
                   fill
-                  sizes="(min-width:1280px) 640px, (min-width:1024px) 48vw, 100vw"
-                  className="object-cover"
+                  unoptimized
+                  priority
+                  sizes="(min-width:1280px) 540px, (min-width:1024px) 42vw, 100vw"
+                  className="object-cover object-top"
                 />
               </div>
-              <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-heading-dark/85 via-heading-dark/40 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-heading-dark/85 via-heading-dark/40 to-transparent" />
 
-              <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
                 <p
                   data-cap
                   className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-secondary"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+                  <span className="size-1.5 rounded-full bg-secondary" />
                   Foundational Impetus
                 </p>
                 <p
@@ -294,7 +250,7 @@ const AboutJourney: React.FC = () => {
                   data-cap
                   className="mt-3 text-[10px] uppercase tracking-[0.1em] text-white/70"
                 >
-                  Auren Campus Reserve · Kopparthy, Kadapa
+                  AUREN Campus Reserve · Putampalli, Kadapa
                 </p>
               </div>
             </div>
@@ -302,32 +258,36 @@ const AboutJourney: React.FC = () => {
 
           {/* Timeline */}
           <div>
-            <div data-sub className="relative pb-3">
+            {/* <div data-sub className="relative pb-3">
               <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-heading-dark">
-                <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+                <span className="size-1.5 rounded-full bg-secondary" />
                 Founding Progression
               </p>
               <span className="absolute inset-x-0 bottom-0 h-px bg-black/[0.08]" />
-            </div>
+            </div> */}
 
-            <ol data-steps className="relative mt-8 space-y-4 lg:mt-14">
-              <span
-                aria-hidden="true"
-                className="absolute bottom-8 left-[11px] top-8 w-px bg-secondary/20"
-              />
-              <span
-                data-vline
-                aria-hidden="true"
-                className="absolute bottom-8 left-[11px] top-8 w-px bg-secondary will-change-transform"
-              />
-
-              {STEPS.map((s) => (
+             <ol data-steps className="relative mt-8 space-y-4 lg:mt-10">
+              {STEPS.map((s, i) => (
                 <li key={s.num} data-step className="relative pl-12">
+                  {/* line segment: this node → next node (none after the last step) */}
+                  {i < STEPS.length - 1 && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="absolute -bottom-14 left-[11px] top-10 w-px bg-secondary/20"
+                      />
+                      <span
+                        data-vline
+                        aria-hidden="true"
+                        className="absolute -bottom-14 left-[11px] top-10 w-px bg-secondary will-change-transform"
+                      />
+                    </>
+                  )}
                   <span
                     data-node
-                    className="absolute left-0 top-7 flex h-6 w-6 items-center justify-center rounded-full border-2 border-secondary bg-white"
+                    className="absolute left-0 top-7 flex size-6 items-center justify-center rounded-full border-2 border-secondary bg-white"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+                    <span className="size-1.5 rounded-full bg-secondary" />
                   </span>
 
                   <article
@@ -349,12 +309,12 @@ const AboutJourney: React.FC = () => {
                       </span>
                     </header>
 
-                    <div className="mt-3 space-y-5">
+                    <div className="mt-3 space-y-4">
                       {s.paras.map((p) => (
                         <p
                           key={p}
                           data-stepfade
-                          className="max-w-md text-[13px] leading-[1.75] text-heading-dark/75"
+                          className="max-w-xl text-[13px] leading-[1.75] text-heading-dark/75"
                         >
                           {p}
                         </p>

@@ -240,7 +240,7 @@ const AdmissionsFaq: React.FC = () => {
 
   return (
     <section ref={root} id="faq" className="relative scroll-mt-20 bg-[#f4f3ee]">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head className="mx-auto max-w-3xl text-center">
           <p
             data-eyebrow

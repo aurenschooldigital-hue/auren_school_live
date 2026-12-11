@@ -203,7 +203,7 @@ const CLAUSES: Clause[] = [
     body: (
       <>
         <P>
-          Auren International School (hereinafter referred to as “the School”,
+          AUREN International School (hereinafter referred to as “the School”,
           “we”, “us”, or “our”), registered under the educational charter of
           Andhra Pradesh and situated at Putampalli, Near Yogi Vemana
           University, Kadapa, YSR Kadapa District, Andhra Pradesh - 516004,
@@ -214,7 +214,7 @@ const CLAUSES: Clause[] = [
           This comprehensive Privacy Policy delineates our protocols regarding
           the collection, handling, safeguarding, and statutory disclosure of
           personal data acquired through our digital admissions portal,
-          institutional website (<Code>auren.edu.in</Code>), on-campus
+          institutional website (<Code>www.aureninternationalschool.com</Code>), on-campus
           admissions secretariat, visitor management consoles, and affiliated
           communications channels.
         </P>
@@ -288,7 +288,7 @@ const CLAUSES: Clause[] = [
         <P>
           In rigorous compliance with India&apos;s Digital Personal Data
           Protection (DPDP) Act 2023, along with international student data
-          privacy charters, Auren International School implements heightened
+          privacy charters, AUREN International School implements heightened
           protections regarding the data of minors (individuals below the age of
           18):
         </P>
@@ -298,7 +298,7 @@ const CLAUSES: Clause[] = [
           className="rounded-r-md border-l-4 border-secondary bg-[#fdf8e7] px-5 py-5 sm:px-6"
         >
           <p className="font-heading text-lg font-medium italic leading-snug text-heading-dark md:text-xl">
-            “Auren International School does not engage in behavioural tracking,
+            “AUREN International School does not engage in behavioural tracking,
             profiling, or targeted advertisement directed at minor scholars
             under any circumstance.”
           </p>
@@ -353,7 +353,7 @@ const CLAUSES: Clause[] = [
             {
               icon: ShieldCheck,
               lead: "Campus Security & Access Governance",
-              text: "Managing biometric turnstiles, issuing digital visitor passes, verifying authorized escorts during weekend leaves, and preserving digital audit trails across the Kopparthy campus.",
+              text: "Managing biometric turnstiles, issuing digital visitor passes, verifying authorized escorts during weekend leaves, and preserving digital audit trails across the Putampalli campus.",
             },
             {
               icon: MessageSquare,
@@ -419,7 +419,7 @@ const CLAUSES: Clause[] = [
     body: (
       <>
         <P>
-          Auren International School never trades, leases, sells, or barters
+          AUREN International School never trades, leases, sells, or barters
           candidate or family data to third-party commercial brokers.
           Disclosures are restricted exclusively to accredited service partners
           who execute strict confidentiality undertakings:
@@ -645,7 +645,7 @@ const CLAUSES: Clause[] = [
     body: (
       <>
         <P>
-          Auren International School primarily stores and processes all
+          AUREN International School primarily stores and processes all
           scholastic and personal records within secure cloud infrastructure
           located within the sovereign territory of <B>India</B>.
         </P>
@@ -714,7 +714,7 @@ const CLAUSES: Clause[] = [
             <Mail size={16} className="mt-0.5 shrink-0 text-secondary" />
             <div>
               <p className="font-heading text-sm font-semibold text-heading-dark">
-                Electronic Mail (Data Officer)
+                Mail (Data Officer)
               </p>
               <a
                 href="mailto:sreemedhafoundation@gmail.com"
@@ -934,7 +934,7 @@ const PrivacyContent: React.FC = () => {
 
   return (
     <section ref={root} className="relative">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="grid items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[290px_minmax(0,1fr)] xl:gap-10">
           {/* ===== Sidebar (pinned by GSAP on desktop) ===== */}
           <aside data-sidebar className="flex flex-col gap-4">

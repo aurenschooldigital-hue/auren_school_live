@@ -13,7 +13,7 @@ const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
 const QUOTE =
-  "“Every story at Auren begins with a shared experience, nurtured in light, curiosity, and mutual respect.”";
+  "“Every story at AUREN begins with a shared experience, nurtured in light, curiosity, and mutual respect.”";
 
 const EventsEthos: React.FC = () => {
   const root = useRef<HTMLElement>(null);
@@ -66,7 +66,7 @@ const EventsEthos: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-[#f4f3ee]">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-card
           className="rounded-xl bg-white px-4 py-6 shadow-[0_4px_24px_-18px_rgba(10,33,72,0.35)] sm:px-8 sm:py-10 lg:px-12"
@@ -132,7 +132,7 @@ const EventsEthos: React.FC = () => {
                 className="mt-4 text-[15px] leading-[1.8] text-heading-dark/80"
               >
                 Our events and chronicle stories are not isolated
-                milestones—they reflect the everyday rhythm of life at Auren.
+                milestones—they reflect the everyday rhythm of life at AUREN.
                 From communal dining in the Sunlit Refectory to unhurried
                 mathematical discovery under shaded cloisters, each moment
                 reinforces student wellbeing and intellectual vitality.
@@ -144,7 +144,7 @@ const EventsEthos: React.FC = () => {
                 className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-heading-dark transition-colors hover:text-secondary"
               >
                 <span className="relative">
-                  Explore Life at Auren (A Day at Auren)
+                  Explore Life at AUREN (A Day at AUREN)
                   <span className="absolute -bottom-1 left-0 h-px w-0 bg-secondary transition-all duration-500 group-hover:w-full" />
                 </span>
                 <ArrowRight

@@ -120,7 +120,7 @@ const FaqNextStep: React.FC = () => {
         className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-secondary/60 via-secondary/20 to-transparent"
       />
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-12">
           <div className="max-w-3xl">
             <p
@@ -153,7 +153,7 @@ const FaqNextStep: React.FC = () => {
               data-fade
               className="mt-3 max-w-md text-sm leading-[1.8] text-white/55 md:text-base"
             >
-              Discover more about Auren and explore the possibilities for your
+              Discover more about AUREN and explore the possibilities for your
               family&apos;s educational journey in our Kadapa sanctuary.
             </p>
           </div>
@@ -161,11 +161,11 @@ const FaqNextStep: React.FC = () => {
           <div data-btn className="shrink-0">
             <Link
               // ref={btnRef}
-              href="/gallery"
+              href="/about-us"
               className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-[3px] bg-secondary px-8 py-4 text-sm font-semibold text-heading-dark shadow-[0_20px_40px_-18px_rgba(198,164,92,0.6)]"
             >
               <span className="absolute inset-0 translate-y-full bg-white transition-transform duration-500 ease-out group-hover:translate-y-0" />
-              <span className="relative">Explore Auren</span>
+              <span className="relative">Explore AUREN</span>
               <ArrowRight
                 size={16}
                 className="relative transition-transform duration-500 group-hover:translate-x-1.5"

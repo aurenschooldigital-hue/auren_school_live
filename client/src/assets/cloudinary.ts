@@ -1,128 +1,127 @@
 const cloudinary = {
   gallery: {
-    hero: "https://res.cloudinary.com/aurenschool/image/upload/v1795606695/GallleryHero.webp",
+    hero: "https://res.cloudinary.com/aurenschool/image/upload/v1796475191/Banner_-_3040_1840_px.webp",
     cardOne:
-      "https://res.cloudinary.com/aurenschool/image/upload/v1795606695/Card1.webp",
+      "https://res.cloudinary.com/aurenschool/image/upload/v1796475143/Card_2_-_880_1174_px.webp",
     cardTwo:
-      "https://res.cloudinary.com/aurenschool/image/upload/v1795618911/Card2.webp",
+      "https://res.cloudinary.com/aurenschool/image/upload/v1796475151/Card_3_-_880_1174_px.webp",
     cardThree:
-      "https://res.cloudinary.com/aurenschool/image/upload/v1795606695/Card3.webp",
+      "https://res.cloudinary.com/aurenschool/image/upload/v1796475166/Card_One.webp",
 
-    collectionOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795607195/Collection_1.png",
-    collectionTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795607194/Collection_2.png",
-    collectionThree: "https://res.cloudinary.com/aurenschool/image/upload/v1795607195/Collection_3.png",
-    collectionFour: "https://res.cloudinary.com/aurenschool/image/upload/v1795607195/Collection_4.png",
-    collectionFive: "https://res.cloudinary.com/aurenschool/image/upload/v1795607193/Collection_5.png",
-    collectionSix: "https://res.cloudinary.com/aurenschool/image/upload/v1795607194/Collection_6.png",
-    collectionSeven: "https://res.cloudinary.com/aurenschool/image/upload/v1795607194/Collection_7.png",
-    collectionEight: "https://res.cloudinary.com/aurenschool/image/upload/v1795607194/Collection_8.png",
-    collectionNine: "https://res.cloudinary.com/aurenschool/image/upload/v1795607195/Collection_9.png",
-    collectionTen: "https://res.cloudinary.com/aurenschool/image/upload/v1795607195/Collection_10.png",
-    collectionEleven: "https://res.cloudinary.com/aurenschool/image/upload/v1795607195/Collection_11.jpg",
-    collectionTwelve: "https://res.cloudinary.com/aurenschool/image/upload/v1795607198/Collection_12.jpg",
+    collectionOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796475170/PhotoCollection_section_01.webp",
+    collectionTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796475175/PhotoCollection_section_03.webp",
+    collectionThree: "https://res.cloudinary.com/aurenschool/image/upload/v1796475180/PhotoCollection_section_02.webp",
+    collectionFour: "https://res.cloudinary.com/aurenschool/image/upload/v1796475185/PhotoCollection_section_04.webp",
+    collectionFive: "https://res.cloudinary.com/aurenschool/image/upload/v1796475134/PhotoCollection_section_05.webp",
+    collectionSix: "https://res.cloudinary.com/aurenschool/image/upload/v1796475138/PhotoCollection_section_06.webp",
+    collectionSeven: "https://res.cloudinary.com/aurenschool/image/upload/v1796475139/PhotoCollection_section_07.webp",
+    collectionEight: "https://res.cloudinary.com/aurenschool/image/upload/v1796475140/PhotoCollection_section_08.webp",
+    collectionNine: "https://res.cloudinary.com/aurenschool/image/upload/v1796475141/PhotoCollection_section_09.webp",
+    collectionTen: "https://res.cloudinary.com/aurenschool/image/upload/v1796475142/PhotoCollection_section_10.webp",
+    collectionEleven: "https://res.cloudinary.com/aurenschool/image/upload/v1796475143/PhotoCollection_section_11.webp",
+    collectionTwelve: "https://res.cloudinary.com/aurenschool/image/upload/v1796475144/PhotoCollection_section_12.webp",
 
-    folioOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795611057/Folios1.webp",
-    folioTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796044338/Folio2.webp",
-    folioThree: "https://res.cloudinary.com/aurenschool/image/upload/v1795611057/Folios3.webp",
 
-    document: "https://res.cloudinary.com/aurenschool/image/upload/v1795612498/Document.webp",
+
+    document: "https://res.cloudinary.com/aurenschool/image/upload/v1796475196/Documentation_Ethos_-_2880_1800px.webp",
   },
 
   eventsNews: {
-    hero: "https://res.cloudinary.com/aurenschool/image/upload/v1796377763/Eventbanner.webp",
+    hero: "https://res.cloudinary.com/aurenschool/image/upload/v1796558148/Event_upscaled.webp",
     event: "https://res.cloudinary.com/aurenschool/image/upload/v1795667416/Event.webp",
   },
 
   faq: {
-    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1795670603/FaqBanner.webp",
+    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1796484280/FAQ-_Web.webp",
   },
 
   carrers: {
-    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1795689047/CareerBanner.webp",
-    cardOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795689046/CarrerCard1.webp",
-    cardTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795689046/CarrerCard2.webp",
+    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1796547212/Pedagogical_StudioImg.webp",
+    cardOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796547210/Pedagogical_GuildImg.webp",
+    cardTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796537637/Faculty_culture_01.webp",
   },
 
   aboutUs: {
-    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1795766523/AboutBanner.webp",
-    journey: "https://res.cloudinary.com/aurenschool/image/upload/v1795766523/Jouney.webp",
-    pillarOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795766523/Pillar0ne.webp",
-    pillarTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795766523/PillarTwo.webp",
+    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1796474131/AboutBanner.webp",
+    journey: "https://res.cloudinary.com/aurenschool/image/upload/v1796474360/VisionSection.webp",
+    pillarOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796474553/Pillar0ne.webp",
+    pillarTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796474620/PillarTwo.webp",
     frontier: "https://res.cloudinary.com/aurenschool/image/upload/v1795766523/Frontier.webp",
     head: "https://res.cloudinary.com/aurenschool/image/upload/v1795766523/principal.webp",
     logo: "https://res.cloudinary.com/aurenschool/image/upload/v1795773669/Logo.webp"
   },
 
   academics: {
-    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1795777607/AcademicBanner.webp",
-    horizonOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795777607/HorizonOne.webp",
-    horizonTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795777612/HorizonTwo.webp",
-    staffOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795777611/StaffOne.webp",
-    staffTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795777608/StaffTwo.webp",
-    staffThree: "https://res.cloudinary.com/aurenschool/image/upload/v1795777609/StaffThree.webp",
-    staffFour: "https://res.cloudinary.com/aurenschool/image/upload/v1795777607/StaffFour.webp",
-    staffFive: "https://res.cloudinary.com/aurenschool/image/upload/v1795777607/StaffFive.webp",
-    horizonThree: "https://res.cloudinary.com/aurenschool/image/upload/v1795777609/HorizonThree.webp"
+    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1796450585/banner_section_-_1200_960_px.webp",
+    horizonOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796450582/Foundational_Stage_-_1200_900px.webp",
+    horizonTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796450583/Preparatory_Stage_-_1200_900px.webp",
+    staffOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796562766/Princepal_upscaled.webp",
+    staffTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796562753/02_upscaled.webp",
+    staffThree: "https://res.cloudinary.com/aurenschool/image/upload/v1796562769/01_upscaled.webp",
+    staffFour: "https://res.cloudinary.com/aurenschool/image/upload/v1796562757/03_upscaled.webp",
+    staffFive: "https://res.cloudinary.com/aurenschool/image/upload/v1796562761/Faculity__upscaled.webp",
+    horizonThree: "https://res.cloudinary.com/aurenschool/image/upload/v1796450582/Middle_Stage_-_1200_900px.webp"
   },
 
   beyondAcademics: {
-    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1795784552/BA_Banner.webp",
-    move: "https://res.cloudinary.com/aurenschool/image/upload/v1795784553/Move.webp",
-    passion: "https://res.cloudinary.com/aurenschool/image/upload/v1795784551/Passion.webp",
-    express: "https://res.cloudinary.com/aurenschool/image/upload/v1795784550/Express.webp",
-    explore: "https://res.cloudinary.com/aurenschool/image/upload/v1795784551/Explore.webp",
+    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1796447927/UBanner_-_2720_1190_pxntitled-1.webp",
+    move: "https://res.cloudinary.com/aurenschool/image/upload/v1796447927/Beyond_sperts_section_-_3040_1080_px.webp",
+    passion: "https://res.cloudinary.com/aurenschool/image/upload/v1796447927/iscovery_and_Enrichment_Clubs_-_1720_780_px.webp",
+    express: "https://res.cloudinary.com/aurenschool/image/upload/v1796447927/Create_Express_-_1740_960_px.webp",
+    explore: "https://res.cloudinary.com/aurenschool/image/upload/v1796447927/Atelier_Studios_Tactile_Exploration_-_1520_950_px.webp",
   },
 
   studentsLife: {
-    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1795846509/LifeBanner.webp",
-    tableOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795847275/Table1_1.webp",
-    tableTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795846508/TableTwo.webp",
-    tableThree: "https://res.cloudinary.com/aurenschool/image/upload/v1795846507/TableThree.webp",
-    culture: "https://res.cloudinary.com/aurenschool/image/upload/v1795846508/Culture.webp",
-    experienceOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795846508/ExperienceOne.webp",
-    experienceTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795846508/ExperienceTwo.webp",
-    experienceThree: "https://res.cloudinary.com/aurenschool/image/upload/v1795846508/ExperienceThree.webp",
+    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1796563291/BANNER_1.webp",
+    tableOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796457040/COLLAB_1.webp",
+    tableTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796457032/THINKI_1.webp",
+    tableThree: "https://res.cloudinary.com/aurenschool/image/upload/v1796457031/THINKI_2.webp",
+    culture: "https://res.cloudinary.com/aurenschool/image/upload/v1796457035/CULTUR_1.webp",
+    experienceOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796457039/FOUNDA_1.webp",
+    experienceTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796457046/STRAND_2.webp",
+    experienceThree: "https://res.cloudinary.com/aurenschool/image/upload/v1796457049/STRAND_3.webp",
   },
 
   oueEducators: {
-    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1795849816/EDU_Banner.webp",
-    personOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795849816/PersonTwo.webp",
-    personTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795849816/PersonOne.webp",
-    techOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795849817/TechOne.webp",
-    techTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795849816/TechTwo.webp", 
+    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1796537638/banner_-_2560_1440_px.webp",
+    personOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796537637/Faculty_culture_01.webp",
+    personTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796537637/Faculty_culture_02.webp",
+    techOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796537638/Pottery_-_2560_1440_px.webp",
+    techTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796561335/stem_classroom.webp", 
   },
 
   admission: {
-    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1795851898/banner.webp",
-    journey: "https://res.cloudinary.com/aurenschool/image/upload/v1795851898/Journey_Admission.webp",
+    bannerDesktop: "https://res.cloudinary.com/aurenschool/image/upload/v1796461951/Hero_section_-_Desktop_3840_1300_px.webp",
+    bannerMobile: "https://res.cloudinary.com/aurenschool/image/upload/v1796461947/Hero_section_-_Desktop_3840_1300_px_Moblie.webp",
+    journey: "https://res.cloudinary.com/aurenschool/image/upload/v1796461946/Admission_Journey_-_1200_900_px.webp",
   },
 
   admissionProcess: {
-    bannerOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795854107/BannerOne.webp",
-    bannerTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795854102/BannerTwo.webp",
-    apply: "https://res.cloudinary.com/aurenschool/image/upload/v1795854108/Apply.webp",
+    bannerOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796474299/Banner_WelcomeOne.webp",
+    bannerTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796474294/WelcomeTwo.webp",
+    apply: "https://res.cloudinary.com/aurenschool/image/upload/v1796461946/Admission_Journey_-_1200_900_px.webp",
   },
 
   boardings: {
-    bannerOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795858190/Banner1.webp",
-    bannerTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795858188/RythmTwo.webp",
-    ethos: "https://res.cloudinary.com/aurenschool/image/upload/v1795858192/Ethos.webp",
-    spaceOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795858188/SpaceOne.webp",
-    spaceTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795858187/SpaceTwo.webp",
-    rythmOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795858191/RythmOne.webp",
-    rythmTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795858188/RythmTwo.webp",
+    bannerOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796473180/Main_Hero_Image_.webp",
+    bannerTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796565255/Pavilion___Floating_Card.webp",
+    ethos: "https://res.cloudinary.com/aurenschool/image/upload/v1796473170/Philosopy_section_-_1600_1200_px.webp",
+    spaceOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796473185/Boys_hostel-_3840_1400_px.webp ",
+    spaceTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796473189/girls_hostel-3840_1400_px.webp",
+    rythmOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796473173/Study_Img-_3040_1840_px.webp",
+    rythmTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796473166/Pavilion_Floating_Card.webp",
   },
 
   contactUs: {
-    form: "https://res.cloudinary.com/aurenschool/image/upload/v1795861694/Form.webp",
-    groundOne: "https://res.cloudinary.com/aurenschool/image/upload/v1795861694/GroundOne.webp",
-    groundTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1795861711/GroundTwo.webp",
-    campus: "https://res.cloudinary.com/aurenschool/image/upload/v1795861712/Campus.webp",
+    form: "https://res.cloudinary.com/aurenschool/image/upload/v1796461946/Admission_Journey_-_1200_900_px.webp",
+    groundOne: "https://res.cloudinary.com/aurenschool/image/upload/v1796483737/Map_section_-_gateway_-_1600_900_px.webp",
+    groundTwo: "https://res.cloudinary.com/aurenschool/image/upload/v1796483723/Campus_Coordinates_Visitation_-_2400_1980_px.webp",
+    campus: "https://res.cloudinary.com/aurenschool/image/upload/v1796555672/Contact_-_us_page_upscaled.webp",
   },
 
   enquiry: {
-    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1795863809/Banner_enquiry.webp",
-    form: "https://res.cloudinary.com/aurenschool/image/upload/v1795863808/EnquiryForm.webp",
+    banner: "https://res.cloudinary.com/aurenschool/image/upload/v1796484187/Hero_section_-_2560_1440_px.webp",
+    form: "https://res.cloudinary.com/aurenschool/image/upload/v1796706870/Enquiry_Form_-_2000_2100_px.webp",
   }
 };
 

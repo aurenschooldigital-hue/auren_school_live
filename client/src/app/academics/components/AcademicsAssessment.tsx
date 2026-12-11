@@ -171,13 +171,13 @@ const AcademicsAssessment: React.FC = () => {
       id="assessment"
       className="relative scroll-mt-20 bg-section border-b border-[#0B1F3A1A]"
     >
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap className="max-w-4xl">
           <p
             data-eyebrow
             className="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary"
           >
-            Section D · Assessment and Evaluation
+            Section C · Assessment and Evaluation
           </p>
           <h2
             aria-label="Assessment as a Compass for Growth"
@@ -217,7 +217,7 @@ const AcademicsAssessment: React.FC = () => {
         </ul>
 
         {/* Wide card */}
-        <div
+        {/* <div
           data-wide
           className="group mt-5 flex flex-col gap-6 border border-black/[0.06] bg-gradient-to-r from-white via-white to-section/60 p-6 transition-all duration-500 hover:border-secondary/60 hover:shadow-[0_26px_44px_-28px_rgba(10,33,72,0.35)] sm:p-8 md:flex-row md:items-center md:justify-between"
         >
@@ -239,7 +239,7 @@ const AcademicsAssessment: React.FC = () => {
             <span className="absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[420%]" />
             <span className="relative">Personalized Learning Pathways</span>
           </span>
-        </div>
+        </div> */}
       </div>
     </section>
   );

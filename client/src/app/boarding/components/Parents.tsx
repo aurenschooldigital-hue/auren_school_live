@@ -107,12 +107,12 @@ const Parents: React.FC = () => {
   );
 
   return (
-    <section ref={root} className="relative bg-section">
-      <div className={`${CONTAINER} py-16`}>
-        <div
-          data-wrap
-          className="relative grid items-center gap-8 bg-white p-6 shadow-[0_24px_50px_-36px_rgba(10,33,72,0.4)] sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.3fr)] lg:gap-12 lg:px-12 lg:py-10"
-        >
+    <section ref={root} className="relative">
+      <div className={`${CONTAINER} pb-20`}>
+      <div
+      data-wrap
+      className="relative grid items-center gap-8 bg-white p-6 shadow-[0_0_50px_-12px_rgba(10,33,72,0.28)] sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.3fr)] lg:gap-12 lg:px-12 lg:py-10"
+    >
           <span
             data-bar
             aria-hidden="true"

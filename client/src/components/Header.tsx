@@ -57,7 +57,7 @@ const Header: React.FC = () => {
         <Link href="/" className="flex shrink-0 items-center gap-3 md:gap-4">
           <Image
             src={Logo}
-            alt="Auren International School logo"
+            alt="AUREN International School logo"
             width={70}
             height={76}
             priority
@@ -68,10 +68,11 @@ const Header: React.FC = () => {
         {/* ---------- Desktop nav ---------- */}
         <nav
           aria-label="Main navigation"
-          className="mx-auto hidden items-center gap-4 xl:flex 2xl:gap-8"
+          className="mx-auto hidden items-center gap-4 lg:flex 2xl:gap-8"
         >
           {navLinks.map((link) => {
             const active = isActive(link.path);
+
             return (
               <Link
                 key={link.label}
@@ -80,6 +81,10 @@ const Header: React.FC = () => {
                   active
                     ? "font-semibold text-secondary"
                     : "font-semibold text-primary hover:text-secondary"
+                } ${
+                  ["Boarding", "Students Life"].includes(link.label)
+                    ? "hidden xl:block"
+                    : ""
                 }`}
               >
                 {link.label}
@@ -100,7 +105,7 @@ const Header: React.FC = () => {
           <Link
             href="/login"
             aria-label="Parent / student login"
-            className="hidden h-9 w-9 items-center justify-center rounded-full bg-section-alt text-primary ring-1 ring-section-alt transition hover:ring-secondary md:h-10 md:w-10 xl:flex"
+            className="hidden h-9 w-9 items-center justify-center rounded-full bg-section-alt text-primary ring-1 ring-section-alt transition hover:ring-secondary md:h-10 md:w-10 lg:flex"
           >
             <UserRound size={20} />
           </Link>
@@ -111,7 +116,7 @@ const Header: React.FC = () => {
             onClick={() => setMenuOpenPath(menuOpen ? null : pathname)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="rounded-md p-2 text-primary transition-colors hover:bg-primary/5 xl:hidden"
+            className="rounded-md p-2 text-primary transition-colors hover:bg-primary/5 lg:hidden"
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -146,7 +151,7 @@ const Header: React.FC = () => {
       {/* ---------- Mobile / tablet drawer ---------- */}
       {/* ---------- Mobile / tablet drawer ---------- */}
       <div
-        className={`absolute left-0 top-full w-full border-t border-section-alt bg-white shadow-xl transition-all duration-300 ease-in-out xl:hidden ${
+        className={`absolute left-0 top-full w-full border-t border-section-alt bg-white shadow-xl transition-all duration-300 ease-in-out lg:hidden ${
           menuOpen
             ? "visible max-h-[calc(100dvh-72px)] overflow-y-auto opacity-100"
             : "invisible max-h-0 overflow-hidden opacity-0"

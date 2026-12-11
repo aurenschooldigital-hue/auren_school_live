@@ -217,7 +217,7 @@ const AboutFrontier: React.FC = () => {
         </div>
       </div>
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap className="max-w-4xl">
           <p
             data-eyebrow
@@ -237,7 +237,7 @@ const AboutFrontier: React.FC = () => {
             className="mt-5 max-w-3xl text-sm leading-[1.8] text-secondary/80 md:text-base"
           >
             Technology is not simply a subject to be learned; it is a pathway to
-            progress. Auren&apos;s educational philosophy recognises the
+            progress. AUREN&apos;s educational philosophy recognises the
             importance of helping children understand, engage with and respond
             responsibly to a world shaped by technology and artificial
             intelligence.
@@ -270,7 +270,7 @@ const AboutFrontier: React.FC = () => {
               data-cap
               className="mt-3 text-center text-[10px] uppercase tracking-[0.14em] text-secondary/90"
             >
-              The Human-Machine Equilibrium Lab · Kopparthy
+              The Human-Machine Equilibrium Lab · Putampalli
             </figcaption>
           </figure>
 

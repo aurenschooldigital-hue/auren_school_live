@@ -11,12 +11,12 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
-const HEADING = "Welcome to Auren International School, Kadapa";
+const HEADING = "Welcome to AUREN International School, Kadapa";
 
 const PARAS = [
-  "Choosing the right school is one of the most significant decisions a parent makes, as it lays the foundation for a child’s future. At Auren International School, we believe that education is not merely about acquiring knowledge but about discovering potential, nurturing individuality and developing the confidence to embrace life’s opportunities.",
+  "Choosing the right school is one of the most significant decisions a parent makes, as it lays the foundation for a child’s future. At AUREN International School, we believe that education is not merely about acquiring knowledge but about discovering potential, nurturing individuality and developing the confidence to embrace life’s opportunities.",
   "We invite you to explore a learning environment where curiosity is encouraged, ideas are valued, values are strengthened and every child is given the opportunity to grow and excel. With a commitment to academic excellence, holistic development and meaningful learning experiences, we aspire to nurture young minds who are knowledgeable, compassionate, confident and prepared for the future.",
-  "At Auren, every child’s journey matters. We look forward to being a part of yours.",
+
 ];
 
 /* content stays visible until its trigger fires */
@@ -143,7 +143,7 @@ const AdmissionsWelcome: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-[#f6f4ee]">
-      <div className={`${CONTAINER} py-16 lg:py-20`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1fr)] lg:gap-16 xl:gap-24">
           {/* Left */}
           <div data-left>
@@ -151,7 +151,7 @@ const AdmissionsWelcome: React.FC = () => {
               data-eyebrow
               className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7a5c14]"
             >
-              Welcome to Auren
+              Welcome to AUREN
             </p>
 
             <h2
@@ -200,7 +200,7 @@ const AdmissionsWelcome: React.FC = () => {
               />
               <p className="overflow-hidden pb-[0.14em] font-heading text-2xl text-primary md:text-3xl">
                 <span data-closeline className="block will-change-transform">
-                  At Auren, every child’s journey matters.
+                  At AUREN, every child’s journey matters.
                 </span>
               </p>
             </div>

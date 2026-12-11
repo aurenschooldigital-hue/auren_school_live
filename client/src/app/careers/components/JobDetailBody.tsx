@@ -387,7 +387,7 @@ const JobDetailBody: React.FC<JobDetailBodyProps> = ({ job }) => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} pb-16 pt-4`}>
+      <div className={`${CONTAINER} pb-20 pt-10`}>
         {/* Banner */}
         <div data-banner className="relative">
           <div
@@ -434,7 +434,7 @@ const JobDetailBody: React.FC<JobDetailBodyProps> = ({ job }) => {
             data-p
             className="max-w-5xl text-sm leading-[1.85] text-heading-dark/80 md:text-[15px]"
           >
-            At Auren International School, foundational education is conceived
+            At AUREN International School, foundational education is conceived
             not as the passive transmission of settled curricula, but as an
             intentional awakening of intellect, perceptual discipline, and
             boundless wonder. Nestled in the quiet sanctuary lands of Kadapa,
@@ -603,7 +603,7 @@ const JobDetailBody: React.FC<JobDetailBodyProps> = ({ job }) => {
               campus.
             </span>
             <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-[#7a5c14]">
-              Auren Institutional Code 130882
+              AUREN Institutional Code 130882
             </span>
           </div>
         </div>

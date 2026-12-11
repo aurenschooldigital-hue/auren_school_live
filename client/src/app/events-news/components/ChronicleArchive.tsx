@@ -57,7 +57,7 @@ const STORIES: Story[] = [
     id: "st-1",
     filter: "Learning & Inquiry",
     tag: "Inquiry & Pedagogy",
-    date: "October 18, 2025",
+    date: "October 18, 2026",
     type: "Feature Essay",
     title:
       "The Power of Dialogue: Why Socratic Seminars Transform Relational Learning",
@@ -72,7 +72,7 @@ const STORIES: Story[] = [
     id: "st-2",
     filter: "Technology & Craft",
     tag: "Technology & Craft",
-    date: "October 12, 2025",
+    date: "October 12, 2026",
     type: "Primary Atelier",
     title:
       "From Micro-Controllers to Kinetic Sculptures: Robotics in the Primary Atelier",
@@ -86,7 +86,7 @@ const STORIES: Story[] = [
     id: "st-3",
     filter: "Student Life",
     tag: "Student Life & Wellbeing",
-    date: "October 05, 2025",
+    date: "October 05, 2026",
     type: "Pastoral Traditions",
     title:
       "Pastoral Walks & Morning Reflections: Building Daily Connection Across Houses",
@@ -100,7 +100,7 @@ const STORIES: Story[] = [
     id: "st-4",
     filter: "Faculty Insights",
     tag: "Faculty Insights",
-    date: "September 28, 2025",
+    date: "September 28, 2026",
     type: "Curriculum Dialogue",
     title:
       "Empirical Wonder: Inspiring Mathematical Discovery Through Visual Proofs",
@@ -114,7 +114,7 @@ const STORIES: Story[] = [
     id: "st-5",
     filter: "Learning & Inquiry",
     tag: "Inquiry & Pedagogy",
-    date: "September 20, 2025",
+    date: "September 20, 2026",
     type: "Field Notes",
     title: "The Garden as Classroom: Observation, Patience and Quiet Science",
     description:
@@ -128,7 +128,7 @@ const STORIES: Story[] = [
     id: "st-6",
     filter: "Technology & Craft",
     tag: "Technology & Craft",
-    date: "September 14, 2025",
+    date: "September 14, 2026",
     type: "Fabrication Studio",
     title: "Digital Fabrication Meets Hand Tools in the Senior Studio",
     description:
@@ -141,7 +141,7 @@ const STORIES: Story[] = [
     id: "st-7",
     filter: "Student Life",
     tag: "Student Life & Wellbeing",
-    date: "September 08, 2025",
+    date: "September 08, 2026",
     type: "House Traditions",
     title: "Lunchtime Debates Beneath the Banyan: A Term in Conversation",
     description:
@@ -154,7 +154,7 @@ const STORIES: Story[] = [
     id: "st-8",
     filter: "Faculty Insights",
     tag: "Faculty Insights",
-    date: "August 30, 2025",
+    date: "August 30, 2026",
     type: "Teaching Practice",
     title: "Teaching Slowly: Why Our Fellows Protect the Long Question",
     description:
@@ -285,7 +285,7 @@ const ChronicleArchive: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-white">
-      <div className={`${CONTAINER} pb-16 pt-4`}>
+      <div className={`${CONTAINER} pb-20 pt-10`}>
         {/* Heading + filters */}
         <div
           data-head-wrap
@@ -302,7 +302,7 @@ const ChronicleArchive: React.FC = () => {
               data-head
               className="mt-2 font-heading text-2xl font-semibold text-heading-dark md:text-3xl lg:text-4xl"
             >
-              The Latest from Auren
+              The Latest from AUREN
             </h2>
             <p
               data-head

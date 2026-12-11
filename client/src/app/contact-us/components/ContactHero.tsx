@@ -2,7 +2,7 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
-import { ArrowUp, Building2, MapPin } from "lucide-react";
+import { ArrowUp, MapPin } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -19,7 +19,7 @@ const CONTAINER =
 const FACTS = [
   { label: "Response Window", value: "< 24 hrs" },
   { label: "Visitation Protocol", value: "Guided Only" },
-  { label: "Regional Hub", value: "EMC Kopparthy" },
+  { label: "Campus Location", value: "Putampalli, Kadapa" },
 ];
 
 const goTo = (id: string) => (e: React.MouseEvent) => {
@@ -84,15 +84,11 @@ const ContactHero: React.FC = () => {
           )
           .fromTo(
             "[data-photo-img]",
-            { scale: 1.3 },
+            { scale: 1 },
             { scale: 1, duration: 2.2 },
             0.3,
           )
-          .from(
-            "[data-caption]",
-            { y: 14, opacity: 0, duration: 1 },
-            "-=1.2",
-          )
+          .from("[data-caption]", { y: 14, opacity: 0, duration: 1 }, "-=1.2")
           .from(
             "[data-chip]",
             { x: -30, opacity: 0, duration: 1.1, ease: "power3.out" },
@@ -104,20 +100,20 @@ const ContactHero: React.FC = () => {
             "-=1.4",
           );
 
-        gsap.fromTo(
-          "[data-photo-img]",
-          { yPercent: -5 },
-          {
-            yPercent: 5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "[data-photo]",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.2,
-            },
-          },
-        );
+        // gsap.fromTo(
+        //   "[data-photo-img]",
+        //   { yPercent: -5 },
+        //   {
+        //     yPercent: 5,
+        //     ease: "none",
+        //     scrollTrigger: {
+        //       trigger: "[data-photo]",
+        //       start: "top bottom",
+        //       end: "bottom top",
+        //       scrub: 1.2,
+        //     },
+        //   },
+        // );
       });
 
       return () => mm.revert();
@@ -132,7 +128,7 @@ const ContactHero: React.FC = () => {
     gsap.to(el, {
       rotationY: ((e.clientX - r.left) / r.width - 0.5) * 6,
       rotationX: -((e.clientY - r.top) / r.height - 0.5) * 6,
-      scale: 1.012,
+      scale: 1,
       duration: 0.6,
       ease: "power2.out",
       transformPerspective: 1200,
@@ -150,7 +146,7 @@ const ContactHero: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} pt-8 pb-16`}>
+      <div className={`${CONTAINER} pt-10 pb-20`}>
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-10 xl:gap-16">
           {/* ---------- Left ---------- */}
           <div>
@@ -163,7 +159,7 @@ const ContactHero: React.FC = () => {
                 data-eyebrow
                 className="text-[10px] font-bold uppercase tracking-[0.3em] text-secondary sm:text-[11px]"
               >
-                Contact Auren · Campus Coordinates &amp; Visitation
+                Contact AUREN · Campus Coordinates &amp; Visitation
               </p>
             </div>
 
@@ -239,11 +235,11 @@ const ContactHero: React.FC = () => {
             <div data-photo className="will-change-[clip-path]">
               <div
                 ref={tiltRef}
-                className="relative aspect-[4/3.3] w-full overflow-hidden shadow-[0_30px_60px_-34px_rgba(10,33,72,0.5)] will-change-transform"
+                className="relative aspect-[4/3] w-full overflow-hidden shadow-[0_30px_60px_-34px_rgba(10,33,72,0.5)] will-change-transform sm:aspect-[16/11] lg:aspect-[4/3.3]"
               >
                 <div
                   data-photo-img
-                  className="absolute inset-x-0 -top-[7%] h-[114%] will-change-transform"
+                  className="absolute inset-0 will-change-transform"
                 >
                   <Image
                     src={Hero}
@@ -251,7 +247,7 @@ const ContactHero: React.FC = () => {
                     fill
                     priority
                     sizes="(min-width:1280px) 600px, (min-width:1024px) 40vw, 100vw"
-                    className="object-cover"
+                    className="object-cover object-center"
                   />
                 </div>
                 <div
@@ -270,29 +266,14 @@ const ContactHero: React.FC = () => {
                     Architectural Sanctuary
                   </p>
                   <p className="mt-1.5 max-w-md text-xs leading-relaxed text-white/90">
-                    Auren International School Campus · EMC Kopparthy, Kadapa,
-                    Andhra Pradesh
+                    AUREN International School Campus · Putampalli, Near Yogi Vemana University,
+                    Kadapa, Andhra Pradesh
                   </p>
                 </div>
               </div>
             </div>
 
-            <div
-              data-chip
-              className="absolute -bottom-0 left-4 hidden items-center gap-3 bg-white px-4 py-3 shadow-[0_24px_44px_-24px_rgba(10,33,72,0.5)] sm:flex lg:-left-6"
-            >
-              <span className="flex h-10 w-10 items-center justify-center bg-section">
-                <Building2 size={18} className="text-secondary" />
-              </span>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-heading-dark">
-                  Sanctuary Grounds
-                </p>
-                <p className="mt-0.5 text-xs text-heading-dark/70">
-                  50+ Acres Masterplan
-                </p>
-              </div>
-            </div>
+       
           </div>
         </div>
       </div>

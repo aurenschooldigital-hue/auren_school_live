@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import cloudinary from "@/assets/cloudinary";
 import { SplitWords } from "@/components/ui/SplitText";
+
 const Discovery = cloudinary.beyondAcademics.passion;
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -47,40 +48,15 @@ const GUILDS: Record<string, Guild> = {
     title: "Robotics and Technology Club",
     text: "Introducing computational thinking, basic coding, robotics concepts and technology-led creativity.",
   },
-  "06": {
-    no: "06",
-    tag: "Culture",
-    title: "Heritage and Culture Club",
-    text: "Exploring India's rich cultural traditions, local heritage, art, history and diverse identities.",
-  },
-  "07": {
-    no: "07",
-    tag: "Discourse",
-    title: "Public Speaking and Debate Club",
-    text: "Building communication, articulation, reasoning, listening and confidence in expressing ideas.",
-  },
-  "08": {
-    no: "08",
-    tag: "Civic Stewardship",
-    title: "Community Service Club",
-    text: "Encouraging empathy, civic responsibility, community participation and meaningful acts of service.",
-  },
 };
 
-const TOP_RIGHT = [GUILDS["01"], GUILDS["05"]];
-const BOTTOM = [
-  GUILDS["02"],
-  GUILDS["03"],
-  GUILDS["04"],
-  GUILDS["06"],
-  GUILDS["07"],
-  GUILDS["08"],
-];
+const TOP_RIGHT = [GUILDS["01"], GUILDS["02"]];
+const BOTTOM = [GUILDS["03"], GUILDS["04"], GUILDS["05"]];
 
 const GuildCard: React.FC<{ g: Guild }> = ({ g }) => (
   <li
     data-guild
-   className="group relative flex flex-col overflow-hidden rounded-lg border border-black/[0.07] bg-white p-6 opacity-100 shadow-[0_2px_12px_-8px_rgba(10,33,72,0.35)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:shadow-[0_26px_44px_-28px_rgba(10,33,72,0.4)]"
+    className="group relative flex flex-col overflow-hidden rounded-lg border border-black/[0.07] bg-white p-6 opacity-100 shadow-[0_2px_12px_-8px_rgba(10,33,72,0.35)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:shadow-[0_26px_44px_-28px_rgba(10,33,72,0.4)]"
   >
     <span
       aria-hidden="true"
@@ -117,40 +93,83 @@ const BeyondClubs: React.FC = () => {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const observers: IntersectionObserver[] = [];
+
+        // Trigger timeline immediately if visible, otherwise observe viewport entry
+        const playOnEnter = (
+          el: HTMLElement | null,
+          tl: gsap.core.Timeline,
+        ) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= window.innerHeight + 40 && rect.bottom >= 0) {
+            tl.play();
+            return;
+          }
+          const observer = new IntersectionObserver(
+            (entries) => {
+              if (entries[0]?.isIntersecting) {
+                tl.play();
+                observer.disconnect();
+              }
+            },
+            // Start slightly before the element reaches the bottom of the viewport
+            { rootMargin: "0px 0px 40px 0px", threshold: 0 },
+          );
+          observer.observe(el);
+          observers.push(observer);
+        };
+
+        const headWrap = root.current?.querySelector<HTMLElement>("[data-head-wrap]") ?? null;
+        const featureEl = root.current?.querySelector<HTMLElement>("[data-feature]") ?? null;
+
+        // Fast header reveal
         const head = gsap.timeline({
-          defaults: { ease: "power4.out" },
-          scrollTrigger: { trigger: "[data-head-wrap]", start: "top 82%" },
+          paused: true,
+          defaults: { ease: "power3.out" },
         });
         head
-          .from("[data-eyebrow]", { y: 14, opacity: 0, letterSpacing: "0.5em", duration: 1.4 })
+          .from("[data-eyebrow]", {
+            y: 10,
+            opacity: 0,
+            letterSpacing: "0.42em",
+            duration: 0.4,
+          })
           .from(
             "[data-word]",
-            { yPercent: 120, rotateZ: 3, duration: 1.2, stagger: 0.06 },
-            0.1,
+            { yPercent: 100, rotateZ: 2, duration: 0.5, stagger: 0.03 },
+            0.05,
           )
-          .from("[data-fade]", { y: 22, opacity: 0, duration: 1.1 }, "-=0.8");
+          .from("[data-fade]", { y: 14, opacity: 0, duration: 0.4 }, 0.2);
 
+        playOnEnter(headWrap, head);
+
+        // Reveal feature card and image immediately without clip-path masking
         const feature = gsap.timeline({
-          defaults: { ease: "power4.out" },
-          scrollTrigger: { trigger: "[data-feature]", start: "top 82%" },
+          paused: true,
+          defaults: { ease: "power3.out" },
         });
         feature
+          .from("[data-feature]", {
+            opacity: 0,
+            y: 18,
+            duration: 0.45,
+          })
           .fromTo(
-            "[data-feature]",
-            { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)" },
-            {
-              clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
-              duration: 1.6,
-              ease: "expo.inOut",
-            },
+            "[data-feature-img]",
+            { scale: 1.08 },
+            { scale: 1, duration: 0.65 },
+            0,
           )
-          .fromTo("[data-feature-img]", { scale: 1.3 }, { scale: 1, duration: 2.2 }, 0)
           .from(
             "[data-feature-text]",
-            { y: 22, opacity: 0, duration: 1.1, stagger: 0.1 },
-            "-=1",
+            { y: 14, opacity: 0, duration: 0.4, stagger: 0.06 },
+            0.12,
           );
 
+        playOnEnter(featureEl, feature);
+
+        // Subtle scroll parallax on the feature image
         gsap.fromTo(
           "[data-feature-img]",
           { yPercent: -5 },
@@ -166,6 +185,9 @@ const BeyondClubs: React.FC = () => {
           },
         );
 
+        return () => {
+          observers.forEach((observer) => observer.disconnect());
+        };
       });
 
       return () => mm.revert();
@@ -188,7 +210,7 @@ const BeyondClubs: React.FC = () => {
       onMouseMove={onMove}
       className="relative scroll-mt-20 bg-section"
     >
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-head-wrap
           className="mx-auto flex max-w-3xl flex-col items-center text-center"
@@ -224,7 +246,7 @@ const BeyondClubs: React.FC = () => {
         >
           <div
             data-feature
-            className="group relative min-h-[320px] overflow-hidden rounded-xl shadow-[0_30px_60px_-34px_rgba(10,33,72,0.6)] will-change-[clip-path] lg:min-h-[390px]"
+            className="group relative min-h-[320px] overflow-hidden rounded-xl bg-primary shadow-[0_30px_60px_-34px_rgba(10,33,72,0.6)] will-change-transform lg:min-h-[390px]"
           >
             <div
               data-feature-img
@@ -234,6 +256,7 @@ const BeyondClubs: React.FC = () => {
                 src={Discovery}
                 alt="A teacher guiding children as they build with cardboard and wooden materials in the discovery lab"
                 fill
+                priority
                 sizes="(min-width:1280px) 860px, (min-width:1024px) 58vw, 100vw"
                 className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
               />

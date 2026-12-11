@@ -10,8 +10,9 @@ import { useGSAP } from "@gsap/react";
 import cloudinary from "@/assets/cloudinary";
 import { SplitWords } from "@/components/ui/SplitText";
 // import { useMagnetic } from "@/components/ui/useMagnetic";
-/* TODO: point to your real asset key */
-const Hero = cloudinary.admission.banner;
+/* TODO: point to your real asset keys */
+const BannerDesktop = cloudinary.admission.bannerDesktop;
+const BannerMobile = cloudinary.admission.bannerMobile;
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -124,7 +125,7 @@ const AdmissionsHero: React.FC = () => {
   return (
     <section
       ref={root}
-      className="relative isolate overflow-hidden bg-heading-dark text-white"
+      className="relative isolate flex overflow-hidden bg-heading-dark text-white md:min-h-[560px] md:items-center lg:min-h-[620px] xl:min-h-[700px] 2xl:min-h-[600px]"
     >
       {/* Background */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -133,13 +134,23 @@ const AdmissionsHero: React.FC = () => {
           className="absolute inset-x-0 -top-[10%] h-[120%]"
         >
           <div data-zoom className="absolute inset-0">
+            {/* Mobile banner (below md) */}
             <Image
-              src={Hero}
+              src={BannerMobile}
               alt="Excited schoolchildren in uniform celebrating with raised arms"
               fill
               priority
               sizes="100vw"
-              className="object-cover object-center"
+              className="block object-cover object-center md:hidden"
+            />
+            {/* Desktop banner (md and above) */}
+            <Image
+              src={BannerDesktop}
+              alt="Excited schoolchildren in uniform celebrating with raised arms"
+              fill
+              priority
+              sizes="100vw"
+              className="hidden object-cover object-center md:block"
             />
           </div>
         </div>
@@ -147,7 +158,7 @@ const AdmissionsHero: React.FC = () => {
         <div className="absolute inset-0 bg-heading-dark/15" />
       </div>
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <p
           data-eyebrow
           className="flex items-center gap-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f0c96a] sm:text-[11px]"
@@ -162,14 +173,14 @@ const AdmissionsHero: React.FC = () => {
 
         <h1
           aria-label={HEADING}
-          className="mt-4 max-w-6xl font-heading text-3xl sm:text-3xl font-medium leading-[1.12] md:text-4xl lg:text-5xl xl:text-6xl"
+          className="mt-4 max-w-6xl font-heading text-3xl sm:text-3xl font-medium leading-[1.12] md:text-4xl lg:mt-5 lg:text-5xl xl:text-6xl"
         >
           <SplitWords text={HEADING} />
         </h1>
 
         <p
           data-fade
-          className="mt-4 inline-flex max-w-full items-center gap-2 bg-primary/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.06em] text-white sm:text-[10px]"
+          className="mt-4 inline-flex max-w-full items-center gap-2 bg-primary/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.06em] text-white sm:text-[10px] lg:mt-6"
         >
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#fdd58b]" />
           <span>
@@ -178,10 +189,10 @@ const AdmissionsHero: React.FC = () => {
           </span>
         </p>
 
-        <div className="mt-7 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
+        <div className="mt-7 grid items-center gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
           <p
             data-fade
-            className="max-w-2xl text-[15px] leading-[1.8] text-white/90 md:text-base"
+            className="max-w-2xl text-[15px] leading-[1.8] text-white/90 md:text-base xl:text-lg"
           >
             Choosing the right school is an important step towards shaping your
             child&apos;s future. At AUREN International School, we welcome

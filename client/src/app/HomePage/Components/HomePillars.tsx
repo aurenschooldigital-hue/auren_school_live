@@ -18,7 +18,7 @@ const PILLARS = [
   },
   {
     title: "Experiential Learning",
-    text: "Learning becomes deeper when children observe, question, experiment, create, and reflect. AUREN connects knowledge with experience to make learning meaningful and memorable.",
+    text: "Learning becomes insightful when children observe, question, experiment, create, and reflect. AUREN connects knowledge to experience make learning meaningful and memorable.",
   },
   {
     title: "Individual Attention",
@@ -34,7 +34,7 @@ const PILLARS = [
   },
   {
     title: "Future-Ready Skills",
-    text: "Children need more than knowledge for tomorrow. AUREN develops critical thinking, creativity, communication, collaboration, problem-solving, digital awareness, and the confidence to navigate an evolving world.",
+    text: "children need competencies to face challenges tomorrow. AUREN develops critical thinking, creativity, communication, collaboration, problem-solving, digital awareness, and the confidence to navigate an evolving world.",
   },
 ];
 
@@ -115,7 +115,7 @@ const HomePillars: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap className="max-w-3xl">
           <p
             data-eyebrow
@@ -124,17 +124,17 @@ const HomePillars: React.FC = () => {
             Our Distinctive Hallmarks
           </p>
           <h2
-            aria-label="The Pillars of Distinction at AUREN"
+            aria-label="Why Parents Choose AUREN"
             className="mt-3 font-heading text-3xl font-normal leading-[1.15] text-heading-dark md:text-4xl lg:text-5xl"
           >
-            <SplitWords text="The Pillars of Distinction at AUREN" />
+            <SplitWords text="Why Parents Choose AUREN" />
           </h2>
           <p
             data-fade
             className="mt-3 text-base leading-[1.75] text-heading-dark/75"
           >
             An intentional departure from conventional schooling, designed to
-            nurture independent thought, human potential, and the ability to
+            nurture independent thinking, human potential, and the ability to
             learn, adapt, and create.
           </p>
         </div>

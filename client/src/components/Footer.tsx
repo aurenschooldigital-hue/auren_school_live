@@ -16,7 +16,7 @@ type FooterColumn = { title: string; links: FooterLink[] };
 
 const columns: FooterColumn[] = [
   {
-    title: "Discover Auren",
+    title: "Discover AUREN",
     links: [
       { label: "Home", href: "/" },
       { label: "About Us", href: "/about-us" },
@@ -26,10 +26,10 @@ const columns: FooterColumn[] = [
     ],
   },
   {
-    title: "Life at Auren",
+    title: "Life at AUREN",
     links: [
       { label: "Students Life", href: "/students-life" },
-      // { label: "A Day at Auren", href: "/a-day-at-auren" },
+      // { label: "A Day at AUREN", href: "/a-day-at-auren" },
       { label: "Events & News", href: "/events-news" },
       { label: "Campus Gallery", href: "/gallery" },
       { label: "Boarding & Residential", href: "/boarding" },
@@ -59,24 +59,29 @@ type Social = { label: string; href: string; path: string };
 const socials: Social[] = [
   {
     label: "Instagram",
-    href: "#",
+    href: "https://www.instagram.com/somethingbigkadapa/",
     path: "M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.5-3.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5z",
   },
   {
-    label: "LinkedIn",
-    href: "#",
-    path: "M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.84c0-1.15-.02-2.64-1.6-2.64-1.6 0-1.85 1.25-1.85 2.55v4.93h-4v-11z",
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61595864168722",
+    path: "M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z",
   },
   {
     label: "YouTube",
-    href: "#",
+    href: "https://www.youtube.com/@AurenInternationalschool",
     path: "M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z",
   },
   {
     label: "X",
-    href: "#",
+    href: "https://x.com/aurenschool",
     path: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z",
   },
+  // {
+  //   label: "LinkedIn",
+  //   href: "#",
+  //   path: "M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.84c0-1.15-.02-2.64-1.6-2.64-1.6 0-1.85 1.25-1.85 2.55v4.93h-4v-11z",
+  // },
 ];
 
 const legalLinks: FooterLink[] = [
@@ -101,14 +106,14 @@ const Footer: React.FC = () => {
         />
         <div className="absolute inset-0 -z-10 bg-black/20" />
 
-        <div className={`${CONTAINER} pb-10 pt-12 md:pt-14 xl:pt-16`}>
+        <div className={`${CONTAINER} pb-10 pt-20`}>
           <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1fr_1fr]">
             {/* Brand */}
             <div className="max-w-md space-y-5 sm:col-span-2 lg:col-span-1">
               <Link href="/" className="flex items-center gap-4">
                 <Image
                   src={Logo}
-                  alt="Auren International School logo"
+                  alt="AUREN International School logo"
                   width={64}
                   height={72}
                   className="h-14 w-auto md:h-16"
@@ -122,7 +127,7 @@ const Footer: React.FC = () => {
 
               <p className="text-sm leading-relaxed text-white/70">
                 An environment where academic rigour, holistic inquiry, and
-                human virtue coalesce on a world-class collegiate campus.
+                human virtue coalesce on a world-class educational environment.
               </p>
 
               <div className="flex items-center gap-3 pt-1">
@@ -201,7 +206,13 @@ const Footer: React.FC = () => {
             </li>
             <li className="flex items-center gap-2">
               <MapPin size={14} className="shrink-0 text-secondary" />
-              <span>EMC Kopparthy, Kadapa, Andhra Pradesh, India.</span>
+              {/* Responsive address: short on mobile, clear on larger screens */}
+              <span>
+                <span className="sm:hidden">Putampalli, Kadapa, AP - 516004</span>
+                <span className="hidden sm:inline">
+                  Putampalli, Near Yogi Vemana University, Kadapa, AP - 516004
+                </span>
+              </span>
             </li>
             <li className="flex items-center gap-2">
               <Phone size={14} className="shrink-0 text-secondary" />
@@ -212,7 +223,7 @@ const Footer: React.FC = () => {
           </ul>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] sm:text-xs">
-            <span>© {year} Auren International School.</span>
+            <span>© {year} AUREN International School.</span>
 
             <ul className="flex flex-wrap items-center gap-x-3">
               {legalLinks.map((l) => (

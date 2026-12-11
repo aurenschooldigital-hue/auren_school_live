@@ -49,7 +49,7 @@ const FLOATING = [
 // const STATS = [
 //   { value: 8, pad: 2, suffix: "", label: "Curated Folios" },
 //   { value: 120, pad: 0, suffix: "+", label: "Archival Frames" },
-//   { value: 2025, pad: 0, suffix: "", label: "Termly Monograph" },
+//   { value: 2026, pad: 0, suffix: "", label: "Termly Monograph" },
 // ];
 
 const GalleryHero: React.FC = () => {
@@ -249,7 +249,7 @@ const GalleryHero: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:gap-16">
           {/* ---------- Left ---------- */}
           <div className="relative z-10">
@@ -257,7 +257,7 @@ const GalleryHero: React.FC = () => {
               data-eyebrow
               className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#7a5c14] sm:text-[11px]"
             >
-              Auren International School · Monograph
+              AUREN International School · Monograph
             </p>
 
             <h1 className="mt-4 font-heading font-semibold text-3xl leading-[1.05] sm:text-3xl xl:text-5xl md:text-4xl">

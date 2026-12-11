@@ -122,7 +122,7 @@ const CareersJoinCta: React.FC = () => {
         className="pointer-events-none absolute left-0 top-0 -z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/[0.09] blur-[110px]"
       />
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <p
             data-eyebrow
@@ -155,7 +155,7 @@ const CareersJoinCta: React.FC = () => {
             className="mt-5 max-w-xl text-base leading-[1.75] text-white/85 md:text-lg"
           >
             Bring your ideas, your experience and your passion for education.
-            Discover how you could contribute to the Auren community.
+            Discover how you could contribute to the AUREN community.
           </p>
 
           <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row">
@@ -196,7 +196,7 @@ const CareersJoinCta: React.FC = () => {
             data-note
             className="mt-8 max-w-xl text-[11px] leading-relaxed text-white/60"
           >
-            All appointments at Auren International School are subject to
+            All appointments at AUREN International School are subject to
             rigorous safeguarding, background verifications, and statutory
             compliance.
           </p>

@@ -280,7 +280,7 @@ const JobApplyForm: React.FC<{
       id="apply"
       className="relative scroll-mt-20 bg-[#f4f3ee]"
     >
-      <div className={`${CONTAINER} py-12 md:py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-card
           className="mx-auto max-w-[1264px] rounded-xl bg-white px-5 py-8 shadow-[0_4px_30px_-18px_rgba(10,33,72,0.35)] will-change-[clip-path] sm:px-8 sm:py-10 lg:px-12"
@@ -436,7 +436,7 @@ const JobApplyForm: React.FC<{
                     rows={6}
                     value={values.statement}
                     onChange={(e) => set("statement", e.target.value)}
-                    placeholder="Articulate your pedagogical philosophy, how you kindle student agency, and what draws your scholarship toward Auren’s sanctuary campus..."
+                    placeholder="Articulate your pedagogical philosophy, how you kindle student agency, and what draws your scholarship toward AUREN’s sanctuary campus..."
                     className={`${INPUT} resize-none leading-relaxed`}
                   />
                 </Field>
@@ -535,7 +535,7 @@ const JobApplyForm: React.FC<{
                     />
                     <span className="max-w-3xl">
                       I consent to the confidential review and secure processing
-                      of my submitted application materials by Auren
+                      of my submitted application materials by AUREN
                       International School for faculty recruitment purposes,
                       governed by the institutional safeguarding and privacy
                       protocols.

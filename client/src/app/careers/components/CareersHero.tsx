@@ -73,11 +73,7 @@ const CareersHero: React.FC = () => {
             },
             "-=1.1",
           )
-          .from(
-            "[data-frame]",
-            { y: 70, opacity: 0, duration: 1.4 },
-            0.5,
-          )
+          .from("[data-frame]", { y: 70, opacity: 0, duration: 1.4 }, 0.5)
           .fromTo(
             "[data-clip]",
             { clipPath: "polygon(0 0, 100% 0, 100% 0, 0 0)" },
@@ -110,22 +106,6 @@ const CareersHero: React.FC = () => {
           yoyo: true,
           repeat: -1,
         });
-
-        /* parallax scrub */
-        gsap.fromTo(
-          "[data-img]",
-          { yPercent: -6 },
-          {
-            yPercent: 6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "[data-clip]",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.2,
-            },
-          },
-        );
       });
 
       return () => mm.revert();
@@ -144,7 +124,7 @@ const CareersHero: React.FC = () => {
     gsap.to(el, {
       rotationY: x * 4,
       rotationX: -y * 4,
-      scale: 1.008,
+      scale: 1,
       duration: 0.7,
       ease: "power2.out",
       transformPerspective: 1600,
@@ -169,7 +149,7 @@ const CareersHero: React.FC = () => {
         <div data-topbar className="relative">
           <div className="flex flex-col gap-1.5 pb-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a5c14]">
-              Careers at Auren · Faculty &amp; Professional Appointments
+              Careers at AUREN · Faculty &amp; Professional Appointments
             </p>
             <p className="flex flex-wrap items-center gap-x-3 text-[10px] font-medium uppercase tracking-[0.12em] text-heading-dark/70">
               <span>Kadapa Sanctuary, AP</span>
@@ -203,7 +183,7 @@ const CareersHero: React.FC = () => {
               data-fade
               className="mt-6 max-w-xl text-base leading-[1.8] text-heading-dark/80"
             >
-              At Auren, education is shaped by the people who inspire curiosity,
+              At AUREN, education is shaped by the people who inspire curiosity,
               encourage confidence and help young minds discover what they can
               become. Explore the opportunity to be part of a meaningful
               journey.
@@ -249,25 +229,24 @@ const CareersHero: React.FC = () => {
             ref={tiltRef}
             className="relative overflow-hidden rounded-md shadow-[0_30px_70px_-30px_rgba(10,33,72,0.45)] will-change-transform"
           >
+            {/* 2560 x 1440 = 16:9, so no crop on any device */}
             <div
               data-clip
-              className="relative aspect-[4/5] w-full overflow-hidden will-change-[clip-path] sm:aspect-[16/11] md:aspect-[16/9] lg:aspect-[2.2/1]"
+              className="relative aspect-[16/9] w-full overflow-hidden will-change-[clip-path]"
             >
-              <div
-                data-img
-                className="absolute inset-x-0 -top-[10%] h-[120%] will-change-transform"
-              >
+              <div data-img className="absolute inset-0 will-change-transform">
                 <Image
                   src={Hero}
                   alt="Teacher and students in discussion around a globe in a warm, book-lined classroom"
                   fill
                   priority
                   sizes="(min-width:1536px) 1600px, (min-width:1280px) 1280px, 100vw"
-                  className="object-cover"
+                  className="object-cover object-center"
                 />
               </div>
 
-              <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-primary/90 via-primary/40 to-transparent" />
+              {/* gradient only where the caption overlays the image */}
+              <div className="absolute inset-x-0 bottom-0 hidden h-[60%] bg-gradient-to-t from-primary/90 via-primary/40 to-transparent sm:block" />
 
               <div
                 data-sparkle
@@ -276,9 +255,10 @@ const CareersHero: React.FC = () => {
                 <Sparkle size={34} strokeWidth={1.2} />
               </div>
 
+              {/* caption on image: tablet and desktop */}
               <div
                 data-caption
-                className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] border-l-2 border-secondary bg-heading-dark/95 px-4 py-3.5 text-white backdrop-blur-sm sm:bottom-6 sm:left-6 sm:max-w-sm sm:px-5 lg:bottom-8 lg:left-8 lg:max-w-[420px]"
+                className="absolute bottom-6 left-6 hidden max-w-sm border-l-2 border-secondary bg-heading-dark/95 px-5 py-3.5 text-white backdrop-blur-sm sm:block lg:bottom-8 lg:left-8 lg:max-w-[420px]"
               >
                 <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-secondary">
                   Pedagogical Fellowship
@@ -293,7 +273,17 @@ const CareersHero: React.FC = () => {
                 className="absolute bottom-4 right-4 hidden max-w-[260px] text-right text-[10px] leading-snug text-white/75 md:block lg:bottom-6 lg:right-8"
               >
                 • Representative educational photography reflects the
-                pedagogical ethos of Auren International School.
+                educational philosophy of AUREN International School.
+              </p>
+            </div>
+
+            {/* caption below image: mobile only, so it never covers the photo */}
+            <div className="border-l-2 border-secondary bg-heading-dark px-4 py-3.5 text-white sm:hidden">
+              <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-secondary">
+                Pedagogical Fellowship
+              </p>
+              <p className="mt-1.5 font-heading text-base font-medium leading-snug">
+                Where scholarly rigor meets compassionate mentorship.
               </p>
             </div>
           </div>

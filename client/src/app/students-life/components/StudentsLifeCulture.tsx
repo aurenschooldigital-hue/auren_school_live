@@ -216,7 +216,7 @@ const StudentsLifeCulture: React.FC = () => {
       id="culture"
       className="relative scroll-mt-20 overflow-hidden bg-[#f8f8f6]"
     >
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-card
           className="rounded-[28px] bg-white p-5 shadow-[0_30px_70px_-45px_rgba(10,33,72,0.45)] sm:p-8 lg:p-12 xl:px-14 xl:py-16"
@@ -250,7 +250,7 @@ const StudentsLifeCulture: React.FC = () => {
                 data-fade
                 className="mt-5 max-w-2xl text-[14.5px] leading-[1.85] text-heading-dark/70"
               >
-                Auren&apos;s educational vision recognises that children grow
+                AUREN&apos;s educational vision recognises that children grow
                 within communities shaped by culture, relationships and shared
                 values. Respecting local traditions while encouraging wider
                 perspectives helps learners understand where they belong and how
@@ -298,7 +298,7 @@ const StudentsLifeCulture: React.FC = () => {
                 </div>
               </div>
 
-              <div
+              {/* <div
                 data-caption
                 className="mt-4 flex items-center justify-between gap-3 rounded-[4px] bg-[#ecebe5] px-4 py-3 text-[10px] font-medium uppercase tracking-[0.06em] text-heading-dark/70"
               >
@@ -306,7 +306,7 @@ const StudentsLifeCulture: React.FC = () => {
                 <span className="font-bold text-[#7a5c14]">
                   Illustrative Image
                 </span>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

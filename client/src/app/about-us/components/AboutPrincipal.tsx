@@ -18,7 +18,7 @@ const HEADING = "Nurturing Minds to Wonder, Daring Hearts to Care.";
 
 /* TODO: replace with the approved letter */
 const PARAS = [
-  "When we founded AUREN International School in the serene landscape of Kopparthy, we asked ourselves what a school in this decade must truly provide. The world is saturated with information; data flows instantly into the palms of our children. Therefore, instruction alone is no longer an educational distinction.",
+  "When we founded AUREN International School in the serene landscape of Putampalli, we asked ourselves what a school in this decade must truly provide. The world is saturated with information; data flows instantly into the palms of our children. Therefore, instruction alone is no longer an educational distinction.",
   "Our sacred duty is to awaken within every learner the courage to ask original questions, the discipline to verify truth through rigorous experiment, and the empathy to recognize their interdependence with others. Here, education is not a frenzied race toward a uniform finish line; it is a bespoke expedition of self-discovery.",
   "Whether your child is drawn to mathematical proof, classical music, sustainable agriculture, or artificial intelligence, they will find teachers who listen intently and mentors who guide them with genuine devotion. We warmly welcome your family to walk this transformative journey alongside us.",
 ];
@@ -109,7 +109,7 @@ const AboutPrincipal: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-section">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap>
           <p
             data-eyebrow

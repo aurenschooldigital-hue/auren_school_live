@@ -286,7 +286,7 @@ const AdmissionsJourney: React.FC = () => {
       id="journey"
       className="relative scroll-mt-20 overflow-hidden bg-white"
     >
-      <div className={`${CONTAINER} pt-8 pb-16`}>
+      <div className={`${CONTAINER} pt-10 pb-20`}>
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14 xl:gap-20">
           {/* ---------- Left ---------- */}
           <div data-left>
@@ -309,7 +309,7 @@ const AdmissionsJourney: React.FC = () => {
               <span className="block">
                 <SplitWords text="A Thoughtful First Step." />
               </span>
-              <span className="block italic text-[#7a5c14]">
+              <span className="italic text-secondary">
                 <SplitWords text="A World of Possibilities." />
               </span>
             </h2>
@@ -319,7 +319,7 @@ const AdmissionsJourney: React.FC = () => {
               className="mt-6 max-w-sm text-[15px] leading-[1.8] text-heading-dark/80"
             >
               Choosing a school is an important family decision. Our admissions
-              journey is designed to help you understand Auren, explore the
+              journey is designed to help you understand AUREN, explore the
               learning experience, and find the right next step for your child.
             </p>
 
@@ -360,7 +360,7 @@ const AdmissionsJourney: React.FC = () => {
                         &ldquo;Known individually, trusted to think.&rdquo;
                       </p>
                       <p className="mt-1 text-[9px] uppercase tracking-[0.08em] text-white/85">
-                        Auren Admissions Advisory · Kadapa Campus
+                        AUREN Admissions Advisory · Kadapa Campus
                       </p>
                     </div>
                   </div>

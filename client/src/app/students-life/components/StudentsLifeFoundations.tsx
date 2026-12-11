@@ -52,7 +52,7 @@ const STRANDS: Strand[] = [
     no: "Strand 01",
     title: "Inquiry & Intellectual Curiosity.",
     paragraphs: [
-      "Auren's learning philosophy values curiosity as the starting point of understanding. Children should be encouraged to ask questions, investigate ideas, connect concepts and develop the confidence to think independently.",
+      "AUREN's learning philosophy values curiosity as the starting point of understanding. Children should be encouraged to ask questions, investigate ideas, connect concepts and develop the confidence to think independently.",
       "Technology can expand what children explore, but curiosity, independent thinking and responsible judgement must guide how it is used. The vision brings human intelligence and Artificial Intelligence together thoughtfully.",
       "From asking the first question to developing an independent perspective, curiosity makes learning meaningful.",
     ],
@@ -66,7 +66,7 @@ const STRANDS: Strand[] = [
     float: {
       kind: "quote",
       text: "“Here, curiosity is treated not as a distraction, but as the primary engine of intellect.”",
-      by: "— The Auren Philosophy",
+      by: "— The AUREN Philosophy",
     },
     reverse: false,
   },
@@ -285,7 +285,7 @@ const StudentsLifeFoundations: React.FC = () => {
 
   return (
     <section ref={root} id="foundations" className="relative scroll-mt-20 bg-[#f4f3ee]">
-      <div className={`${CONTAINER} py-12 lg:py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         {/* Header */}
         <div
           data-head-wrap

@@ -215,7 +215,7 @@
 //       id="careers-talent"
 //       className="relative scroll-mt-20 bg-section"
 //     >
-//       <div className={`${CONTAINER} py-16`}>
+//       <div className={`${CONTAINER} py-20`}>
 //         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12 xl:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] xl:gap-16">
 //           {/* ===== Left ===== */}
 //           <div className="lg:sticky lg:top-28">
@@ -243,7 +243,7 @@
 //               data-fade
 //               className="mt-5 max-w-md text-base leading-[1.75] text-heading-dark/80 md:text-lg"
 //             >
-//               Interested in contributing to the Auren learning community? Share
+//               Interested in contributing to the AUREN learning community? Share
 //               a little about yourself, your educational philosophy, and your
 //               professional background.
 //             </p>
@@ -269,7 +269,7 @@
 //                   Equal Academic Opportunity
 //                 </h3>
 //                 <p className="mt-1 text-xs leading-[1.7] text-heading-dark/75">
-//                   Auren International School is dedicated to fostering an
+//                   AUREN International School is dedicated to fostering an
 //                   intellectually vibrant faculty embracing diverse perspectives
 //                   and scholarly traditions.
 //                 </p>
@@ -283,10 +283,10 @@
 //                   appointments:
 //                 </p>
 //                 <a
-//                   href="mailto:careers@auren.edu.in"
+//                   href="mailto:sreemedhafoundation@gmail.com"
 //                   className="mt-0.5 inline-block text-xs font-semibold text-heading-dark transition-colors hover:text-[#7a5c14]"
 //                 >
-//                   careers@auren.edu.in
+//                   sreemedhafoundation@gmail.com
 //                 </a>
 //               </div>
 //             </div>
@@ -423,7 +423,7 @@
 //                     rows={5}
 //                     value={values.statement}
 //                     onChange={(e) => set("statement", e.target.value)}
-//                     placeholder="Share a brief overview of your teaching or leadership philosophy, curricular specializations, and what draws you to Auren..."
+//                     placeholder="Share a brief overview of your teaching or leadership philosophy, curricular specializations, and what draws you to AUREN..."
 //                     className={`${INPUT} resize-none`}
 //                   />
 //                 </Field>
@@ -514,7 +514,7 @@
 //                     />
 //                     <span className="max-w-xl">
 //                       I consent to the confidential review and secure storage of
-//                       my submitted application materials by Auren International
+//                       my submitted application materials by AUREN International
 //                       School for prospective appointments in accordance with
 //                       statutory privacy codes.
 //                     </span>

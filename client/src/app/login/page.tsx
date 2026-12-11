@@ -19,7 +19,7 @@ import Banner from "@/assets/HomeImages/Login.webp"
 const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
-const ACADEMIC_TERM = "Academic Year 2025–2026 • Term II";
+const ACADEMIC_TERM = "Academic Year 2026–2027 • Term II";
 const HELPDESK = "sreemedhafoundation@gmail.com";
 
 type Role = "student" | "parent" | "faculty" | "staff";
@@ -242,7 +242,7 @@ const LoginPage = () => {
                     onClick={() => setShowPw((s) => !s)}
                     aria-label={showPw ? "Hide password" : "Show password"}
                     aria-pressed={showPw}
-                    className="absolute right-3 p-1 text-heading-dark/70 hover:text-heading-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary"
+                    className="absolute right-3 p-1 text-heading-dark/70 hover:text-heading-dark focus-visible:outline focus-visible:outline-secondary"
                   >
                     {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -281,7 +281,7 @@ const LoginPage = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 bg-heading-dark px-6 py-4 text-[13px] font-semibold text-white transition-colors hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:opacity-70"
+                className="flex w-full items-center justify-center gap-2 bg-heading-dark px-6 py-4 text-[13px] font-semibold text-white transition-colors hover:bg-primary focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:opacity-70"
               >
                 {loading ? "Signing in…" : `Sign In to ${cfg.name} Portal`}
                 {!loading && <ArrowRight size={14} />}
@@ -325,9 +325,9 @@ const LoginPage = () => {
             <span className="absolute left-3 top-3 flex items-center gap-2 bg-white px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.1em] text-heading-dark">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-secondary"
+                className="size-1.5 rounded-full bg-secondary"
               />
-              EMC Kopparthy Academic Campus
+              Putampalli Academic Campus • Kadapa
             </span>
             <span className="absolute right-3 top-3 flex items-center gap-2 bg-heading-dark px-3 py-1.5 text-[10px] font-semibold text-white">
               <GraduationCap size={12} aria-hidden="true" />
@@ -344,7 +344,7 @@ const LoginPage = () => {
               </blockquote>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px]">
                 <span className="font-semibold uppercase tracking-[0.1em] text-heading-dark">
-                  Auren Academic Covenant
+                  AUREN Academic Covenant
                 </span>
                 <span className="text-heading-dark/70">
                   Interdisciplinary Studio Curriculum
@@ -370,8 +370,11 @@ const LoginPage = () => {
               Directory Authentication v4.8
             </li>
           </ul>
-          <p className="font-semibold uppercase tracking-[0.1em] text-secondary">
+          {/* <p className="font-semibold uppercase tracking-[0.1em] text-secondary">
             Session Region: AP-South (Hyderabad Primary)
+          </p> */}
+          <p className="font-semibold uppercase tracking-[0.1em] text-secondary">
+            Campus: Putampalli, Kadapa (AP)
           </p>
         </div>
       </div>

@@ -9,6 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { SplitWords } from "@/components/ui/SplitText";
 import cloudinary from "@/assets/cloudinary";
+
 const ExperienceImg = cloudinary.aboutUs.pillarOne;
 const LearnerImg = cloudinary.aboutUs.pillarTwo;
 
@@ -29,7 +30,7 @@ const LinkLabel: React.FC<{ href: string; label: string }> = ({
 }) => (
   <Link
     href={href}
-    className="group/link relative mt-7 inline-flex w-fit items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-heading-dark transition-colors hover:text-secondary"
+    className="group/link relative mt-5 inline-flex w-fit items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-heading-dark transition-colors hover:text-secondary xl:mt-7"
   >
     <span className="relative">
       {label}
@@ -51,36 +52,36 @@ const AboutLearnability: React.FC = () => {
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const head = gsap.timeline({
-          defaults: { ease: "power4.out" },
+          defaults: { ease: "power3.out" },
           scrollTrigger: { trigger: "[data-head-wrap]", start: "top 85%" },
         });
         head
-          .from("[data-eyebrow]", { y: 14, opacity: 0, duration: 1 })
+          .from("[data-eyebrow]", { y: 14, opacity: 0, duration: 0.9 })
           .from(
             "[data-word]",
-            { yPercent: 120, rotateZ: 3, duration: 1.2, stagger: 0.06 },
+            { yPercent: 110, opacity: 0, duration: 0.95, stagger: 0.05 },
             0.1,
           )
-          .from("[data-fade]", { y: 24, opacity: 0, duration: 1.1 }, "-=0.9")
+          .from("[data-fade]", { y: 20, opacity: 0, duration: 0.9 }, "-=0.7")
           .from(
             "[data-rule]",
             {
               scaleX: 0,
               transformOrigin: "left center",
-              duration: 1.6,
+              duration: 1.2,
               ease: "expo.inOut",
             },
-            0.3,
+            0.2,
           );
 
         gsap.fromTo(
           "[data-card]",
-          { clipPath: "inset(100% 0 0 0)", y: 40 },
+          { clipPath: "inset(100% 0 0 0)", y: 32 },
           {
             clipPath: "inset(0% 0 0 0)",
             y: 0,
-            duration: 1.3,
-            stagger: { each: 0.14, grid: [2, 2], from: "start" },
+            duration: 1.1,
+            stagger: { each: 0.12, grid: [2, 2], from: "start" },
             ease: "expo.out",
             clearProps: "clipPath,transform",
             scrollTrigger: { trigger: "[data-grid]", start: "top 85%" },
@@ -88,25 +89,13 @@ const AboutLearnability: React.FC = () => {
         );
 
         gsap.from("[data-inner]", {
-          y: 18,
+          y: 16,
           opacity: 0,
-          duration: 1,
-          stagger: 0.08,
+          duration: 0.85,
+          stagger: 0.06,
           ease: "power3.out",
           scrollTrigger: { trigger: "[data-grid]", start: "top 78%" },
         });
-
-        gsap.fromTo(
-          "[data-img]",
-          { scale: 1.25 },
-          {
-            scale: 1,
-            duration: 2,
-            stagger: 0.2,
-            ease: "power4.out",
-            scrollTrigger: { trigger: "[data-grid]", start: "top 80%" },
-          },
-        );
       });
 
       return () => mm.revert();
@@ -116,7 +105,7 @@ const AboutLearnability: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-section">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         {/* Heading */}
         <div data-head-wrap className="relative pb-8">
           <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.6fr)]">
@@ -125,14 +114,16 @@ const AboutLearnability: React.FC = () => {
                 data-eyebrow
                 className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-secondary sm:text-[11px]"
               >
-                {/* <span aria-hidden="true" className="h-px w-6 bg-secondary sm:w-8" /> */}
-                Chapter 03 / Four Core Pillars
+                Chapter 02 / Four Core Pillars
               </p>
               <h2
                 aria-label="Where Learnability Matters."
                 className="mt-3 font-heading text-3xl sm:text-3xl font-normal leading-[1.15] text-heading-dark md:text-4xl lg:text-5xl"
               >
-                <SplitWords text="Where Learnability Matters." />
+                <SplitWords text="Where Learnability " />
+                <span className="text-secondary">
+                  <SplitWords text="Matters." />
+                </span>
               </h2>
             </div>
             <p
@@ -150,10 +141,7 @@ const AboutLearnability: React.FC = () => {
           />
         </div>
 
-        <div
-          data-grid
-          className="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8"
-        >
+        <div data-grid className="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
           {/* Pillar I */}
           <article data-card className={`${CARD} flex flex-col justify-center`}>
             <span className="absolute left-0 top-0 h-[2px] w-0 bg-secondary transition-all duration-700 ease-out group-hover:w-full" />
@@ -163,7 +151,7 @@ const AboutLearnability: React.FC = () => {
               </p>
               <h3
                 data-inner
-                className="mt-4 font-heading text-3xl font-semibold text-heading-dark"
+                className="mt-4 font-heading text-2xl xl:text-3xl font-semibold text-heading-dark"
               >
                 Think Beyond Knowing
               </h3>
@@ -191,21 +179,21 @@ const AboutLearnability: React.FC = () => {
             </div>
           </article>
 
-          {/* Pillar II */}
+          {/* Pillar II — 1600x2000 (4:5 portrait) */}
           <article data-card className={`${CARD} grid sm:grid-cols-2`}>
-            <div className="flex flex-col justify-center p-6 sm:p-7 xl:p-8">
+            <div className="flex flex-col justify-center p-5 sm:p-6 xl:p-8">
               <p data-inner className={EYEBROW}>
                 Pillar II · Tangible Reality
               </p>
               <h3
                 data-inner
-                className="mt-4 font-heading text-3xl font-semibold leading-snug text-heading-dark"
+                className="mt-3 font-heading text-2xl xl:text-3xl font-semibold leading-snug text-heading-dark"
               >
                 Learn Through Experience
               </h3>
               <p
                 data-inner
-                className="mt-3 text-[13px] leading-[1.75] text-heading-dark/75"
+                className="mt-3 text-[13px] leading-[1.7] text-heading-dark/75"
               >
                 Connect learning with exploration, collaboration, discovery and
                 meaningful experiences. Through activity-based, inquiry-led and
@@ -213,51 +201,50 @@ const AboutLearnability: React.FC = () => {
                 classroom knowledge with the world around them.
               </p>
               <div data-inner>
-                <LinkLabel
-                  href="#"
-                  label="Experiential Immersion"
-                />
+                <LinkLabel href="#" label="Experiential Immersion" />
               </div>
             </div>
-            <div className="relative order-first min-h-[240px] overflow-hidden sm:order-none sm:min-h-full">
-              <div data-img className="absolute inset-0 will-change-transform">
+            <div className="relative order-first aspect-[4/5] w-full overflow-hidden sm:order-none sm:h-full">
+              <div data-img className="absolute inset-0">
                 <Image
                   src={ExperienceImg}
                   alt="Students studying leaves and soil samples together in a sunlit school garden"
                   fill
-                  sizes="(min-width:1280px) 340px, (min-width:640px) 25vw, 100vw"
-                  className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
+                  unoptimized
+                  sizes="(min-width:1280px) 340px, (min-width:640px) 45vw, 100vw"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
             </div>
           </article>
 
-          {/* Pillar III */}
+          {/* Pillar III — 1600x2000 (4:5 portrait) */}
           <article data-card className={`${CARD} grid sm:grid-cols-2`}>
-            <div className="relative min-h-[240px] overflow-hidden sm:min-h-full">
-              <div data-img className="absolute inset-0 will-change-transform">
+            <div className="relative aspect-[4/5] w-full overflow-hidden sm:h-full">
+              <div data-img className="absolute inset-0">
                 <Image
                   src={LearnerImg}
                   alt="A student playing the violin by a window in a music room"
                   fill
-                  sizes="(min-width:1280px) 340px, (min-width:640px) 25vw, 100vw"
-                  className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
+                  unoptimized
+                  sizes="(min-width:1280px) 340px, (min-width:640px) 45vw, 100vw"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
             </div>
-            <div className="flex flex-col justify-center p-6 sm:p-7 xl:p-8">
+            <div className="flex flex-col justify-center p-5 sm:p-6 xl:p-8">
               <p data-inner className={EYEBROW}>
                 Pillar III · Individual Dignity
               </p>
               <h3
                 data-inner
-                className="mt-4 font-heading text-3xl font-semibold leading-snug text-heading-dark"
+                className="mt-3 font-heading text-2xl xl:text-3xl font-semibold leading-snug text-heading-dark"
               >
                 Recognise Every Learner
               </h3>
               <p
                 data-inner
-                className="mt-3 text-[13px] leading-[1.75] text-heading-dark/75"
+                className="mt-3 text-[13px] leading-[1.7] text-heading-dark/75"
               >
                 Every child has a unique identity, ability, interest and
                 learning pace. We aspire to create an inclusive learning
@@ -267,6 +254,7 @@ const AboutLearnability: React.FC = () => {
               </p>
               <div data-inner>
                 <LinkLabel href="#" label="Learner Agency" />
+                {/* <span>Learner Agency</span> */}
               </div>
             </div>
           </article>
@@ -283,7 +271,7 @@ const AboutLearnability: React.FC = () => {
               </p>
               <h3
                 data-inner
-                className="mt-4 font-heading text-3xl font-semibold"
+                className="mt-4 font-heading text-2xl xl:text-3xl font-semibold"
               >
                 Prepare for What Comes Next
               </h3>
@@ -305,7 +293,7 @@ const AboutLearnability: React.FC = () => {
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-secondary/90">
                   Resilience, emotional well-being, ethical discernment and the
-                  confidence to navigate changing realities.
+                  confidence to navigate changing through realities.
                 </p>
               </div>
             </div>

@@ -185,7 +185,7 @@ const BeyondPerformingArts: React.FC = () => {
       id="performing-arts"
       className="relative scroll-mt-20 bg-section"
     >
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-top
           className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16"

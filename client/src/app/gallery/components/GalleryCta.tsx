@@ -124,7 +124,7 @@ const GalleryCta: React.FC = () => {
       />
       <div className="absolute inset-x-0 top-0 h-px bg-white/10" />
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <span
             data-badge
@@ -173,16 +173,16 @@ const GalleryCta: React.FC = () => {
           <div className="mt-10 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
             <div data-btn className="w-full sm:w-auto">
               <Link
-                data-magnet
+                // data-magnet
                 href="/enquiry"
                 className="inline-flex w-full items-center justify-center bg-secondary px-8 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-primary transition-colors duration-300 hover:bg-white sm:w-auto"
               >
-                Discover Auren
+                Discover AUREN
               </Link>
             </div>
             <div data-btn className="w-full sm:w-auto">
               <Link
-                data-magnet
+                // data-magnet
                 href="/admissions"
                 className="inline-flex w-full items-center justify-center border border-white px-8 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:bg-white hover:text-primary sm:w-auto"
               >

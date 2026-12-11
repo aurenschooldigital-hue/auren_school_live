@@ -29,7 +29,7 @@ const CARD =
   "group relative flex flex-col overflow-hidden border border-secondary/40 bg-white p-6 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-secondary hover:shadow-[0_30px_50px_-30px_rgba(10,33,72,0.4)]";
 
 const ACTION =
-  "mt-auto flex w-full items-center justify-center gap-2 bg-section px-4 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-heading-dark transition-colors duration-300 hover:bg-heading-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary";
+  "mt-auto flex w-full items-center justify-center gap-2 bg-section px-4 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-heading-dark transition-colors duration-300 hover:bg-heading-dark hover:text-white focus-visible:outline-2 focus-visible:outline-secondary";
 
 const LABEL =
   "text-[11px] font-semibold uppercase tracking-[0.14em] text-secondary";
@@ -46,25 +46,25 @@ const ContactChannels: React.FC = () => {
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const head = gsap.timeline({
-          defaults: { ease: "power4.out" },
+          defaults: { ease: "power3.out" },
           scrollTrigger: { trigger: "[data-head-wrap]", start: "top 85%" },
         });
         head
-          .from("[data-eyebrow]", { y: 14, opacity: 0, duration: 1 })
+          .from("[data-eyebrow]", { y: 14, opacity: 0, duration: 0.9 })
           .from(
             "[data-word]",
-            { yPercent: 120, rotateZ: 3, duration: 1.2, stagger: 0.06 },
+            { yPercent: 110, opacity: 0, duration: 0.95, stagger: 0.05 },
             0.1,
           )
-          .from("[data-fade]", { y: 24, opacity: 0, duration: 1.1 }, "-=0.9");
+          .from("[data-fade]", { y: 20, opacity: 0, duration: 0.9 }, "-=0.7");
 
         gsap.fromTo(
           "[data-card]",
-          { clipPath: "inset(100% 0 0 0)", y: 40 },
+          { clipPath: "inset(100% 0 0 0)", y: 32 },
           {
             clipPath: "inset(0% 0 0 0)",
             y: 0,
-            duration: 1.3,
+            duration: 1.1,
             stagger: 0.12,
             ease: "expo.out",
             clearProps: "clipPath,transform",
@@ -75,7 +75,7 @@ const ContactChannels: React.FC = () => {
         gsap.from("[data-inner]", {
           y: 16,
           opacity: 0,
-          duration: 0.9,
+          duration: 0.85,
           stagger: 0.04,
           ease: "power3.out",
           scrollTrigger: { trigger: "[data-grid]", start: "top 78%" },
@@ -106,13 +106,12 @@ const ContactChannels: React.FC = () => {
 
   return (
     <section ref={root} id="connect" className="relative scroll-mt-20 bg-white">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div data-head-wrap className="relative">
           <p
             data-eyebrow
             className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-secondary sm:text-[11px]"
           >
-            {/* <span aria-hidden="true" className="h-px w-6 bg-secondary sm:w-8" /> */}
             Direct Channels
           </p>
           <h2
@@ -125,9 +124,8 @@ const ContactChannels: React.FC = () => {
             data-fade
             className="mt-4 max-w-2xl text-[15px] leading-[1.8] text-heading-dark/75"
           >
-            We welcome your questions and enquiries. Reach out to our dedicated
-            campus and admissions secretariats through any of the channels
-            below.
+            We welcome your questions and enquiries. Reach out to our admissions
+            and campus support team through any of the channels below.
           </p>
           <a
             data-fade
@@ -149,8 +147,7 @@ const ContactChannels: React.FC = () => {
             <span className="absolute left-0 top-0 h-[2px] w-0 bg-secondary transition-all duration-700 ease-out group-hover:w-full" />
             <span
               data-inner
-              className="flex items-center justify-center bg-section"
-              style={{ height: 52, width: 52 }}
+              className="flex size-[52px] items-center justify-center bg-section"
             >
               <Building2 size={20} className="text-heading-dark" />
             </span>
@@ -159,7 +156,7 @@ const ContactChannels: React.FC = () => {
             </p>
             <address
               data-inner
-              className="mt-3 mb-6 max-w-[220px] text-[15px] not-italic leading-[1.7] text-heading-dark"
+              className="mt-3 mb-6 text-[14px] not-italic leading-[1.7] text-heading-dark"
             >
               {ADDRESS}
             </address>
@@ -181,16 +178,15 @@ const ContactChannels: React.FC = () => {
             <span className="absolute left-0 top-0 h-[2px] w-0 bg-secondary transition-all duration-700 ease-out group-hover:w-full" />
             <span
               data-inner
-              className="flex items-center justify-center bg-section"
-              style={{ height: 52, width: 52 }}
+              className="flex size-[52px] items-center justify-center bg-section"
             >
               <Phone size={20} className="text-heading-dark" />
             </span>
             <p data-inner className={`mt-8 ${LABEL}`}>
-              Telephone Lines
+              Phone Helpline
             </p>
             <div data-inner className="mt-3">
-              <p className={SUB}>General Campus Desk</p>
+              <p className={SUB}>Admissions &amp; Campus Desk</p>
               <a
                 href="tel:+919738779999"
                 className="mt-1 block text-[15px] font-semibold text-heading-dark hover:text-secondary"
@@ -198,18 +194,16 @@ const ContactChannels: React.FC = () => {
                 +91 97387 79999
               </a>
             </div>
-            <div data-inner className="mt-4 mb-6">
-              <p className={SUB}>Admissions Office</p>
-              <a
-                href="tel:+919738779999"
-                className="mt-1 block text-[15px] font-semibold text-heading-dark hover:text-secondary"
-              >
-                +91 97387 79999
-              </a>
-            </div>
+            <p
+              data-inner
+              className="mt-4 mb-6 text-xs leading-relaxed text-heading-dark/65"
+            >
+              Speak directly with our admissions team for cohort details and
+              campus visits.
+            </p>
             <a data-inner href="tel:+919738779999" className={ACTION}>
               <PhoneCall size={13} />
-              Dial campus
+              Call Campus
             </a>
           </article>
 
@@ -218,16 +212,15 @@ const ContactChannels: React.FC = () => {
             <span className="absolute left-0 top-0 h-[2px] w-0 bg-secondary transition-all duration-700 ease-out group-hover:w-full" />
             <span
               data-inner
-              className="flex items-center justify-center bg-section"
-              style={{ height: 52, width: 52 }}
+              className="flex size-[52px] items-center justify-center bg-section"
             >
               <Mail size={20} className="text-heading-dark" />
             </span>
             <p data-inner className={`mt-8 ${LABEL}`}>
-              Electronic Despatches
+              Official Email
             </p>
             <div data-inner className="mt-3">
-              <p className={SUB}>Admissions Inquiries</p>
+              <p className={SUB}>Admissions &amp; General Inquiries</p>
               <a
                 href="mailto:sreemedhafoundation@gmail.com"
                 className="mt-1 block break-all text-[14px] font-semibold text-heading-dark hover:text-secondary"
@@ -235,22 +228,19 @@ const ContactChannels: React.FC = () => {
                 sreemedhafoundation@gmail.com
               </a>
             </div>
-            <div data-inner className="mt-4 mb-6">
-              <p className={SUB}>Campus Secretariat</p>
-              <a
-                href="mailto:sreemedhafoundation@gmail.com"
-                className="mt-1 block break-all text-[14px] font-semibold text-heading-dark hover:text-secondary"
-              >
-                sreemedhafoundation@gmail.com
-              </a>
-            </div>
+            <p
+              data-inner
+              className="mt-4 mb-6 text-xs leading-relaxed text-heading-dark/65"
+            >
+              Send us your questions anytime and our team will respond promptly.
+            </p>
             <a
               data-inner
               href="mailto:sreemedhafoundation@gmail.com"
               className={ACTION}
             >
               <Send size={13} />
-              Write email
+              Send Email
             </a>
           </article>
 
@@ -259,8 +249,7 @@ const ContactChannels: React.FC = () => {
             <span className="absolute left-0 top-0 h-[2px] w-0 bg-secondary transition-all duration-700 ease-out group-hover:w-full" />
             <span
               data-inner
-              className="flex items-center justify-center bg-section"
-              style={{ height: 52, width: 52 }}
+              className="flex size-[52px] items-center justify-center bg-section"
             >
               <Clock size={20} className="text-heading-dark" />
             </span>
@@ -270,11 +259,11 @@ const ContactChannels: React.FC = () => {
             <div data-inner className="mt-3">
               <p className={SUB}>Monday – Saturday</p>
               <p className="mt-1 text-[15px] font-semibold text-heading-dark">
-                08:30 – 16:30 IST
+                08:30 AM – 04:30 PM IST
               </p>
             </div>
             <div data-inner className="mt-4 mb-6">
-              <p className={SUB}>Sunday &amp; Holidays</p>
+              <p className={SUB}>Sunday &amp; Public Holidays</p>
               <p className="mt-1 text-[14px] text-heading-dark/75">
                 Prior Appointment Only
               </p>
@@ -285,9 +274,9 @@ const ContactChannels: React.FC = () => {
             >
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-heading-dark"
+                className="size-1.5 rounded-full bg-heading-dark"
               />
-              Academic term active
+              Admissions Open • AY 2027–28
             </p>
           </article>
         </div>

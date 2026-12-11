@@ -41,7 +41,7 @@ const STEPS: Step[] = [
   {
     no: "01",
     title: "Submit an Online Enquiry",
-    text: "Share your interest in Auren and tell us about your child.",
+    text: "Share your interest in AUREN and tell us about your child.",
     icon: Mail,
     place: "lg:col-start-1 lg:row-start-1",
     line: "arrow-right",
@@ -91,7 +91,7 @@ const STEPS: Step[] = [
   {
     no: "07",
     title: "Complete Enrolment",
-    text: "Complete the necessary enrolment formalities to begin your journey at Auren.",
+    text: "Complete the necessary enrolment formalities to begin your journey at AUREN.",
     icon: Flag,
     place: "lg:col-start-1 lg:row-start-2",
     line: "arrow-left",
@@ -230,7 +230,7 @@ const AdmissionsProcess: React.FC = () => {
       id="process"
       className="relative scroll-mt-20 overflow-hidden bg-white"
     >
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+      <div className={`${CONTAINER} pt-20 pb-10`}>
         {/* Header */}
         <div
           data-head
@@ -244,10 +244,10 @@ const AdmissionsProcess: React.FC = () => {
               The Admission Journey
             </p>
             <h2
-              aria-label="Your Journey to Auren"
+              aria-label="Your Journey to AUREN"
               className="mt-4 font-heading text-3xl sm:text-3xl font-semibold leading-[1.12] text-primary md:text-4xl lg:text-5xl"
             >
-              <SplitWords text="Your Journey to Auren" />
+              <SplitWords text="Your Journey to AUREN" />
             </h2>
             <p
               data-fade

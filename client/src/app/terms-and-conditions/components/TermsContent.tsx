@@ -345,10 +345,10 @@ const CLAUSES: Clause[] = [
                 Website
               </p>
               <a
-                href="https://auren.edu.in"
+                href="https://www.aureninternationalschool.com"
                 className="mt-0.5 inline-block text-[13px] text-heading-dark/75 transition-colors hover:text-secondary"
               >
-                https://auren.edu.in
+                www.aureninternationalschool.com
               </a>
             </div>
           </div>
@@ -538,7 +538,7 @@ const TermsContent: React.FC = () => {
 
   return (
     <section ref={root} className="relative">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="grid items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[290px_minmax(0,1fr)] xl:gap-10">
           {/* ===== Sidebar ===== */}
           <aside

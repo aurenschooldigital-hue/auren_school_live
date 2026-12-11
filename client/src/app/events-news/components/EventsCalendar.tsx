@@ -249,13 +249,15 @@ try {
     );
   }, [filter, loading]);
 
+    if (loading || error || events.length === 0) return null;
+
   return (
     <section
       ref={root}
       id="events-calendar"
       className="relative scroll-mt-20 bg-section"
     >
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         {/* Heading + filters */}
         <div
           data-head-wrap

@@ -410,7 +410,7 @@ const EnquiryForm: React.FC = () => {
       id="enquiry-form"
       className="relative scroll-mt-20 bg-white"
     >
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+      <div className={`${CONTAINER} pt-20 pb-5`}>
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-10">
           {/* ---------- Left ---------- */}
           <div className="space-y-5">
@@ -484,7 +484,7 @@ const EnquiryForm: React.FC = () => {
           {/* ---------- Form card ---------- */}
           <div
             data-form-card
-            className="relative overflow-hidden rounded-[4px] bg-white shadow-[0_30px_70px_-40px_rgba(10,33,72,0.5)] ring-1 ring-black/[0.04]"
+            className="relative overflow-hidden rounded-[4px] bg-white shadow-lg ring-1 ring-black/[0.04]"
           >
             <span
               data-topline
@@ -542,22 +542,32 @@ const EnquiryForm: React.FC = () => {
                         Parent &amp; Guardian Details
                       </GroupTitle>
                     </div>
-
-                    <div data-field>
-                      <Label htmlFor="enq-name" required>
-                        Full Name
-                      </Label>
-                      <input
-                        id="enq-name"
-                        type="text"
-                        autoComplete="name"
-                        value={values.name}
-                        onChange={set("name")}
-                        placeholder="e.g. Dr. Ananya Sharma"
-                        aria-invalid={!!errors.name}
-                        className={input}
-                      />
-                      <Err k="name" errors={errors} />
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div data-field>
+                        <Label htmlFor="enq-name" required>
+                          Full Name
+                        </Label>
+                        <input
+                          id="enq-name"
+                          type="text"
+                          autoComplete="name"
+                          value={values.name}
+                          onChange={set("name")}
+                          placeholder="e.g. Dr. Ananya Sharma"
+                          aria-invalid={!!errors.name}
+                          className={input}
+                        />
+                        <Err k="name" errors={errors} />
+                      </div>
+                      <div data-field>
+                        <Label htmlFor="enq-rel">Relationship to Student</Label>
+                        <Select
+                          id="enq-rel"
+                          value={values.relationship}
+                          onChange={set("relationship")}
+                          options={RELATIONSHIPS}
+                        />
+                      </div>
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-2">
@@ -614,16 +624,6 @@ const EnquiryForm: React.FC = () => {
                         </div>
                         <Err k="phone" errors={errors} />
                       </div>
-                    </div>
-
-                    <div data-field className="sm:max-w-[calc(50%-0.5rem)]">
-                      <Label htmlFor="enq-rel">Relationship to Student</Label>
-                      <Select
-                        id="enq-rel"
-                        value={values.relationship}
-                        onChange={set("relationship")}
-                        options={RELATIONSHIPS}
-                      />
                     </div>
                   </div>
 
@@ -745,7 +745,7 @@ const EnquiryForm: React.FC = () => {
                         className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#7a5c14]"
                       />
                       <span>
-                        I agree that Auren International School may use the
+                        I agree that AUREN International School may use the
                         information submitted here to respond to my
                         family&apos;s enquiry and provide institutional updates
                         in accordance with academic privacy standards.

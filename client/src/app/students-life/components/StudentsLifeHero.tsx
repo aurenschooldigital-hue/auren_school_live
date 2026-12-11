@@ -142,7 +142,7 @@ const StudentsLifeHero: React.FC = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-white">
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+      <div className={`${CONTAINER} pt-20 pb-10`}>
         <h1
           aria-label="Where Friendship, Belonging, and Purpose Flourish."
           className="max-w-4xl font-heading text-3xl sm:text-3xl font-normal leading-[1.12] text-heading-dark md:text-4xl lg:text-5xl xl:text-6xl"
@@ -185,9 +185,9 @@ const StudentsLifeHero: React.FC = () => {
               </div>
             </div>
 
-            <span className="absolute left-3 top-3 bg-heading-dark px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.16em] text-secondary sm:text-[9px]">
+            {/* <span className="absolute left-3 top-3 bg-heading-dark px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.16em] text-secondary sm:text-[9px]">
               Communal Amphitheatre · Morning Assembly · 14.47° N, 78.82° E
-            </span>
+            </span> */}
           </div>
 
           <ul className="grid grid-cols-2 gap-x-4 gap-y-5 bg-heading-dark px-5 py-5 sm:px-8 lg:absolute lg:inset-x-0 lg:bottom-0 lg:grid-cols-4 lg:bg-heading-dark/95">

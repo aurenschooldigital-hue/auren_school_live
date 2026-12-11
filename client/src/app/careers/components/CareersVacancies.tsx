@@ -218,14 +218,14 @@ const stages = useMemo(
       ),
     [jobs, stage, subject]
   );
-
   const visible = filtered.slice(0, count);
   const hasMore = filtered.length > count;
+  const hasJobs = jobs.length > 0;
 
   /* Scroll reveals */
   useGSAP(
     () => {
-      if (loading) return;
+      if (loading || !hasJobs) return;
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -273,7 +273,7 @@ const stages = useMemo(
 
       return () => mm.revert();
     },
-    { scope: root, dependencies: [loading] }
+    { scope: root, dependencies: [loading, hasJobs] }
   );
 
   /* Re-flow on filter / load more */
@@ -322,13 +322,16 @@ const stages = useMemo(
     setCount((c) => c + STEP);
   };
 
+  /* backend returned nothing (loading / error / no vacancies): hide the section */
+  if (!hasJobs) return null;
+
   return (
     <section
       ref={root}
       id="careers-vacancies"
       className="relative scroll-mt-20 bg-white"
-    >
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+    > 
+      <div className={`${CONTAINER} pt-20 pb-10`}>
         {/* Heading + filters */}
         <div
           data-head-wrap
@@ -345,14 +348,14 @@ const stages = useMemo(
               data-head
               className="mt-2 font-heading text-3xl font-semibold leading-[1.1] text-heading-dark md:text-4xl xl:text-5xl"
             >
-              Find Your Place at Auren.
+              Find Your Place at AUREN.
             </h2>
             <p
               data-head
               className="mt-3 text-sm leading-relaxed text-heading-dark/80 md:text-[15px]"
             >
               Explore opportunities to bring your experience, passion and
-              perspective to the Auren learning community.
+              perspective to the AUREN learning community.
             </p>
           </div>
 

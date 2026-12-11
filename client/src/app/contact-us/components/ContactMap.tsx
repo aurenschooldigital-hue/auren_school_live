@@ -3,7 +3,6 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import {
-  ArrowRight,
   Car,
   Check,
   Compass,
@@ -11,7 +10,6 @@ import {
   Lock,
   MapPin,
   Plane,
-  ShieldCheck,
   Train,
 } from "lucide-react";
 import gsap from "gsap";
@@ -19,7 +17,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import cloudinary from "@/assets/cloudinary";
 import { SplitWords } from "@/components/ui/SplitText";
-// import { useMagnetic } from "@/components/ui/useMagnetic";
+
 const Gateway = cloudinary.contactUs.groundOne;
 const Cloisters = cloudinary.contactUs.groundTwo;
 
@@ -30,28 +28,28 @@ const CONTAINER =
 
 const COORDS = "14°28'41.2\"N 78°43'43.3\"E";
 
-/* decimal form of the coordinates above */
+/* Decimal coordinates for Putampalli, Near Yogi Vemana University */
 const MAP_SRC =
   "https://www.google.com/maps?q=14.4780979,78.7286835&z=16&output=embed";
 
 const ARTERIES = [
   {
     icon: Plane,
-    name: "Kadapa Regional Airport (CDP)",
-    a: "18 km",
-    b: "~25 mins",
+    name: "Kadapa Airport (CDP)",
+    a: "~14 km",
+    b: "~20 mins",
   },
   {
     icon: Train,
     name: "Kadapa Junction Railway Station (HX)",
-    a: "14 km",
+    a: "~12 km",
     b: "~20 mins",
   },
   {
     icon: Car,
-    name: "Rayachoty & Pulivendula Arteries",
+    name: "Kadapa – Pulivendula Road",
     a: "Direct Access",
-    b: "NH 40 / State Express",
+    b: "Near Yogi Vemana University",
   },
 ];
 
@@ -70,7 +68,6 @@ const TILES = [
 
 const ContactMap: React.FC = () => {
   const root = useRef<HTMLElement>(null);
-  // const dossierRef = useMagnetic<HTMLAnchorElement>(0.15);
   const [copied, setCopied] = useState(false);
 
   useGSAP(
@@ -79,24 +76,24 @@ const ContactMap: React.FC = () => {
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const head = gsap.timeline({
-          defaults: { ease: "power4.out" },
+          defaults: { ease: "power3.out" },
           scrollTrigger: { trigger: "[data-head-wrap]", start: "top 85%" },
         });
         head
-          .from("[data-eyebrow]", { y: 14, opacity: 0, duration: 1 })
+          .from("[data-eyebrow]", { y: 14, opacity: 0, duration: 0.9 })
           .from(
             "[data-word]",
-            { yPercent: 120, rotateZ: 3, duration: 1.2, stagger: 0.05 },
+            { yPercent: 110, opacity: 0, duration: 0.95, stagger: 0.05 },
             0.1,
           );
 
         gsap.fromTo(
           "[data-card]",
-          { clipPath: "inset(100% 0 0 0)", y: 40 },
+          { clipPath: "inset(100% 0 0 0)", y: 32 },
           {
             clipPath: "inset(0% 0 0 0)",
             y: 0,
-            duration: 1.3,
+            duration: 1.1,
             stagger: 0.14,
             ease: "expo.out",
             clearProps: "clipPath,transform",
@@ -107,7 +104,7 @@ const ContactMap: React.FC = () => {
         gsap.from("[data-inner]", {
           y: 16,
           opacity: 0,
-          duration: 0.9,
+          duration: 0.85,
           stagger: 0.06,
           ease: "power3.out",
           scrollTrigger: { trigger: "[data-grid]", start: "top 78%" },
@@ -116,8 +113,8 @@ const ContactMap: React.FC = () => {
         gsap.from("[data-chip]", {
           y: 14,
           opacity: 0,
-          duration: 1,
-          stagger: 0.15,
+          duration: 0.9,
+          stagger: 0.12,
           ease: "power3.out",
           scrollTrigger: { trigger: "[data-map]", start: "top 75%" },
         });
@@ -127,20 +124,9 @@ const ContactMap: React.FC = () => {
           { clipPath: "inset(0 100% 0 0)" },
           {
             clipPath: "inset(0 0% 0 0)",
-            duration: 1.5,
-            stagger: 0.18,
+            duration: 1.2,
+            stagger: 0.16,
             ease: "expo.inOut",
-            scrollTrigger: { trigger: "[data-tiles]", start: "top 88%" },
-          },
-        );
-        gsap.fromTo(
-          "[data-tile-img]",
-          { scale: 1.3 },
-          {
-            scale: 1,
-            duration: 2.2,
-            stagger: 0.18,
-            ease: "power4.out",
             scrollTrigger: { trigger: "[data-tiles]", start: "top 88%" },
           },
         );
@@ -159,13 +145,6 @@ const ContactMap: React.FC = () => {
     } catch {
       /* clipboard unavailable — fail silently */
     }
-  };
-
-  const goVisit = (e: React.MouseEvent) => {
-    e.preventDefault();
-    document
-      .getElementById("visit")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -203,20 +182,20 @@ const ContactMap: React.FC = () => {
               data-inner
               className="text-[10px] font-bold uppercase tracking-[0.1em] text-secondary"
             >
-              Official Cadastral Address
+              Official Campus Address
             </p>
             <h3
               data-inner
               className="mt-3 font-heading text-xl font-semibold text-heading-dark md:text-2xl"
             >
-              Electronic Manufacturing Cluster (EMC)
+              Putampalli · Near Yogi Vemana University
             </h3>
             <address
               data-inner
               className="mt-3 max-w-sm text-[15px] not-italic leading-[1.7] text-heading-dark/80"
             >
-              Kopparthy Industrial &amp; Knowledge Corridor, Kadapa District,
-              Andhra Pradesh 516003, Republic of India.
+              Putampalli, Near Yogi Vemana University, Kadapa, YSR Kadapa
+              District, Andhra Pradesh - 516004, India.
             </address>
 
             <div
@@ -231,7 +210,7 @@ const ContactMap: React.FC = () => {
                 type="button"
                 onClick={copyCoords}
                 aria-label="Copy coordinates"
-                className="flex items-center gap-1.5 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.06em] text-heading-dark transition-colors hover:bg-heading-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary"
+                className="flex items-center gap-1.5 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.06em] text-heading-dark transition-colors hover:bg-heading-dark hover:text-white focus-visible:outline focus-visible:outline-secondary"
               >
                 {copied ? <Check size={11} /> : <Copy size={11} />}
                 <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
@@ -295,7 +274,7 @@ const ContactMap: React.FC = () => {
                 className="relative aspect-[4/3] w-full overflow-hidden bg-section sm:aspect-[16/9] lg:aspect-[2.2/1] lg:min-h-[380px]"
               >
                 <iframe
-                  title="Map showing the Auren campus at EMC Kopparthy, Kadapa"
+                  title="Map showing the AUREN International School campus at Putampalli, Near Yogi Vemana University, Kadapa"
                   src={MAP_SRC}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -309,12 +288,12 @@ const ContactMap: React.FC = () => {
                   <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.06em] text-heading-dark">
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-secondary"
+                      className="size-1.5 rounded-full bg-secondary"
                     />
-                    Auren Site Perimeter
+                    AUREN Campus Site
                   </p>
                   <p className="mt-1 text-[11px] text-heading-dark/75">
-                    Sector 4, Kopparthy Mega Cluster
+                    Putampalli, YSR Kadapa District
                   </p>
                 </div>
 
@@ -325,13 +304,13 @@ const ContactMap: React.FC = () => {
                   <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.06em] text-heading-dark">
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-secondary"
+                      className="size-1.5 rounded-full bg-secondary"
                     />
-                    Kopparthy Educational District
+                    University &amp; Academic Corridor
                   </p>
                   <p className="mt-1 text-[11px] leading-snug text-heading-dark/75">
-                    Convenient transit link to Kadapa City Center via Rayachoty
-                    &amp; Pulivendula highway arteries.
+                    Situated near Yogi Vemana University with smooth access to
+                    Kadapa City Center via Pulivendula Road.
                   </p>
                 </div>
 
@@ -345,46 +324,10 @@ const ContactMap: React.FC = () => {
                       Target Landmark
                     </p>
                     <p className="text-[13px] font-semibold">
-                      EMC Gateway Circle
+                      Near Yogi Vemana University
                     </p>
                   </div>
                 </div>
-              </div>
-
-              <div
-                data-inner
-                className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-heading-dark/80">
-                  <li className="flex items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="font-heading text-sm font-bold text-heading-dark"
-                    >
-                      P
-                    </span>
-                    Visitor Parking at Gate 01
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ShieldCheck size={14} className="text-secondary" />
-                    Security Clearance Checkpoint
-                  </li>
-                </ul>
-                <a
-                  // ref={dossierRef}
-                  href="#visit"
-                  onClick={goVisit}
-                  className="group relative inline-flex w-full items-center justify-between gap-6 overflow-hidden bg-heading-dark px-5 py-3.5 text-[13px] font-semibold text-white sm:w-fit"
-                >
-                  <span className="absolute inset-0 -translate-x-full bg-secondary transition-transform duration-500 ease-out group-hover:translate-x-0" />
-                  <span className="relative transition-colors duration-500 group-hover:text-heading-dark">
-                    Request Route Dossier
-                  </span>
-                  <ArrowRight
-                    size={14}
-                    className="relative transition-colors duration-500 group-hover:text-heading-dark"
-                  />
-                </a>
               </div>
             </div>
 
@@ -395,16 +338,14 @@ const ContactMap: React.FC = () => {
                   data-tile-wrap
                   className="group relative aspect-[16/9] overflow-hidden will-change-[clip-path]"
                 >
-                  <div
-                    data-tile-img
-                    className="absolute inset-0 will-change-transform"
-                  >
+                  <div data-tile-img className="absolute inset-0">
                     <Image
                       src={t.src}
                       alt={t.alt}
                       fill
+                      unoptimized
                       sizes="(min-width:1280px) 420px, (min-width:640px) 30vw, 100vw"
-                      className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
                   <div

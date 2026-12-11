@@ -120,13 +120,13 @@ const AboutPledge: React.FC = () => {
         className="pointer-events-none absolute left-0 top-0 -z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/[0.08] blur-[120px]"
       />
 
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <p
             data-eyebrow
             className="text-[10px] font-semibold uppercase tracking-[0.3em] text-secondary sm:text-[11px]"
           >
-            Chapter 11 / Our Golden Pledge
+            Chapter 04 / Our Golden Pledge
           </p>
 
           <h2
@@ -145,7 +145,7 @@ const AboutPledge: React.FC = () => {
             data-fade
             className="mt-6 max-w-2xl text-sm leading-[1.8] text-white/80 md:text-base"
           >
-            At Auren, education is about recognising possibilities, nurturing
+            At AUREN, education is about recognising possibilities, nurturing
             individual strengths and helping every child move forward with
             curiosity, confidence and purpose.
           </p>
@@ -162,7 +162,7 @@ const AboutPledge: React.FC = () => {
             data-badge
             className="mt-8 border border-white/20 px-4 py-2.5 text-[9px] font-medium uppercase tracking-[0.2em] text-secondary will-change-[clip-path] sm:px-6 sm:text-[10px]"
           >
-            Auren — Where Every Child&apos;s Potential Finds a Purpose
+            AUREN — Where Every Child&apos;s Potential Finds a Purpose
           </p>
 
           <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row">
@@ -173,7 +173,7 @@ const AboutPledge: React.FC = () => {
                 className="group relative flex items-center justify-center overflow-hidden bg-secondary px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-heading-dark shadow-[0_20px_40px_-18px_rgba(198,164,92,0.6)]"
               >
                 <span className="absolute inset-0 translate-y-full bg-white transition-transform duration-500 ease-out group-hover:translate-y-0" />
-                <span className="relative">Discover the Auren Journey</span>
+                <span className="relative">Discover the AUREN Journey</span>
               </Link>
             </div>
             <div data-btn>
@@ -182,7 +182,7 @@ const AboutPledge: React.FC = () => {
                 href="/admissions"
                 className="group relative flex items-center justify-center overflow-hidden border border-secondary/70 px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary"
               >
-                <span className="absolute inset-0 -translate-y-full bg-secondary transition-transform duration-500 ease-out group-hover:translate-y-0" />
+                <span className="absolute inset-0 -translate-x-full bg-white transition-transform duration-500 ease-out group-hover:translate-x-0" />
                 <span className="relative transition-colors duration-500 group-hover:text-heading-dark">
                   Explore Admissions 2027–28
                 </span>

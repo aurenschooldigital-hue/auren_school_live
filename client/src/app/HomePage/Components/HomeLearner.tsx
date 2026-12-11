@@ -111,7 +111,7 @@ const HomeLearner: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-white">
-      <div className={`${CONTAINER} pt-8 pb-16`}>
+      <div className={`${CONTAINER} pt-10 pb-20`}>
         <div
           data-head-wrap
           className="mx-auto flex max-w-3xl flex-col items-center text-center"

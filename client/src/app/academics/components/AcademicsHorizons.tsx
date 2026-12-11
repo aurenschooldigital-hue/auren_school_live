@@ -58,7 +58,7 @@ const STAGES: Stage[] = [
   },
   {
     no: "02",
-    tag: "[Building Conceptual Scaffolds]",
+    tag: "[Middle Conceptual Foundations]",
     title: "The Preparatory Stage",
     ages: "Classes III to V · Ages 8 to 11",
     intro:
@@ -170,12 +170,11 @@ const AcademicsHorizons: React.FC = () => {
               { y: 22, opacity: 0, duration: 1, stagger: 0.08 },
               0.3,
             )
-            .from(
+                   .from(
               q("[data-bullet]"),
               { x: -20, opacity: 0, duration: 1, stagger: 0.1 },
               "-=0.6",
-            )
-            .from(q("[data-foot]"), { opacity: 0, duration: 1 }, "-=0.5");
+            );
 
           /* parallax inside the photo */
           gsap.fromTo(
@@ -214,7 +213,7 @@ const AcademicsHorizons: React.FC = () => {
 
   return (
     <section ref={root} id="academic-stages" className="relative scroll-mt-20 bg-white">
-      <div className={`${CONTAINER} pt-8 pb-16`}>
+      <div className={`${CONTAINER} pt-10 pb-20`}>
         {/* Heading */}
         <div data-head-wrap className="relative pb-8">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -236,8 +235,8 @@ const AcademicsHorizons: React.FC = () => {
                 className="mt-4 text-[15px] leading-[1.8] text-heading-dark/75"
               >
                 Constructed around the National Education Policy (NEP) 2020 and
-                the National Curriculum Framework (NCF), AUREN delivers a
-                progressive continuum of learning that supports children
+                the National Curriculum Framework (NCF), AUREN delivers a 
+                continuous learning and growth that supports children
                 through their developmental journey, with planned progression
                 through the school years.
               </p>
@@ -269,10 +268,10 @@ const AcademicsHorizons: React.FC = () => {
               >
                 {/* text */}
                 <div className={`relative ${reverse ? "lg:order-2" : ""}`}>
-                  <span
+                                <span
                     data-numeral
                     aria-hidden="true"
-                    className="pointer-events-none absolute -left-1 -top-8 select-none font-heading text-8xl font-light italic leading-none text-secondary/35"
+                    className="pointer-events-none relative mb-6 block select-none font-heading text-5xl font-light italic leading-none text-secondary/25 md:text-6xl"
                   >
                     {s.no}
                   </span>
@@ -327,13 +326,13 @@ const AcademicsHorizons: React.FC = () => {
                     ))}
                   </ul>
 
-                  <div
+                  {/* <div
                     data-foot
                     className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-black/10 pt-4 font-mono text-[10px] uppercase tracking-[0.06em] text-heading-dark/55"
                   >
                     <span>{s.status}</span>
                     <span>{s.note}</span>
-                  </div>
+                  </div> */}
                 </div>
 
                 {/* image */}

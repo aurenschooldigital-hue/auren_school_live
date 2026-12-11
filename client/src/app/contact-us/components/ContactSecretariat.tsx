@@ -14,14 +14,14 @@ const CONTAINER =
 
 const STATS = [
   {
-    label: "Administrative Center",
-    value: "EMC Kopparthy",
-    sub: "Kadapa, Andhra Pradesh",
+    label: "Campus Location", // or "Administrative Center"
+    value: "Putampalli, Kadapa",
+    sub: "Near Yogi Vemana University, AP - 516004",
   },
   {
     label: "Helpline Hours",
-    value: "09:00 — 17:30 IST",
-    sub: "Monday through Saturday",
+    value: "09:00 AM — 05:30 PM IST",
+    sub: "Monday to Saturday",
   },
   {
     label: "Response Protocol",
@@ -84,22 +84,22 @@ const ContactSecretariat: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-white">
-      <div className={`${CONTAINER} pt-16 pb-8`}>
+      <div className={`${CONTAINER} pt-20 pb-10`}>
         <div data-head-wrap>
           <p
             data-badge
             className="inline-flex items-center gap-2 bg-section px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-heading-dark/80 will-change-[clip-path]"
           >
             <ShieldCheck size={13} className="text-secondary" />
-            Pre-Inaugural Secretariat Desk Active — EMC Kopparthy, Kadapa
+            Pre-Inaugural Secretariat Desk Active — Putampalli, Kadapa
           </p>
           <h2
-            aria-label="Connect with the Auren Secretariat."
+            aria-label="Connect with the AUREN Secretariat."
             className="mt-5 max-w-4xl font-heading text-3xl sm:text-3xl font-medium leading-[1.15] text-heading-dark md:text-4xl lg:text-5xl"
           >
             <SplitWords text="Connect with the" />{" "}
             <span className="italic text-secondary">
-              <SplitWords text="Auren Secretariat." />
+              <SplitWords text="AUREN Secretariat." />
             </span>
           </h2>
           <p

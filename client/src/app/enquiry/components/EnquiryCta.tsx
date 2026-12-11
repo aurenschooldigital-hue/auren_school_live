@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
-const HEADING = "Your Auren Journey Starts with a Conversation.";
+const HEADING = "Your AUREN Journey Starts with a Conversation.";
 
 /* content stays visible until its trigger fires – see EnquiryHero */
 const whenVisible = (
@@ -150,7 +150,7 @@ const EnquiryCta: React.FC = () => {
         className="pointer-events-none absolute left-0 top-0 -z-10 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#fdd98b]/[0.07] blur-[110px]"
       />
 
-      <div className={`${CONTAINER} py-14 md:py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <p
             data-eyebrow

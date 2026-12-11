@@ -20,7 +20,7 @@ const CARD_BASE =
 const TALL = [
   {
     n: "01",
-    tag: "Affiliation",
+    tag: "Community",
     t: "Belonging",
     d: "A welcoming community where each student finds their voice, authentic friendships, and a deep sense of security from day one.",
     foot: "Fostering mutual safety & warmth",
@@ -39,7 +39,7 @@ const TALL = [
 const SIDE = [
   {
     n: "03",
-    tag: "Kinship",
+    tag: "Fellowship",
     t: "Friendship",
     d: "Shared evening conversations, mutual respect, and collaborative living that nurture bonds outlasting school years.",
     border: "border-secondary",
@@ -116,7 +116,7 @@ const Philosophy: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-section">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         <div
           data-head-wrap
           className="grid items-start gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:gap-12"

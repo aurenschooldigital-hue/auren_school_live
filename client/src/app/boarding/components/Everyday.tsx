@@ -103,7 +103,7 @@ const Everyday: React.FC = () => {
 
   return (
     <section ref={root} className="relative bg-[#efede8]">
-      <div className={`${CONTAINER} py-16`}>
+      <div className={`${CONTAINER} py-20`}>
         {/* Heading */}
         <div data-head-wrap className="relative pb-8">
           <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.6fr)]">
@@ -148,7 +148,7 @@ const Everyday: React.FC = () => {
             data-card
             className="group flex flex-col bg-white p-5 shadow-[0_18px_40px_-34px_rgba(10,33,72,0.45)] sm:p-7"
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden lg:aspect-[1.65/1]">
+                                 <div className="relative aspect-[4/3] w-full overflow-hidden lg:aspect-auto lg:min-h-[420px] lg:flex-1">
               <div data-img className="absolute inset-0 will-change-transform">
                 <Image
                   src={StudyImg}
@@ -185,9 +185,9 @@ const Everyday: React.FC = () => {
           <div className="flex flex-col gap-5 lg:gap-6">
             <article
               data-card
-              className="group grid items-center gap-4 bg-white p-4 shadow-[0_18px_40px_-34px_rgba(10,33,72,0.45)] sm:grid-cols-[150px_minmax(0,1fr)]"
+                className="group grid items-center gap-4 bg-white p-4 shadow-[0_18px_40px_-34px_rgba(10,33,72,0.45)] sm:grid-cols-[270px_minmax(0,1fr)] lg:flex lg:flex-1 lg:flex-col lg:items-stretch lg:gap-5 lg:p-5"
             >
-              <div className="relative aspect-[5/4] w-full overflow-hidden sm:aspect-auto sm:h-[128px]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-auto sm:h-[200px] lg:h-auto lg:min-h-[280px] lg:flex-1">
                 <div
                   data-img
                   className="absolute inset-0 will-change-transform"
@@ -226,7 +226,7 @@ const Everyday: React.FC = () => {
 
             <article
               data-card
-              className="flex flex-1 flex-col bg-white p-6 shadow-[0_18px_40px_-34px_rgba(10,33,72,0.45)] sm:p-7"
+              className="flex flex-col bg-white p-6 shadow-[0_18px_40px_-34px_rgba(10,33,72,0.45)] sm:p-7"
             >
               <blockquote data-quote className="relative pl-5">
                 <span
@@ -246,7 +246,7 @@ const Everyday: React.FC = () => {
                   data-inner
                   className="mt-3 text-[9px] font-semibold uppercase tracking-[0.16em] text-heading-dark/70"
                 >
-                  — Auren Editorial Journal
+                  — AUREN Editorial Journal
                 </footer>
               </blockquote>
 
