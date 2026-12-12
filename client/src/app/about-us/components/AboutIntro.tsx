@@ -130,12 +130,12 @@ const AboutIntro: React.FC = () => {
         </div>
 
         <h2
-          aria-label="Education That Opens the World."
+          aria-label="Education That Opens The World."
           className="mt-8 max-w-3xl font-heading text-3xl sm:text-3xl font-medium leading-[1.12] text-heading-dark md:text-4xl lg:text-5xl"
         >
           <SplitWords text="Education That Opens" />{" "}
           <span className="text-secondary">
-            <SplitWords text="the World." />
+            <SplitWords text="The World." />
           </span>
         </h2>
 
