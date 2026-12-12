@@ -25,7 +25,7 @@ const FACTS = [
   {
     label: "CLASSES OFFERED",
     title: "Pre-KG to Grade 8",
-    lines: ["Day Scholar and selected Residential facilities available."],
+    lines: ["Day Scholar and selected facilities available."],
   },
   {
     label: "CURRICULUM DESIGN",
