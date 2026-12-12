@@ -81,13 +81,13 @@ const HomePerspective: React.FC = () => {
             "-=0.7",
           );
 
-        /* count-up for the 1:12 ratio */
+        /* count-up for the 1:15 ratio */
         const el = root.current?.querySelector<HTMLElement>("[data-count]");
         if (el) {
           const o = { v: 0 };
           el.textContent = "1:0";
           gsap.to(o, {
-            v: 12,
+            v: 15,
             duration: 2,
             ease: "power3.out",
             scrollTrigger: { trigger: el, start: "top 90%", once: true },

@@ -50,7 +50,7 @@ const COMMITMENTS = [
   "Developing Individual Potential",
   "Triggering Curiosity",
   "Developing Ethical Leadership",
-  "Developing Future-Ready Thinking",
+  "Leading Future-Ready Thinking",
 ];
 
 const AboutPrinciples: React.FC = () => {
