@@ -25,7 +25,7 @@ const FACTS = [
   {
     label: "CLASSES OFFERED",
     title: "Pre-KG to Grade 8",
-    lines: ["Day Scholar and selected Residential facilities available."],
+    lines: ["Day Scholar and selected facilities available."],
   },
   {
     label: "CURRICULUM DESIGN",
@@ -36,7 +36,7 @@ const FACTS = [
   },
   {
     label: "CAMPUS LOCATION",
-    title: "Putampalli",
+    title: "Kopparthy",
     lines: [
       "Kadapa, Andhra Pradesh",
       "A thoughtfully planned learning environment surrounded by nature.",

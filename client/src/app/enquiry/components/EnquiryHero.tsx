@@ -320,7 +320,7 @@ const EnquiryHero: React.FC = () => {
                   >
                     <div>
                       <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#7a5c14]">
-                        Putampalli Sanctuary
+                        Kadapa - Pulivendula Road
                       </p>
                       <p className="mt-1 font-heading text-[15px] font-bold text-heading-dark sm:text-lg">
                         A Space for Human Flourishing

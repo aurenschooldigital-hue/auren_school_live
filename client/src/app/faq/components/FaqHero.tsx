@@ -366,7 +366,7 @@ const FaqHero: React.FC = () => {
               >
                 <span className="flex items-center gap-2 font-semibold uppercase tracking-[0.06em] text-heading-dark">
                   <span className="h-2 w-2 rounded-full bg-[#7a5c14]" />
-                  Putampalli Sanctuary
+                 Kadapa - Pulivendula Road
                 </span>
                 <span className="text-heading-dark/75">
                   Dialogue &amp; Clarity in Inquiry

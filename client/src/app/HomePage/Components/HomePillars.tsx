@@ -18,7 +18,7 @@ const PILLARS = [
   },
   {
     title: "Experiential Learning",
-    text: "Learning becomes insightful when children observe, question, experiment, create, and reflect. AUREN connects knowledge to experience make learning meaningful and memorable.",
+    text: "Learning becomes insightful when children observe, question, experiment, create, and reflect. AUREN connects knowledge to experience, making learning meaningful and memorable.",
   },
   {
     title: "Individual Attention",
@@ -34,7 +34,7 @@ const PILLARS = [
   },
   {
     title: "Future-Ready Skills",
-    text: "children need competencies to face challenges tomorrow. AUREN develops critical thinking, creativity, communication, collaboration, problem-solving, digital awareness, and the confidence to navigate an evolving world.",
+    text: "children need competencies to face challenges of tomorrow. AUREN develops critical thinking, creativity, communication, collaboration, problem-solving, digital awareness, and the confidence to navigate an evolving world.",
   },
 ];
 

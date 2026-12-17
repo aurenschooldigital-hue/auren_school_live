@@ -23,7 +23,7 @@ const CONTAINER =
   "w-full mx-auto max-w-[1500px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1360px] 2xl:max-w-[1700px] min-[2200px]:max-w-[2200px] px-3 sm:px-3 lg:px-4 xl:px-10";
 
 const ADDRESS =
-  "Putampalli, Near Yogi Vemana University, Kadapa, YSR Kadapa District, Andhra Pradesh - 516004, India";
+  "Kadapa - Pulivendula Road,Beside All India Radio Station, Kopparthy, Kadapa, Ysr Kadapa District, Andhra Pradesh 516003";
 
 const CARD =
   "group relative flex flex-col overflow-hidden border border-secondary/40 bg-white p-6 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-secondary hover:shadow-[0_30px_50px_-30px_rgba(10,33,72,0.4)]";

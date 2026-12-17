@@ -15,8 +15,8 @@ const CONTAINER =
 const STATS = [
   {
     label: "Campus Location", // or "Administrative Center"
-    value: "Putampalli, Kadapa",
-    sub: "Near Yogi Vemana University, AP - 516004",
+    value: "Kopparthy, Kadapa",
+    sub: "Ysr Kadapa District, Andhra Pradesh 516003",
   },
   {
     label: "Helpline Hours",

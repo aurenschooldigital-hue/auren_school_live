@@ -19,7 +19,7 @@ const CONTAINER =
 const FACTS = [
   { label: "Response Window", value: "< 24 hrs" },
   { label: "Visitation Protocol", value: "Guided Only" },
-  { label: "Campus Location", value: "Putampalli, Kadapa" },
+  { label: "Campus Location", value: "Kopparthy, Kadapa" },
 ];
 
 const goTo = (id: string) => (e: React.MouseEvent) => {
@@ -266,8 +266,8 @@ const ContactHero: React.FC = () => {
                     Architectural Sanctuary
                   </p>
                   <p className="mt-1.5 max-w-md text-xs leading-relaxed text-white/90">
-                    AUREN International School Campus · Putampalli, Near Yogi Vemana University,
-                    Kadapa, Andhra Pradesh
+                    AUREN International School Campus · Kadapa - Pulivendula Road,
+                    Beside All India Radio Station, Kopparthy, Kadapa, Ysr Kadapa District, Andhra Pradesh 516003
                   </p>
                 </div>
               </div>

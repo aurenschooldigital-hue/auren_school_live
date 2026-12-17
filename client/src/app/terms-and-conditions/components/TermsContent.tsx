@@ -302,8 +302,8 @@ const CLAUSES: Clause[] = [
                 AUREN INTERNATIONAL SCHOOL
               </p>
               <p className="mt-0.5 text-[13px] text-heading-dark/75">
-                Putampalli, Near Yogi Vemana University, Kadapa, YSR Kadapa
-                District, Andhra Pradesh - 516004, India.
+                Kadapa - Pulivendula Road,
+                Beside All India Radio Station, Kopparthy, Kadapa, Ysr Kadapa District, Andhra Pradesh 516003
               </p>
             </div>
           </div>

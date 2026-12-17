@@ -47,7 +47,7 @@ const ARTERIES = [
   },
   {
     icon: Car,
-    name: "Kadapa – Pulivendula Road",
+    name: "Kadapa - Pulivendula Road",
     a: "Direct Access",
     b: "Near Yogi Vemana University",
   },
@@ -188,14 +188,14 @@ const ContactMap: React.FC = () => {
               data-inner
               className="mt-3 font-heading text-xl font-semibold text-heading-dark md:text-2xl"
             >
-              Putampalli · Near Yogi Vemana University
+             Kopparthy, Kadapa
             </h3>
             <address
               data-inner
               className="mt-3 max-w-sm text-[15px] not-italic leading-[1.7] text-heading-dark/80"
             >
-              Putampalli, Near Yogi Vemana University, Kadapa, YSR Kadapa
-              District, Andhra Pradesh - 516004, India.
+            Kadapa - Pulivendula Road,
+            Beside All India Radio Station, Kopparthy, Kadapa, Ysr Kadapa District, Andhra Pradesh 516003
             </address>
 
             <div
@@ -293,7 +293,7 @@ const ContactMap: React.FC = () => {
                     AUREN Campus Site
                   </p>
                   <p className="mt-1 text-[11px] text-heading-dark/75">
-                    Putampalli, YSR Kadapa District
+                  Kopparthy, Kadapa, Ysr Kadapa District
                   </p>
                 </div>
 
@@ -309,8 +309,8 @@ const ContactMap: React.FC = () => {
                     University &amp; Academic Corridor
                   </p>
                   <p className="mt-1 text-[11px] leading-snug text-heading-dark/75">
-                    Situated near Yogi Vemana University with smooth access to
-                    Kadapa City Center via Pulivendula Road.
+                    Situated near Kadapa - Pulivendula Road,
+                 Beside All India Radio Station, Kopparthy, Kadapa, Ysr Kadapa District, Andhra Pradesh 516003
                   </p>
                 </div>
 
@@ -324,7 +324,7 @@ const ContactMap: React.FC = () => {
                       Target Landmark
                     </p>
                     <p className="text-[13px] font-semibold">
-                      Near Yogi Vemana University
+                     Beside All India Radio Station
                     </p>
                   </div>
                 </div>

@@ -210,7 +210,8 @@ const Footer: React.FC = () => {
               <span>
                 <span className="sm:hidden">Putampalli, Kadapa, AP - 516004</span>
                 <span className="hidden sm:inline">
-                  Putampalli, Near Yogi Vemana University, Kadapa, AP - 516004
+                 Kadapa - Pulivendula Road,
+                 Beside All India Radio Station, Kopparthy, Kadapa, Ysr Kadapa District, Andhra Pradesh 516003
                 </span>
               </span>
             </li>
