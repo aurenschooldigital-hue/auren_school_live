@@ -13,7 +13,7 @@ export const SplitChars: React.FC<{ text: string }> = ({ text }) => (
       <React.Fragment key={wi}>
         <span
           aria-hidden="true"
-          className="inline-block overflow-hidden whitespace-nowrap pb-[0.18em] pr-[0.06em] align-bottom"
+        className="inline-block [overflow-y:clip] whitespace-nowrap pb-[0.18em] align-bottom"
         >
           {Array.from(word).map((ch, ci) => (
             <span
@@ -37,7 +37,7 @@ export const SplitWords: React.FC<{ text: string }> = ({ text }) => (
       <React.Fragment key={wi}>
         <span
           aria-hidden="true"
-          className="inline-block overflow-hidden pb-[0.18em] pr-[0.04em] align-bottom"
+        className="inline-block [overflow-y:clip] pb-[0.18em] align-bottom"
         >
           <span data-word className="inline-block will-change-transform">
             {word}
