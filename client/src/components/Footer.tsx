@@ -59,7 +59,8 @@ type Social = { label: string; href: string; path: string };
 const socials: Social[] = [
   {
     label: "Instagram",
-    href: "https://www.instagram.com/somethingbigkadapa/",
+    // href: "https://www.instagram.com/somethingbigkadapa/",
+    href: "https://www.instagram.com/auren_international_school/",
     path: "M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.5-3.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5z",
   },
   {
@@ -208,10 +209,11 @@ const Footer: React.FC = () => {
               <MapPin size={14} className="shrink-0 text-secondary" />
               {/* Responsive address: short on mobile, clear on larger screens */}
               <span>
-                <span className="sm:hidden">Putampalli, Kadapa, AP - 516004</span>
+                <span className="sm:hidden">Kopparthy, Kadapa - 516003</span>
+
                 <span className="hidden sm:inline">
-                 Kadapa - Pulivendula Road,
-                 Beside All India Radio Station, Kopparthy, Kadapa, Ysr Kadapa District, Andhra Pradesh 516003
+                  Kadapa - Pulivendula Road, Beside All India Radio Station,
+                  Kopparthy, Kadapa, Ysr Kadapa District, Andhra Pradesh 516003
                 </span>
               </span>
             </li>

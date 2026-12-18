@@ -327,7 +327,7 @@ const LoginPage = () => {
                 aria-hidden="true"
                 className="size-1.5 rounded-full bg-secondary"
               />
-              Putampalli Academic Campus • Kadapa
+              Kopparthy Academic Campus • Kadapa
             </span>
             <span className="absolute right-3 top-3 flex items-center gap-2 bg-heading-dark px-3 py-1.5 text-[10px] font-semibold text-white">
               <GraduationCap size={12} aria-hidden="true" />
@@ -374,7 +374,7 @@ const LoginPage = () => {
             Session Region: AP-South (Hyderabad Primary)
           </p> */}
           <p className="font-semibold uppercase tracking-[0.1em] text-secondary">
-            Campus: Putampalli, Kadapa (AP)
+            Campus: Kopparthy, Kadapa (AP)
           </p>
         </div>
       </div>

@@ -28,7 +28,7 @@ const CONTAINER =
 
 const COORDS = "14°28'41.2\"N 78°43'43.3\"E";
 
-/* Decimal coordinates for Putampalli, Near Yogi Vemana University */
+/* Decimal coordinates for Kopparthy, Near Yogi Vemana University */
 const MAP_SRC =
   "https://www.google.com/maps?q=14.4780979,78.7286835&z=16&output=embed";
 
@@ -274,7 +274,7 @@ const ContactMap: React.FC = () => {
                 className="relative aspect-[4/3] w-full overflow-hidden bg-section sm:aspect-[16/9] lg:aspect-[2.2/1] lg:min-h-[380px]"
               >
                 <iframe
-                  title="Map showing the AUREN International School campus at Putampalli, Near Yogi Vemana University, Kadapa"
+                  title="Map showing the AUREN International School campus at Kopparthy, Near Yogi Vemana University, Kadapa"
                   src={MAP_SRC}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

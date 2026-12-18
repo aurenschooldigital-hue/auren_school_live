@@ -205,7 +205,7 @@ const CLAUSES: Clause[] = [
         <P>
           AUREN International School (hereinafter referred to as “the School”,
           “we”, “us”, or “our”), registered under the educational charter of
-          Andhra Pradesh and situated at Putampalli, Near Yogi Vemana
+          Andhra Pradesh and situated at Kopparthy, Near Yogi Vemana
           University, Kadapa, YSR Kadapa District, Andhra Pradesh - 516004,
           India, exercises uncompromising stewardship over all personal
           information entrusted to our institution.
@@ -353,7 +353,7 @@ const CLAUSES: Clause[] = [
             {
               icon: ShieldCheck,
               lead: "Campus Security & Access Governance",
-              text: "Managing biometric turnstiles, issuing digital visitor passes, verifying authorized escorts during weekend leaves, and preserving digital audit trails across the Putampalli campus.",
+              text: "Managing biometric turnstiles, issuing digital visitor passes, verifying authorized escorts during weekend leaves, and preserving digital audit trails across the Kopparthy campus.",
             },
             {
               icon: MessageSquare,
@@ -705,7 +705,7 @@ const CLAUSES: Clause[] = [
                 Data Governance Secretariat
               </p>
               <p className="mt-0.5 text-[13px] text-heading-dark/75">
-                Putampalli, Near Yogi Vemana University, Kadapa, YSR Kadapa
+                Kopparthy, Near Yogi Vemana University, Kadapa, YSR Kadapa
                 District, Andhra Pradesh - 516004, India
               </p>
             </div>

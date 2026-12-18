@@ -5,7 +5,7 @@ import AcademicsHorizons from './components/AcademicsHorizons'
 import AcademicsMethodology from './components/AcademicsMethodology'
 // import AcademicsCurriculum from './components/AcademicsCurriculum'
 import AcademicsAssessment from './components/AcademicsAssessment'
-import AcademicsFaculty from './components/AcademicsFaculty'
+// import AcademicsFaculty from './components/AcademicsFaculty'
 import AcademicsCta from './components/AcademicsCta'
 
 const page = () => {
@@ -17,7 +17,7 @@ const page = () => {
       <AcademicsMethodology />
       {/* <AcademicsCurriculum /> */}
       <AcademicsAssessment />
-      <AcademicsFaculty />
+      {/* <AcademicsFaculty /> */}
       <AcademicsCta />
     </div>
     </SmoothScroll>

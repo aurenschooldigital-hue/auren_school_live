@@ -121,7 +121,7 @@ const AboutIntro: React.FC = () => {
             className="flex items-center gap-2 text-xs font-bold text-heading-dark/80"
           >
             <MapPin size={13} className="text-secondary" />
-            Putampalli, Near YVU · Kadapa, AP
+            Kopparthy, Kadapa, AP - 516003
           </p>
           <span
             data-rule
