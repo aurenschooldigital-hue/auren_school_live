@@ -56,6 +56,7 @@ const allowedOrigins = [
   "https://auren-school-admin-live.vercel.app",
     "https://auren-school-live.vercel.app",
     "https://www.aureninternationalschool.com",
+      "https://auren-school-live-j6s000rm8-auren-school-live.vercel.app",
     "https://admin.aureninternationalschool.com",
     "https://aureninternationalschool.com",
   ...(process.env.CLIENT_URL || "")
